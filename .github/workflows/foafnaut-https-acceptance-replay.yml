@@ -1,0 +1,45 @@
+name: Native Foafnaut HTTPS acceptance replay
+on:
+  push:
+    branches: [wip/1233-https-acceptance-replay]
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: danbri/factoidal-core
+          ref: wip/1233-https-acceptance
+          path: core
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: foafnaut-native-linux-x86_64
+          path: native
+          run-id: '46314677649'
+          github-token: ${{ github.token }}
+      - name: Exercise one HTTPS session in the isolated X11 window
+        shell: bash
+        run: |
+          desktop="$PWD/core/labs/demos/foafnaut/native-desktop"
+          docker build -f "$desktop/fixtures/https-acceptance/Containerfile" \
+            -t foafnaut-https-acceptance "$desktop/fixtures/https-acceptance"
+          tar --format=ustar -cf - \
+            -C "$PWD/native" foafnaut-native-linux-x86_64.tar.gz \
+            -C "$desktop" run-https-acceptance-isolated.sh \
+            smoke-linux-https-acceptance.py serve-https-acceptance.py fixtures/https-acceptance |
+          docker run --rm -i --network none --cap-add NET_ADMIN \
+            -e MESA_VK_WSI_PRESENT_MODE=immediate -e FOAFNAUT_NATIVE_GPU_TRACE=1 \
+            foafnaut-https-acceptance bash -ec '
+              mkdir -p /tmp/foafnaut-acceptance
+              cd /tmp/foafnaut-acceptance
+              tar -xf -
+              tar -xzf foafnaut-native-linux-x86_64.tar.gz
+              bash ./run-https-acceptance-isolated.sh ./foafnaut-native-linux-x86_64
+            '
