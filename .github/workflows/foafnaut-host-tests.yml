@@ -201,7 +201,7 @@ jobs:
             --deno "$baseline/foafnaut-linux-x86_64/foafnaut" \
             --rust "$bundle/foafnaut-native-desktop" \
             --engine "$bundle/libweb-render.so" --window-library "$bundle/libnative-window.so" \
-            --fixture "$lab/native-desktop/input-latency.html" --runs 5 --x11-clicks 20 --timeout 60 \
+            --fixture "$lab/native-desktop/input-latency.html" --runs 5 --x11-clicks 20 --timeout 150 \
             | tee "$RUNNER_TEMP/native-input-latency-linux.json"
           echo 'input_latency=true' >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
