@@ -141,6 +141,10 @@ jobs:
           export VK_DRIVER_FILES="$driver" XDG_RUNTIME_DIR="$(mktemp -d)"
           "$bundle/smoke-linux-window.sh" "$bundle/foafnaut-native-desktop" \
             "$bundle/libweb-render.so" "$bundle/libnative-window.so"
+          fixture="$RUNNER_TEMP/click fixture #.html"
+          cp core/labs/demos/foafnaut/native-desktop/click.html "$fixture"
+          "$bundle/smoke-linux-window.sh" "$bundle/foafnaut-native-desktop" \
+            "$bundle/libweb-render.so" "$bundle/libnative-window.so" "$fixture"
 
   wait-for-native-macos-engine:
     if: github.event_name == 'workflow_dispatch' && inputs.native_macos_engine_sha != ''
