@@ -145,6 +145,9 @@ jobs:
           cp core/labs/demos/foafnaut/native-desktop/click.html "$fixture"
           "$bundle/smoke-linux-window.sh" "$bundle/foafnaut-native-desktop" \
             "$bundle/libweb-render.so" "$bundle/libnative-window.so" "$fixture"
+          "$bundle/smoke-linux-window.sh" "$bundle/foafnaut-native-desktop" \
+            "$bundle/libweb-render.so" "$bundle/libnative-window.so" \
+            "$PWD/core/labs/demos/foafnaut/native-desktop/text-input.html" --type
 
   wait-for-native-macos-engine:
     if: github.event_name == 'workflow_dispatch' && inputs.native_macos_engine_sha != ''
