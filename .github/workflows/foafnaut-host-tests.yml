@@ -189,11 +189,23 @@ jobs:
             --engine "$bundle/libweb-render.so" --window-library "$bundle/libnative-window.so" \
             --fixture "$lab/native-desktop/click.html" --runs 5 \
             | tee "$RUNNER_TEMP/native-first-present-linux.json"
+          xvfb-run -a python3 "$lab/native-desktop/bench-first-frame.py" \
+            --deno "$baseline/foafnaut-linux-x86_64/foafnaut" \
+            --rust "$bundle/foafnaut-native-desktop" \
+            --engine "$bundle/libweb-render.so" --window-library "$bundle/libnative-window.so" \
+            --fixture "$lab/native-desktop/input-latency.html" --runs 5 --x11-clicks 20 --timeout 60 \
+            | tee "$RUNNER_TEMP/native-input-latency-linux.json"
       - uses: actions/upload-artifact@v4
         if: inputs.measure_native_first_frame
         with:
           name: native-first-present-linux
           path: ${{ runner.temp }}/native-first-present-linux.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: inputs.measure_native_first_frame
+        with:
+          name: native-input-latency-linux
+          path: ${{ runner.temp }}/native-input-latency-linux.json
           if-no-files-found: error
 
   wait-for-native-macos-engine:
