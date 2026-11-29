@@ -41,6 +41,10 @@ on:
         description: 'Compare the Deno and Rust first present on the Linux package runner'
         type: boolean
         default: false
+      verify_native_https:
+        description: 'Check external assets, a real link click and Back in the packaged Linux host'
+        type: boolean
+        default: false
       native_benchmark_immediate_present:
         description: 'Diagnose software Vulkan waits by running both X11 benchmark hosts with Mesa immediate presentation'
         type: boolean
@@ -162,6 +166,19 @@ jobs:
           "$bundle/smoke-linux-window.sh" "$bundle/foafnaut-native-desktop" \
             "$bundle/libweb-render.so" "$bundle/libnative-window.so" \
             "$PWD/core/labs/demos/foafnaut/native-desktop/text-input.html" --type
+
+      - name: Verify HTTPS resources and navigation
+        if: ${{ !cancelled() && inputs.verify_native_https && (success() || steps.displayed-window.conclusion == 'failure') }}
+        run: |
+          set -euo pipefail
+          bundle="$RUNNER_TEMP/foafnaut-native-linux-x86_64"
+          driver=$(find /usr/share/vulkan/icd.d -name 'lvp_icd*.json' -print -quit)
+          test -n "$driver"
+          export VK_DRIVER_FILES="$driver" XDG_RUNTIME_DIR="$(mktemp -d)"
+          "$bundle/foafnaut-native-desktop" "$bundle/libweb-render.so" \
+            --check-url https://www.iana.org/help/example-domains | jq -e '.stylesheets >= 1 and .images >= 1 and .sceneFloats > 0'
+          core/labs/demos/foafnaut/native-desktop/smoke-linux-navigation.sh \
+            "$bundle/foafnaut-native-desktop" "$bundle/libweb-render.so" "$bundle/libnative-window.so"
 
       - uses: actions/download-artifact@v4
         id: benchmark-browser
