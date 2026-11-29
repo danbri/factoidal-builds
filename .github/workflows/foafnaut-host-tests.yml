@@ -99,20 +99,37 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libsdl2-dev libvulkan1 mesa-vulkan-drivers \
             xvfb xauth xdotool imagemagick
-      - name: Verify native plans and a click on the displayed fixture
+      - name: Build the native desktop package
+        working-directory: core/labs/demos/foafnaut
+        env:
+          WORKER_SHA: ${{ inputs.native_worker_sha }}
+        run: |
+          set -euo pipefail
+          bundle="$RUNNER_TEMP/foafnaut-native-linux-x86_64"
+          native-desktop/package.sh "$RUNNER_TEMP/native-worker/libweb-render.so" "$bundle"
+          git rev-parse HEAD > "$bundle/host-source-commit.txt"
+          printf '%s\n' "$WORKER_SHA" > "$bundle/engine-source-commit.txt"
+          cp native-desktop/smoke-linux-window.sh "$bundle/"
+          (cd "$bundle" && sha256sum host-source-commit.txt engine-source-commit.txt smoke-linux-window.sh >> SHA256SUMS)
+      - name: Verify the packaged desktop
         working-directory: core/labs/demos/foafnaut
         run: |
           set -euo pipefail
-          library="$RUNNER_TEMP/native-worker/libweb-render.so"
-          window="$RUNNER_TEMP/libnative-window.so"
-          read -ra sdl_cflags <<<"$(pkg-config --cflags sdl2)"
-          read -ra sdl_libs <<<"$(pkg-config --libs sdl2)"
-          cc -std=c11 -O2 -Wall -Wextra -Werror -fPIC -shared -Wl,-z,defs \
-            "${sdl_cflags[@]}" native_window_linux.c "${sdl_libs[@]}" -lm -o "$window"
-          cargo build --locked --release --manifest-path native-desktop/Cargo.toml
-          host="$PWD/native-desktop/target/release/foafnaut-native-desktop"
-          "$host" "$library" --check-render-plan
+          bundle="$RUNNER_TEMP/foafnaut-native-linux-x86_64"
+          (cd "$bundle" && sha256sum -c SHA256SUMS)
+          host="$bundle/foafnaut-native-desktop"
+          library="$bundle/libweb-render.so"
+          "$host" "$library"
+          FOAFNAUT_AUDIO_SINK=null "$host" "$library" --check-audio
           driver=$(find /usr/share/vulkan/icd.d -name 'lvp_icd*.json' -print -quit)
           test -n "$driver"
           export VK_DRIVER_FILES="$driver" XDG_RUNTIME_DIR="$(mktemp -d)"
-          native-desktop/smoke-linux-window.sh "$host" "$library" "$window"
+          "$bundle/smoke-linux-window.sh" "$host" "$library" "$bundle/libnative-window.so"
+          tar -czf "$RUNNER_TEMP/foafnaut-native-linux-x86_64.tar.gz" \
+            -C "$RUNNER_TEMP" foafnaut-native-linux-x86_64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: foafnaut-native-linux-x86_64
+          path: ${{ runner.temp }}/foafnaut-native-linux-x86_64.tar.gz
+          if-no-files-found: error
+          compression-level: 0
