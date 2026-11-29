@@ -37,6 +37,11 @@ on:
         required: false
         default: ''
 
+      measure_native_first_frame:
+        description: 'Compare the Deno and Rust first present on the Linux package runner'
+        type: boolean
+        default: false
+
 permissions:
   contents: read
   actions: read
@@ -148,6 +153,48 @@ jobs:
           "$bundle/smoke-linux-window.sh" "$bundle/foafnaut-native-desktop" \
             "$bundle/libweb-render.so" "$bundle/libnative-window.so" \
             "$PWD/core/labs/demos/foafnaut/native-desktop/text-input.html" --type
+
+      - uses: actions/download-artifact@v4
+        if: inputs.measure_native_first_frame
+        with:
+          name: foafnaut-browser-linux-x86_64-candidate
+          path: ${{ runner.temp }}/deno-browser
+          run-id: ${{ inputs.engines_run_id }}
+          github-token: ${{ github.token }}
+      - name: Compare first present with the packaged Deno host
+        if: inputs.measure_native_first_frame
+        env:
+          WORKER_SHA: ${{ inputs.native_worker_sha }}
+        run: |
+          set -euo pipefail
+          lab="$PWD/core/labs/demos/foafnaut"
+          bundle="$RUNNER_TEMP/foafnaut-native-linux-x86_64"
+          baseline="$RUNNER_TEMP/deno-browser"
+          archive=foafnaut-browser-linux-x86_64.tar.gz
+          digest=$(jq -er --arg sha "$WORKER_SHA" --arg archive "$archive" \
+            'select(.source_commit == $sha) | .artifacts[$archive].sha256' "$baseline/build-info.json")
+          (cd "$baseline" && printf '%s  %s\n' "$digest" "$archive" | sha256sum -c)
+          tar -xzf "$baseline/$archive" -C "$baseline"
+          (
+            cd "$baseline/foafnaut-linux-x86_64"
+            sha256sum -c SHA256SUMS
+            cmp libweb-render.so "$bundle/libweb-render.so"
+          )
+          driver=$(find /usr/share/vulkan/icd.d -name 'lvp_icd*.json' -print -quit)
+          test -n "$driver"
+          export VK_DRIVER_FILES="$driver" XDG_RUNTIME_DIR="$(mktemp -d)" SDL_VIDEODRIVER=x11
+          xvfb-run -a python3 "$lab/native-desktop/bench-first-frame.py" \
+            --deno "$baseline/foafnaut-linux-x86_64/foafnaut" \
+            --rust "$bundle/foafnaut-native-desktop" \
+            --engine "$bundle/libweb-render.so" --window-library "$bundle/libnative-window.so" \
+            --fixture "$lab/native-desktop/click.html" --runs 5 \
+            | tee "$RUNNER_TEMP/native-first-present-linux.json"
+      - uses: actions/upload-artifact@v4
+        if: inputs.measure_native_first_frame
+        with:
+          name: native-first-present-linux
+          path: ${{ runner.temp }}/native-first-present-linux.json
+          if-no-files-found: error
 
   wait-for-native-macos-engine:
     if: github.event_name == 'workflow_dispatch' && inputs.native_macos_engine_sha != ''
