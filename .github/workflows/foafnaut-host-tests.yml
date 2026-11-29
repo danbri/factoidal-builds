@@ -142,6 +142,7 @@ jobs:
           if-no-files-found: error
           compression-level: 0
       - name: Verify the displayed window
+        id: displayed-window
         run: |
           set -euo pipefail
           bundle="$RUNNER_TEMP/foafnaut-native-linux-x86_64"
@@ -159,14 +160,16 @@ jobs:
             "$PWD/core/labs/demos/foafnaut/native-desktop/text-input.html" --type
 
       - uses: actions/download-artifact@v4
-        if: inputs.measure_native_first_frame
+        id: benchmark-browser
+        if: ${{ !cancelled() && inputs.measure_native_first_frame && (success() || steps.displayed-window.conclusion == 'failure') }}
         with:
           name: foafnaut-browser-linux-x86_64-candidate
           path: ${{ runner.temp }}/deno-browser
           run-id: ${{ inputs.engines_run_id }}
           github-token: ${{ github.token }}
       - name: Compare first present with the packaged Deno host
-        if: inputs.measure_native_first_frame
+        id: benchmark
+        if: ${{ !cancelled() && steps.benchmark-browser.conclusion == 'success' }}
         env:
           WORKER_SHA: ${{ inputs.native_worker_sha }}
         run: |
@@ -193,20 +196,22 @@ jobs:
             --engine "$bundle/libweb-render.so" --window-library "$bundle/libnative-window.so" \
             --fixture "$lab/native-desktop/click.html" --runs 5 \
             | tee "$RUNNER_TEMP/native-first-present-linux.json"
+          echo 'first_present=true' >> "$GITHUB_OUTPUT"
           xvfb-run -a python3 "$lab/native-desktop/bench-first-frame.py" \
             --deno "$baseline/foafnaut-linux-x86_64/foafnaut" \
             --rust "$bundle/foafnaut-native-desktop" \
             --engine "$bundle/libweb-render.so" --window-library "$bundle/libnative-window.so" \
             --fixture "$lab/native-desktop/input-latency.html" --runs 5 --x11-clicks 20 --timeout 60 \
             | tee "$RUNNER_TEMP/native-input-latency-linux.json"
+          echo 'input_latency=true' >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
-        if: inputs.measure_native_first_frame
+        if: ${{ !cancelled() && steps.benchmark.outputs.first_present == 'true' }}
         with:
           name: native-first-present-linux
           path: ${{ runner.temp }}/native-first-present-linux.json
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
-        if: inputs.measure_native_first_frame
+        if: ${{ !cancelled() && steps.benchmark.outputs.input_latency == 'true' }}
         with:
           name: native-input-latency-linux
           path: ${{ runner.temp }}/native-input-latency-linux.json
