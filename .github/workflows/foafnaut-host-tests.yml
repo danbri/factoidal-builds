@@ -26,10 +26,14 @@ on:
         description: 'factoidal-core commit (the one the engines run built)'
         required: true
       engines_run_id:
-        description: 'build.yml run with the engine or native worker artifact to test'
+        description: 'Run with the engine or native worker artifact to test'
         required: true
       native_worker_sha:
         description: 'Expected source commit of the Linux native worker. When set, run the Rust desktop smoke instead.'
+        required: false
+        default: ''
+      native_macos_engine_sha:
+        description: 'Expected source commit of the standalone Apple Silicon engine. When set, package the Rust desktop host.'
         required: false
         default: ''
 
@@ -39,7 +43,7 @@ permissions:
 
 jobs:
   host-tests:
-    if: github.event_name != 'workflow_dispatch' || inputs.native_worker_sha == ''
+    if: github.event_name != 'workflow_dispatch' || (inputs.native_worker_sha == '' && inputs.native_macos_engine_sha == '')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -137,3 +141,89 @@ jobs:
           export VK_DRIVER_FILES="$driver" XDG_RUNTIME_DIR="$(mktemp -d)"
           "$bundle/smoke-linux-window.sh" "$bundle/foafnaut-native-desktop" \
             "$bundle/libweb-render.so" "$bundle/libnative-window.so"
+
+  native-macos-package:
+    if: github.event_name == 'workflow_dispatch' && inputs.native_macos_engine_sha != ''
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: danbri/factoidal-core
+          ref: ${{ inputs.core_ref }}
+          path: core
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: foafnaut-engine-darwin-arm64
+          path: ${{ runner.temp }}/native-engine
+          run-id: ${{ inputs.engines_run_id }}
+          github-token: ${{ github.token }}
+      - name: Verify and extract the native engine
+        env:
+          ENGINE_SHA: ${{ inputs.native_macos_engine_sha }}
+        run: |
+          set -euo pipefail
+          [[ "$ENGINE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git -C core merge-base --is-ancestor "$ENGINE_SHA" HEAD
+          cd "$RUNNER_TEMP/native-engine"
+          python3 - "$ENGINE_SHA" <<'PYVERIFY'
+          import hashlib
+          import json
+          import pathlib
+          import sys
+          import tarfile
+
+          info = json.loads(pathlib.Path("build-info.json").read_text())
+          archive = pathlib.Path("foafnaut-engine-darwin-arm64.tar.gz")
+          entry = "foafnaut/libweb-render.dylib"
+          if (
+              info["source_repo"] != "danbri/factoidal-core"
+              or info["source_commit"] != sys.argv[1]
+              or info["toolchains"]["platform"] != "darwin-arm64"
+          ):
+              raise SystemExit("Unexpected native engine identity")
+          manifest = info["artifacts"][archive.name]
+          with archive.open("rb") as stream:
+              if hashlib.file_digest(stream, "sha256").hexdigest() != manifest["sha256"]:
+                  raise SystemExit("Native engine archive checksum mismatch")
+          with tarfile.open(archive, "r:gz") as tar:
+              member = tar.getmember(entry)
+              if not member.isfile():
+                  raise SystemExit("Expected a regular engine library")
+              with tar.extractfile(member) as stream:
+                  library = stream.read()
+          if hashlib.sha256(library).hexdigest() != manifest["files"][entry]["sha256"]:
+              raise SystemExit("Native engine library checksum mismatch")
+          pathlib.Path("libweb-render.dylib").write_bytes(library)
+          PYVERIFY
+      - name: Build and verify the Apple Silicon desktop package
+        working-directory: core/labs/demos/foafnaut
+        env:
+          ENGINE_SHA: ${{ inputs.native_macos_engine_sha }}
+          COPYFILE_DISABLE: '1'
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          bundle="$RUNNER_TEMP/foafnaut-native-darwin-arm64"
+          native-desktop/package.sh "$RUNNER_TEMP/native-engine/libweb-render.dylib" "$bundle"
+          git rev-parse HEAD > "$bundle/host-source-commit.txt"
+          printf '%s\n' "$ENGINE_SHA" > "$bundle/engine-source-commit.txt"
+          (
+            cd "$bundle"
+            shasum -a 256 host-source-commit.txt engine-source-commit.txt >> SHA256SUMS
+            shasum -a 256 -c SHA256SUMS
+          )
+          host="$bundle/foafnaut-native-desktop"
+          library="$bundle/libweb-render.dylib"
+          "$host" "$library"
+          FOAFNAUT_AUDIO_SINK=null "$host" "$library" --check-audio
+          tar -czf "$RUNNER_TEMP/foafnaut-native-darwin-arm64.tar.gz" \
+            -C "$RUNNER_TEMP" foafnaut-native-darwin-arm64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: foafnaut-native-darwin-arm64
+          path: ${{ runner.temp }}/foafnaut-native-darwin-arm64.tar.gz
+          if-no-files-found: error
+          compression-level: 0
