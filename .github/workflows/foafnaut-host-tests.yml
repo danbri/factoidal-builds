@@ -41,6 +41,10 @@ on:
         description: 'Compare the Deno and Rust first present on the Linux package runner'
         type: boolean
         default: false
+      native_wayland_package_run:
+        description: 'Run the Wayland window check on a prebuilt Linux native desktop package from this run'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -48,7 +52,7 @@ permissions:
 
 jobs:
   host-tests:
-    if: github.event_name != 'workflow_dispatch' || (inputs.native_worker_sha == '' && inputs.native_macos_engine_sha == '')
+    if: github.event_name != 'workflow_dispatch' || (inputs.native_worker_sha == '' && inputs.native_macos_engine_sha == '' && inputs.native_wayland_package_run == '')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -207,6 +211,49 @@ jobs:
           name: native-input-latency-linux
           path: ${{ runner.temp }}/native-input-latency-linux.json
           if-no-files-found: error
+
+  native-wayland:
+    if: github.event_name == 'workflow_dispatch' && inputs.native_wayland_package_run != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: danbri/factoidal-core
+          ref: ${{ inputs.core_ref }}
+          path: core
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: foafnaut-native-linux-x86_64
+          path: ${{ runner.temp }}/native-wayland
+          run-id: ${{ inputs.native_wayland_package_run }}
+          github-token: ${{ github.token }}
+      - name: Verify the prebuilt package
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/native-wayland"
+          tar -xzf "$stage/foafnaut-native-linux-x86_64.tar.gz" -C "$stage"
+          bundle="$stage/foafnaut-native-linux-x86_64"
+          (cd "$bundle" && sha256sum -c SHA256SUMS)
+          host_sha=$(cat "$bundle/host-source-commit.txt")
+          [[ "$host_sha" =~ ^[0-9a-f]{40}$ ]]
+          git -C core merge-base --is-ancestor "$host_sha" HEAD
+      - name: Install Weston and Linux display test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends weston libsdl2-2.0-0 libvulkan1 \
+            mesa-vulkan-drivers xvfb xauth xdotool imagemagick
+      - name: Verify Wayland presentation and pointer delivery
+        run: |
+          set -euo pipefail
+          bundle="$RUNNER_TEMP/native-wayland/foafnaut-native-linux-x86_64"
+          driver=$(find /usr/share/vulkan/icd.d -name 'lvp_icd*.json' -print -quit)
+          test -n "$driver"
+          export VK_DRIVER_FILES="$driver" FOAFNAUT_WINDOW_SMOKE_BACKEND=wayland
+          core/labs/demos/foafnaut/native-desktop/smoke-linux-window.sh \
+            "$bundle/foafnaut-native-desktop" "$bundle/libweb-render.so" "$bundle/libnative-window.so"
 
   wait-for-native-macos-engine:
     if: github.event_name == 'workflow_dispatch' && inputs.native_macos_engine_sha != ''
