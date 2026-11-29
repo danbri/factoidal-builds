@@ -142,7 +142,40 @@ jobs:
           "$bundle/smoke-linux-window.sh" "$bundle/foafnaut-native-desktop" \
             "$bundle/libweb-render.so" "$bundle/libnative-window.so"
 
+  wait-for-native-macos-engine:
+    if: github.event_name == 'workflow_dispatch' && inputs.native_macos_engine_sha != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Wait for the exact engine build and its artefact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ENGINE_RUN: ${{ inputs.engines_run_id }}
+        run: |
+          set -euo pipefail
+          [[ "$ENGINE_RUN" =~ ^[0-9]+$ ]]
+          run_api="repos/$GITHUB_REPOSITORY/actions/runs/$ENGINE_RUN"
+          deadline=$((SECONDS + 6900))
+          while (( SECONDS < deadline )); do
+            if result=$(gh api "$run_api" --jq '[.status,.conclusion] | @tsv'); then
+              read -r status conclusion <<< "$result"
+              if [[ "$status" == completed ]]; then
+                if [[ "$conclusion" != success ]]; then
+                  echo "::error::Engine run $ENGINE_RUN concluded $conclusion"
+                  exit 1
+                fi
+                gh api "$run_api/artifacts" --jq '.artifacts[] | select(.name == "foafnaut-engine-darwin-arm64" and .expired == false) | .id' \
+                  | grep -Ex '[0-9]+'
+                exit
+              fi
+            fi
+            sleep 45
+          done
+          echo "::error::Timed out waiting for engine run $ENGINE_RUN"
+          exit 1
+
   native-macos-package:
+    needs: wait-for-native-macos-engine
     if: github.event_name == 'workflow_dispatch' && inputs.native_macos_engine_sha != ''
     runs-on: macos-15
     timeout-minutes: 15
