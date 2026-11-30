@@ -11,7 +11,16 @@ uses the existing release publisher to write the platform release and pointer.
    Enable `verify_native_https`, `verify_native_chrome` and
    `verify_native_controlled_https` for Linux.
 3. Once both runs succeed, dispatch `publish-foafnaut-native.yml` on builds
-   main with `core_sha`, `linux_run_id`, and `macos_run_id`.
+   main with `core_sha`, `linux_run_id`, and `macos_run_id`. To release one
+   platform independently, select `platforms=macos` or `platforms=linux` and
+   supply the corresponding successful run. The default is `platforms=both`.
+
+   Supply `macos_engine_run_id` to publish the standalone BubblePopKit
+   renderer alongside the Apple Silicon app. Use a successful artefact-only
+   `foafnaut-macos.yml` run for the same tagged Core release, with the workflow
+   commit on Builds main. Promotion verifies the standalone WPT smoke,
+   release stamp and original archive and file digests before publishing
+   `build-<core SHA prefix>-foafnaut-engine-darwin-arm64`.
 
 The Linux package job builds, verifies and uploads the archive. A fresh runner
 in the same workflow run downloads that artefact by ID, checks the tarball

@@ -7,13 +7,23 @@ on:
         description: Full factoidal-core main commit used by the hosts and engines
         required: true
         type: string
-      linux_run_id:
-        description: Successful Foafnaut host tests run with a checked native Linux package
+      platforms:
+        description: Native packages to publish
         required: true
+        type: choice
+        options: [both, macos, linux]
+        default: both
+      linux_run_id:
+        description: Successful Foafnaut host tests run with a checked native Linux package (required for both or linux)
+        required: false
         type: string
       macos_run_id:
-        description: Successful Foafnaut host tests run with a checked Apple Silicon package
-        required: true
+        description: Successful Foafnaut host tests run with a checked Apple Silicon package (required for both or macos)
+        required: false
+        type: string
+      macos_engine_run_id:
+        description: Optional successful standalone Apple Silicon renderer run for the tagged Core release
+        required: false
         type: string
 
 permissions:
@@ -28,12 +38,28 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Select native packages
+        id: platforms
+        env:
+          PLATFORMS: ${{ inputs.platforms }}
+        run: |
+          set -euo pipefail
+          case "$PLATFORMS" in
+            both) sets='foafnaut-native-darwin-arm64 foafnaut-native-linux-x86_64' ;;
+            macos) sets='foafnaut-native-darwin-arm64' ;;
+            linux) sets='foafnaut-native-linux-x86_64' ;;
+            *) echo "Unsupported platform selection: $PLATFORMS" >&2; exit 1 ;;
+          esac
+          printf 'sets=%s\n' "$sets" >> "$GITHUB_OUTPUT"
+
       - name: Check the package build and its gates
         env:
           GH_TOKEN: ${{ github.token }}
           SHA: ${{ inputs.core_sha }}
+          PLATFORMS: ${{ inputs.platforms }}
           LINUX_RUN_ID: ${{ inputs.linux_run_id }}
           MACOS_RUN_ID: ${{ inputs.macos_run_id }}
+          MACOS_ENGINE_RUN_ID: ${{ inputs.macos_engine_run_id }}
         run: |
           set -euo pipefail
           [[ "$SHA" =~ ^[0-9a-f]{40}$ ]]
@@ -43,14 +69,17 @@ jobs:
           esac
 
           check_package() {
-            local run=$1 set=$2
-            shift 2
-            [[ "$run" =~ ^[0-9]+$ ]]
+            local run=$1 set=$2 workflow=$3
+            shift 3
+            if [[ ! "$run" =~ ^[0-9]+$ ]]; then
+              echo "A successful run ID is required for $set" >&2
+              return 1
+            fi
             local api="repos/$GITHUB_REPOSITORY/actions/runs/$run" run_data jobs build_ref attempt
             run_data=$(gh api "$api")
-            jq -e --arg repo "$GITHUB_REPOSITORY" '
+            jq -e --arg repo "$GITHUB_REPOSITORY" --arg workflow "$workflow" '
               .head_repository.full_name == $repo and
-              .path == ".github/workflows/foafnaut-host-tests.yml" and
+              .path == $workflow and
               .status == "completed" and .conclusion == "success"' <<< "$run_data" >/dev/null
             build_ref=$(jq -er '.head_sha | select(test("^[0-9a-f]{40}$"))' <<< "$run_data")
             case "$(gh api "repos/$GITHUB_REPOSITORY/compare/main...$build_ref" --jq .status)" in
@@ -72,18 +101,34 @@ jobs:
             jq -er .html_url <<< "$run_data" > "art/$set/run-url.txt"
           }
 
-          check_package "$LINUX_RUN_ID" foafnaut-native-linux-x86_64 \
-            'native-linux-package:Verify and archive the package' \
-            'native-window:Verify the downloaded Linux package' \
-            'native-window:Verify the displayed window' \
-            'native-window:Verify HTTPS resources and navigation' \
-            'native-window:Verify the native address field and Back button' \
-            'native-window:Verify controlled HTTPS stylesheet, image, link and Back'
-          check_package "$MACOS_RUN_ID" foafnaut-native-darwin-arm64 \
-            'native-macos-package:Verify and extract the native engine' \
-            'native-macos-package:Build and verify the Apple Silicon desktop package'
+          if [[ "$PLATFORMS" != macos ]]; then
+            check_package "$LINUX_RUN_ID" foafnaut-native-linux-x86_64 .github/workflows/foafnaut-host-tests.yml \
+              'native-linux-package:Verify and archive the package' \
+              'native-window:Verify the downloaded Linux package' \
+              'native-window:Verify the displayed window' \
+              'native-window:Verify HTTPS resources and navigation' \
+              'native-window:Verify the native address field and Back button' \
+              'native-window:Verify controlled HTTPS stylesheet, image, link and Back'
+          fi
+          if [[ "$PLATFORMS" != linux ]]; then
+            check_package "$MACOS_RUN_ID" foafnaut-native-darwin-arm64 .github/workflows/foafnaut-host-tests.yml \
+              'native-macos-package:Verify and extract the native engine' \
+              'native-macos-package:Build and verify the Apple Silicon desktop package'
+          fi
+          if [[ -n "$MACOS_ENGINE_RUN_ID" ]]; then
+            if [[ "$PLATFORMS" == linux ]]; then
+              echo 'Select macos or both to publish the Apple Silicon renderer' >&2
+              exit 1
+            fi
+            check_package "$MACOS_ENGINE_RUN_ID" foafnaut-engine-darwin-arm64 .github/workflows/foafnaut-macos.yml \
+              'libweb-render.dylib arm64:Retain the requested engine release marker' \
+              'libweb-render.dylib arm64:Build libweb-render.dylib' \
+              'libweb-render.dylib arm64:Package' \
+              'libweb-render.dylib arm64:Gate, one WPT page through the runner with this library'
+          fi
 
       - uses: actions/download-artifact@v4
+        if: inputs.platforms != 'macos'
         with:
           name: foafnaut-native-linux-x86_64
           path: art/foafnaut-native-linux-x86_64
@@ -91,30 +136,70 @@ jobs:
           github-token: ${{ github.token }}
 
       - uses: actions/download-artifact@v4
+        if: inputs.platforms != 'linux'
         with:
           name: foafnaut-native-darwin-arm64
           path: art/foafnaut-native-darwin-arm64
           run-id: ${{ inputs.macos_run_id }}
           github-token: ${{ github.token }}
 
-      - name: Verify both archives before promoting either
+      - uses: actions/download-artifact@v4
+        if: inputs.macos_engine_run_id != ''
+        with:
+          name: foafnaut-engine-darwin-arm64
+          path: art/foafnaut-engine-darwin-arm64
+          run-id: ${{ inputs.macos_engine_run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Verify all selected archives before promotion
         env:
           SHA: ${{ inputs.core_sha }}
+          PUBLISH_SETS: ${{ steps.platforms.outputs.sets }}
         run: |
           set -euo pipefail
-          for set in foafnaut-native-darwin-arm64 foafnaut-native-linux-x86_64; do
+          for set in $PUBLISH_SETS; do
             dir="art/$set"
             python3 scripts/native-release-record.py "$set" "$SHA" "$dir/$set.tar.gz" \
               "$(cat "$dir/built-at.txt")" "$(cat "$dir/run-url.txt")" "$dir/build-info.json"
           done
+
+      - name: Verify the original tagged BubblePopKit archive
+        if: inputs.macos_engine_run_id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ inputs.core_sha }}
+        run: |
+          set -euo pipefail
+          dir=art/foafnaut-engine-darwin-arm64
+          version=$(python3 scripts/verify-macos-engine-release.py "$dir" "$SHA" "$(cat "$dir/run-url.txt")")
+          test "$(gh api "repos/danbri/factoidal-core/commits/v$version" --jq .sha)" = "$SHA"
 
       - name: Publish the checked native archives
         env:
           GH_TOKEN: ${{ github.token }}
           SHA: ${{ inputs.core_sha }}
           REF: main
-          PUBLISH_SETS: foafnaut-native-darwin-arm64 foafnaut-native-linux-x86_64
+          PUBLISH_SETS: ${{ steps.platforms.outputs.sets }}
           FOAFNAUT_NATIVE_DESKTOP: 'true'
         run: |
           export SHORT=${SHA:0:12}
           scripts/publish.sh
+
+      - name: Publish the original tagged BubblePopKit archive
+        if: inputs.macos_engine_run_id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ inputs.core_sha }}
+        run: |
+          set -euo pipefail
+          set=foafnaut-engine-darwin-arm64
+          dir="art/$set"
+          tag="build-${SHA:0:12}-$set"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Preserving published release $tag"
+            exit 0
+          fi
+          run_url=$(cat "$dir/run-url.txt")
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --latest=false --title "$tag" \
+            --notes "The BubblePopKit renderer for Apple Silicon, from https://github.com/danbri/factoidal-core/commit/$SHA. The original archive passed the standalone renderer build and WPT smoke in $run_url. It contains foafnaut/libweb-render.dylib and its build metadata." \
+            "$dir/$set.tar.gz" "$dir/build-info.json"
