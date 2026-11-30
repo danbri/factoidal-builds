@@ -26,8 +26,12 @@ on:
         description: 'factoidal-core commit (the one the engines run built)'
         required: true
       engines_run_id:
-        description: 'build.yml run whose foafnaut-engines artifact to test'
+        description: 'build.yml producer run for the engines or held web artefact'
         required: true
+      web_candidate_artifact_id:
+        description: 'Replay Paralliverse and GDSL on this exact lean-wasm artefact from engines_run_id'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -35,6 +39,7 @@ permissions:
 
 jobs:
   host-tests:
+    if: github.event_name != 'workflow_dispatch' || inputs.web_candidate_artifact_id == ''
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -61,3 +66,69 @@ jobs:
       - name: test.sh on the engines (every check; all failures listed at the end)
         shell: bash
         run: bash core/labs/demos/foafnaut/test.sh --skip-build
+
+  held-web-candidate:
+    if: github.event_name == 'workflow_dispatch' && inputs.web_candidate_artifact_id != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      SOURCE_COMMIT: ${{ inputs.core_ref }}
+      PRODUCER_RUN: ${{ inputs.engines_run_id }}
+      ARTIFACT_ID: ${{ inputs.web_candidate_artifact_id }}
+      EVIDENCE: ${{ runner.temp }}/held-web-candidate
+      REQUIRE_EXACT_PARALLIVERSE_RUNTIME: '1'
+      REQUIRE_EXACT_GDSL_RUNTIME: '1'
+    steps:
+      - name: Require exact source and run inputs
+        shell: bash
+        run: |
+          [[ "$SOURCE_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$PRODUCER_RUN" =~ ^[1-9][0-9]*$ && "$ARTIFACT_ID" =~ ^[1-9][0-9]*$ ]]
+      - uses: actions/checkout@v4
+        with:
+          path: builds
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: danbri/factoidal-core
+          ref: ${{ env.SOURCE_COMMIT }}
+          path: core
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify and install the held web artefact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 builds/scripts/verify-web-candidate.py core "$SOURCE_COMMIT" "$PRODUCER_RUN" \
+            "$ARTIFACT_ID" "$EVIDENCE/provenance.json"
+      - name: Build and verify the rendered candidate
+        working-directory: core
+        run: |
+          third_party/eleventy/install.sh docs
+          (cd docs && npx --offline @11ty/eleventy --quiet --output=_site)
+          python3 ../builds/scripts/verify-web-candidate.py . "$SOURCE_COMMIT" "$PRODUCER_RUN" \
+            "$ARTIFACT_ID" "$EVIDENCE/provenance.json" --site docs/_site
+      - name: Run the existing Paralliverse and GDSL browser smokes
+        working-directory: core
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout --kill-after=10s 420s node tools/paralliverse-browser-smoke.mjs \
+            docs/_site "$EVIDENCE/paralliverse" "$SOURCE_COMMIT" | tee "$EVIDENCE/paralliverse.log"
+          npm install --prefix "$RUNNER_TEMP/gdsl-browser-tools" \
+            --ignore-scripts --no-audit --no-fund --save-exact playwright@1.62.1
+          export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/gdsl-browser-binaries"
+          "$RUNNER_TEMP/gdsl-browser-tools/node_modules/.bin/playwright" install --with-deps chromium
+          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/gdsl-browser-tools/node_modules/playwright/index.mjs"
+          timeout --kill-after=10s 240s node tests/web-demos/gdsl_app_browser.mjs \
+            --report "$EVIDENCE/gdsl-app-browser.json" --screenshots "$EVIDENCE/gdsl-browser-screenshots" \
+            | tee "$EVIDENCE/gdsl-app-browser.log"
+          python3 ../builds/scripts/verify-web-candidate.py . "$SOURCE_COMMIT" "$PRODUCER_RUN" \
+            "$ARTIFACT_ID" "$EVIDENCE/provenance.json" --site docs/_site
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: held-web-candidate-browser-evidence
+          path: ${{ runner.temp }}/held-web-candidate/
