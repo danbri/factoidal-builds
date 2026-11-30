@@ -22,7 +22,7 @@ jobs:
         with:
           name: foafnaut-native-linux-x86_64
           path: native
-          run-id: '46314677649'
+          run-id: '46351238687'
           github-token: ${{ github.token }}
       - name: Exercise one HTTPS session in the isolated X11 window
         shell: bash
@@ -43,5 +43,5 @@ jobs:
               tar -xzf foafnaut-native-linux-x86_64.tar.gz
               export VK_DRIVER_FILES=$(find /usr/share/vulkan/icd.d -name "lvp_icd*.json" -print -quit)
               test -n "$VK_DRIVER_FILES"
-              bash ./run-https-acceptance-isolated.sh ./foafnaut-native-linux-x86_64
+              bash ./run-https-acceptance-isolated.sh ./foafnaut-native-linux-x86_64 --browser
             '
