@@ -47,6 +47,11 @@ on:
         description: 'core_ref is a branch, tag or commit that need not be on main: build and gate it, keep it as the artifact foafnaut-engine-darwin-arm64 of this run (5 days), publish no release'
         type: boolean
         default: false
+      mac_runner:
+        description: 'Where the macOS job runs: auto, github, or self-hosted'
+        type: choice
+        options: [auto, github, self-hosted]
+        default: auto
 
 permissions:
   contents: read
@@ -94,6 +99,7 @@ jobs:
           MAC_RUNNER: ${{ vars.MAC_RUNNER }}
           EVENT: ${{ github.event_name }}
           REPO: ${{ github.repository }}
+          MODE: ${{ inputs.mac_runner }}
           NEED_GIB: '10'
           LEAD_H: '2'
         run: python3 scripts/mac-runs-on.py
@@ -115,6 +121,8 @@ jobs:
           repository: ${{ env.CORE_REPO }}
           ref: ${{ needs.resolve.outputs.sha }}
           path: core
+      - name: Check that the macOS compiler can run
+        run: xcrun clang --version
       - name: Install elan and the pinned Lean
         shell: bash
         run: |
