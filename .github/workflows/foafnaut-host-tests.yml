@@ -477,6 +477,7 @@ jobs:
       CORE_SHA: ${{ inputs.core_ref }}
       PACKAGE_RUN: ${{ inputs.engines_run_id }}
       VERIFIER_SHA: ca1fbeb101e440cb7eaaa01df29218f4e1dbac73
+      B995_WHEEL_PROBE_SHA: 1bb90611bff9ca6a38f9f473e849673e76631990
     steps:
       - name: Require an exact candidate and package run
         shell: bash
@@ -537,6 +538,45 @@ jobs:
                   raise SystemExit("Signed archive has no package checksum manifest")
               archive.extractall(destination, members=members, filter="data")
           PYEXTRACT
+      # The signed b995 product stays fixed while the reviewed wheel assertion is replayed.
+      - uses: actions/checkout@v4
+        if: inputs.core_ref == 'b9952236fd9ab403effb39715fe788284d32b406'
+        with:
+          repository: danbri/factoidal-core
+          ref: ${{ env.B995_WHEEL_PROBE_SHA }}
+          path: wheel-probe
+          persist-credentials: false
+          sparse-checkout: |
+            /labs/demos/foafnaut/native-desktop/src/main.rs
+          sparse-checkout-cone-mode: false
+      - name: Apply the pinned b995 wheel assertion to the test harness
+        if: inputs.core_ref == 'b9952236fd9ab403effb39715fe788284d32b406'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C core rev-parse HEAD)" = "$CORE_SHA"
+          test "$(git -C wheel-probe rev-parse HEAD)" = "$B995_WHEEL_PROBE_SHA"
+          test "$(git -C wheel-probe cat-file commit HEAD | sed -n '2s/^parent //p')" = "$CORE_SHA"
+          python3 - <<'PYPROBE'
+          from pathlib import Path
+          import subprocess
+
+          path = "labs/demos/foafnaut/native-desktop/src/main.rs"
+          product = subprocess.check_output(["git", "-C", "core", "show", f"HEAD:{path}"])
+          probe = subprocess.check_output(["git", "-C", "wheel-probe", "show", f"HEAD:{path}"])
+          target = Path("core") / path
+          boundary = b"\n#[cfg(test)]\nmod tests {\n"
+          if product.count(boundary) != 1 or probe.count(boundary) != 1:
+              raise SystemExit("Expected one final native tests module in each source")
+          prefix, old_tests = product.split(boundary)
+          probe_prefix, new_tests = probe.split(boundary)
+          if prefix != probe_prefix or target.read_bytes() != product:
+              raise SystemExit("Exact native production source does not match")
+          if new_tests == old_tests:
+              raise SystemExit("Pinned native tests are identical")
+          target.write_bytes(prefix + boundary + new_tests)
+          PYPROBE
+          printf 'PROBE_SOURCE_SHA=%s\n' "$B995_WHEEL_PROBE_SHA" >> "$GITHUB_ENV"
       - name: Compile the exact-source installed test harness
         shell: bash
         run: |
@@ -567,7 +607,8 @@ jobs:
           shasum -a 256 -c <<< "$checksum"
           tail -n 1 "$RUNNER_TEMP/installed-test.log" | jq -e \
             --arg archive "${checksum%% *}" --arg run "$PACKAGE_RUN" --arg verifier "$VERIFIER_SHA" \
-            '. + {archiveSha256: $archive, packageRunId: $run, verifierCommit: $verifier}' \
+            --arg probe "${PROBE_SOURCE_SHA:-$CORE_SHA}" \
+            '. + {archiveSha256: $archive, packageRunId: $run, verifierCommit: $verifier, probeSourceCommit: $probe}' \
             | tee "$RUNNER_TEMP/macos-installed-test-receipt.json" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
