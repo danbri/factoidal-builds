@@ -25,7 +25,12 @@ def main():
     core = Path(sys.argv[1]).resolve(strict=True)
     lab = core / LAB
     builder = lab / "build-web-render.sh"
-    head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=core, text=True).strip()
+    try:
+        head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=core,
+                                       stderr=subprocess.DEVNULL, text=True).strip()
+    except subprocess.CalledProcessError:
+        # Source archives still use Core's normal builder without a Git stamp.
+        head = ""
     if head != RELEASE:
         os.execvp("bash", ["bash", str(builder), "--native"])
 
