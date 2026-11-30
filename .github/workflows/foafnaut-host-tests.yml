@@ -155,6 +155,9 @@ jobs:
           compression-level: 0
       - name: Verify the displayed window
         id: displayed-window
+        env:
+          # Xvfb has no real vertical blank for the Mesa software Vulkan driver.
+          MESA_VK_WSI_PRESENT_MODE: immediate
         run: |
           set -euo pipefail
           bundle="$RUNNER_TEMP/foafnaut-native-linux-x86_64"
@@ -173,6 +176,8 @@ jobs:
 
       - name: Verify HTTPS resources and navigation
         if: ${{ !cancelled() && inputs.verify_native_https && (success() || steps.displayed-window.conclusion == 'failure') }}
+        env:
+          MESA_VK_WSI_PRESENT_MODE: immediate
         run: |
           set -euo pipefail
           bundle="$RUNNER_TEMP/foafnaut-native-linux-x86_64"
@@ -186,6 +191,8 @@ jobs:
 
       - name: Verify the native address field and Back button
         if: ${{ !cancelled() && inputs.verify_native_chrome && (success() || steps.displayed-window.conclusion == 'failure') }}
+        env:
+          MESA_VK_WSI_PRESENT_MODE: immediate
         run: |
           set -euo pipefail
           bundle="$RUNNER_TEMP/foafnaut-native-linux-x86_64"
