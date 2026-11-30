@@ -13,6 +13,8 @@ name: Foafnaut host tests
 # against the engines of an earlier build.yml run (artifacts are kept 7 days):
 #   gh workflow run foafnaut-host-tests.yml -f core_ref=<sha> -f engines_run_id=<run>
 # The engines must be built from the same core commit for the result to mean anything.
+# Set native_macos_installed=true and use the signed package producer for engines_run_id
+# to verify the installed Apple Silicon package against its exact core source.
 
 on:
   workflow_call:
@@ -26,7 +28,7 @@ on:
         description: 'factoidal-core commit (the one the engines run built)'
         required: true
       engines_run_id:
-        description: 'Run with the engine or native worker artifact to test'
+        description: 'Run with the engine, native worker or signed Mac package artifact to test'
         required: true
       native_worker_sha:
         description: 'Expected source commit of the Linux native worker. When set, run the Rust desktop smoke instead.'
@@ -61,6 +63,10 @@ on:
         description: 'Run the Wayland window check on a prebuilt Linux native desktop package from this run'
         required: false
         default: ''
+      native_macos_installed:
+        description: 'Run the installed tests against the signed Apple Silicon package from engines_run_id'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -68,7 +74,7 @@ permissions:
 
 jobs:
   host-tests:
-    if: github.event_name != 'workflow_dispatch' || (inputs.native_worker_sha == '' && inputs.native_macos_engine_sha == '' && inputs.native_wayland_package_run == '')
+    if: github.event_name != 'workflow_dispatch' || (!inputs.native_macos_installed && inputs.native_worker_sha == '' && inputs.native_macos_engine_sha == '' && inputs.native_wayland_package_run == '')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -97,7 +103,7 @@ jobs:
         run: bash core/labs/demos/foafnaut/test.sh --skip-build
 
   native-window:
-    if: github.event_name == 'workflow_dispatch' && inputs.native_worker_sha != ''
+    if: github.event_name == 'workflow_dispatch' && !inputs.native_macos_installed && inputs.native_worker_sha != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -302,7 +308,7 @@ jobs:
           if-no-files-found: error
 
   native-wayland:
-    if: github.event_name == 'workflow_dispatch' && inputs.native_wayland_package_run != ''
+    if: github.event_name == 'workflow_dispatch' && !inputs.native_macos_installed && inputs.native_wayland_package_run != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -345,7 +351,7 @@ jobs:
             "$bundle/foafnaut-native-desktop" "$bundle/libweb-render.so" "$bundle/libnative-window.so"
 
   wait-for-native-macos-engine:
-    if: github.event_name == 'workflow_dispatch' && inputs.native_macos_engine_sha != ''
+    if: github.event_name == 'workflow_dispatch' && !inputs.native_macos_installed && inputs.native_macos_engine_sha != ''
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -378,7 +384,7 @@ jobs:
 
   native-macos-package:
     needs: wait-for-native-macos-engine
-    if: github.event_name == 'workflow_dispatch' && inputs.native_macos_engine_sha != ''
+    if: github.event_name == 'workflow_dispatch' && !inputs.native_macos_installed && inputs.native_macos_engine_sha != ''
     runs-on: macos-15
     timeout-minutes: 15
     steps:
@@ -462,3 +468,109 @@ jobs:
           path: ${{ runner.temp }}/foafnaut-native-darwin-arm64.tar.gz
           if-no-files-found: error
           compression-level: 0
+
+  native-macos-installed:
+    if: github.event_name == 'workflow_dispatch' && inputs.native_macos_installed
+    runs-on: macos-15
+    timeout-minutes: 20
+    env:
+      CORE_SHA: ${{ inputs.core_ref }}
+      PACKAGE_RUN: ${{ inputs.engines_run_id }}
+      VERIFIER_SHA: ca1fbeb101e440cb7eaaa01df29218f4e1dbac73
+    steps:
+      - name: Require an exact candidate and package run
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$CORE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$PACKAGE_RUN" =~ ^[1-9][0-9]*$ ]]
+          test "$(uname -m)" = arm64
+      - uses: actions/checkout@v4
+        with:
+          repository: danbri/factoidal-core
+          ref: ${{ env.CORE_SHA }}
+          path: core
+          persist-credentials: false
+          sparse-checkout: |
+            labs/demos/foafnaut/native-desktop
+            npm/factoidal
+      - uses: actions/checkout@v4
+        with:
+          repository: danbri/factoidal-core
+          ref: ${{ env.VERIFIER_SHA }}
+          path: verifier
+          persist-credentials: false
+          sparse-checkout: labs/demos/foafnaut/native-desktop/verify-macos-installed-candidate.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: foafnaut-native-darwin-arm64
+          path: ${{ runner.temp }}/signed-candidate
+          run-id: ${{ env.PACKAGE_RUN }}
+          github-token: ${{ github.token }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Extract the signed package into an empty directory
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - "$RUNNER_TEMP/signed-candidate" <<'PYEXTRACT'
+          from pathlib import Path, PurePosixPath
+          import sys
+          import tarfile
+
+          directory = Path(sys.argv[1])
+          bundle = "foafnaut-native-darwin-arm64"
+          destination = directory / "unpacked"
+          destination.mkdir()
+          with tarfile.open(directory / (bundle + ".tar.gz"), "r:gz") as archive:
+              members = archive.getmembers()
+              paths = set()
+              for member in members:
+                  path = PurePosixPath(member.name)
+                  if (not path.parts or path.parts[0] != bundle
+                          or ".." in path.parts or path in paths):
+                      raise SystemExit(f"Unexpected signed archive member {member.name!r}")
+                  paths.add(path)
+              if PurePosixPath(bundle, "SHA256SUMS") not in paths:
+                  raise SystemExit("Signed archive has no package checksum manifest")
+              archive.extractall(destination, members=members, filter="data")
+          PYEXTRACT
+      - name: Compile the exact-source installed test harness
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C core rev-parse HEAD)" = "$CORE_SHA"
+          test "$(git -C verifier rev-parse HEAD)" = "$VERIFIER_SHA"
+          export FOAFNAUT_HOST_COMMIT="$CORE_SHA"
+          FOAFNAUT_HOST_VERSION=$(jq -er '.version | strings | select(length > 0)' core/npm/factoidal/package.json)
+          export FOAFNAUT_HOST_VERSION
+          manifest=core/labs/demos/foafnaut/native-desktop/Cargo.toml
+          cargo test --locked --no-run --bin foafnaut-native-desktop --manifest-path "$manifest" \
+            --message-format=json | jq -sre '
+              [ .[] | select(.reason == "compiler-artifact" and .profile.test
+                and .target.name == "foafnaut-native-desktop" and .executable != null) | .executable ]
+              | if length == 1 then .[0] else error("expected one Rust test executable") end
+            ' > "$RUNNER_TEMP/installed-test-path"
+      - name: Verify the signed bundle and run the installed-engine tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/signed-candidate"
+          bundle=foafnaut-native-darwin-arm64
+          archive="$stage/$bundle.tar.gz"
+          checksum=$(shasum -a 256 "$archive")
+          python3 verifier/labs/demos/foafnaut/native-desktop/verify-macos-installed-candidate.py \
+            "$stage/unpacked/$bundle" "$CORE_SHA" "$(cat "$RUNNER_TEMP/installed-test-path")" \
+            | tee "$RUNNER_TEMP/installed-test.log"
+          shasum -a 256 -c <<< "$checksum"
+          tail -n 1 "$RUNNER_TEMP/installed-test.log" | jq -e \
+            --arg archive "${checksum%% *}" --arg run "$PACKAGE_RUN" --arg verifier "$VERIFIER_SHA" \
+            '. + {archiveSha256: $archive, packageRunId: $run, verifierCommit: $verifier}' \
+            | tee "$RUNNER_TEMP/macos-installed-test-receipt.json" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: foafnaut-macos-installed-test-receipt
+          path: ${{ runner.temp }}/macos-installed-test-receipt.json
+          if-no-files-found: error
