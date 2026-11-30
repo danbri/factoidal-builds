@@ -5,12 +5,14 @@
 # A set is published only when EVERY artifact it needs is present: a job
 # uploads its artifact as its last step, after all its gates, so a missing
 # artifact means a failed gate (or a cancelled job) and the set is skipped.
+# The native desktop promotion workflow checks window-test results separately,
+# because its CI archives are uploaded for diagnosis before those tests finish.
 #
 # build.yml calls this from separate jobs for the Linux CLI and web sets, the
 # Linux browser, and the macOS sets. The Linux browser arrives already packed
 # so the release uses the exact archive that passed the relocated window check.
 #
-# Env: SHA, SHORT, REF, FOAFNAUT, FOAFNAUT_WEB, FOAFNAUT_LINUX_BROWSER,
+# Env: SHA, SHORT, REF, FOAFNAUT, FOAFNAUT_WEB, FOAFNAUT_LINUX_BROWSER, FOAFNAUT_NATIVE_DESKTOP,
 # PUBLISH_SETS (space-separated subset; empty = all), GH_TOKEN, GITHUB_REPOSITORY, GITHUB_RUN_ID.
 # Layout read: art/<artifact>/{stage,stage-native,stage-web,meta}/...
 set -euo pipefail
@@ -63,6 +65,8 @@ declare -A NEEDS=(
   [foafnaut-web]="foafnaut-web/stage"
   [foafnaut-browser-linux-x86_64]="foafnaut-browser-linux-x86_64-candidate"
   [foafnaut-browser-linux-arm64]="foafnaut-browser-linux-arm64-candidate"
+  [foafnaut-native-darwin-arm64]="foafnaut-native-darwin-arm64"
+  [foafnaut-native-linux-x86_64]="foafnaut-native-linux-x86_64"
 )
 # Artifacts that must exist (a gate job passed) but carry no content.
 declare -A REQUIRES=(
@@ -73,6 +77,8 @@ declare -A REQUIRES=(
   [foafnaut-web]=""
   [foafnaut-browser-linux-x86_64]="foafnaut-browser-linux-x86_64-checked"
   [foafnaut-browser-linux-arm64]="foafnaut-browser-linux-arm64-checked"
+  [foafnaut-native-darwin-arm64]=""
+  [foafnaut-native-linux-x86_64]=""
 )
 declare -A TOOLS=(
   [linux-x86_64]="lean-linux-x86_64/meta/toolchains-lean-linux-x86_64.json"
@@ -90,6 +96,9 @@ if [ "${FOAFNAUT:-false}" = true ]; then SETS="$SETS foafnaut-darwin-arm64"; fi
 if [ "${FOAFNAUT_WEB:-false}" = true ]; then SETS="$SETS foafnaut-web"; fi
 if [ "${FOAFNAUT_LINUX_BROWSER:-false}" = true ]; then SETS="$SETS foafnaut-browser-linux-x86_64"; fi
 if [ "${FOAFNAUT_LINUX_BROWSER_ARM64:-false}" = true ]; then SETS="$SETS foafnaut-browser-linux-arm64"; fi
+if [ "${FOAFNAUT_NATIVE_DESKTOP:-false}" = true ]; then
+  SETS="$SETS foafnaut-native-darwin-arm64 foafnaut-native-linux-x86_64"
+fi
 if [ -n "${PUBLISH_SETS:-}" ]; then
   for s in $PUBLISH_SETS; do
     [ -n "${NEEDS[$s]+x}" ] || { echo "::error::PUBLISH_SETS names an unknown set: $s"; exit 1; }
@@ -162,6 +171,13 @@ PY
     fi
     mkdir -p "$OUT/$SET"
     cp "$CANDIDATE/$SET.tar.gz" "$CANDIDATE/build-info.json" "$CHECKED" "$OUT/$SET/"
+  elif [[ "$SET" = foafnaut-native-* ]]; then
+    CANDIDATE="$ART/${NEEDS[$SET]}"
+    mkdir -p "$OUT/$SET"
+    python3 scripts/native-release-record.py "$SET" "$SHA" "$CANDIDATE/$SET.tar.gz" \
+      "$(cat "$CANDIDATE/built-at.txt")" "$(cat "$CANDIDATE/run-url.txt")" \
+      "$OUT/$SET/build-info.json"
+    cp "$CANDIDATE/$SET.tar.gz" "$OUT/$SET/"
   else
     STAGE="$OUT/stage-$SET"
     mkdir -p "$STAGE"
@@ -205,6 +221,9 @@ PY
     ARCH=${SET#foafnaut-browser-linux-}
     INSTALL="Linux $ARCH browser built and tested on Ubuntu 24.04. Extract the archive and run foafnaut-linux-$ARCH/foafnaut. The executable includes Deno and Lean WASM. See the bundled README for desktop dependencies. The extracted archive passed the native X11 window smoke on Xvfb using Mesa software Vulkan."
     EXTRA+=("$OUT/$SET/window-smoke.json")
+  fi
+  if [[ "$SET" = foafnaut-native-* ]]; then
+    INSTALL="Deno-free desktop browser. Extract the archive and run its foafnaut launcher. The Apple Silicon package also contains a Finder app. The exact CI archive and its package manifest were verified before release."
   fi
   # Native sets link GNU MP statically: its licence and source pointer go with them.
   case "$SET" in linux-x86_64|darwin-arm64|foafnaut-darwin-arm64) EXTRA+=("notices/GMP-NOTICE.txt");; esac

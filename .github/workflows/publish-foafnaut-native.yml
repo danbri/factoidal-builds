@@ -1,0 +1,113 @@
+name: Promote checked Foafnaut native packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      core_sha:
+        description: Full factoidal-core main commit used by the hosts and engines
+        required: true
+        type: string
+      linux_run_id:
+        description: Successful Foafnaut host tests run with a checked native Linux package
+        required: true
+        type: string
+      macos_run_id:
+        description: Successful Foafnaut host tests run with a checked Apple Silicon package
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  promote:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the package build and its gates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ inputs.core_sha }}
+          LINUX_RUN_ID: ${{ inputs.linux_run_id }}
+          MACOS_RUN_ID: ${{ inputs.macos_run_id }}
+        run: |
+          set -euo pipefail
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]]
+          case "$(gh api "repos/danbri/factoidal-core/compare/main...$SHA" --jq .status)" in
+            behind|identical) ;;
+            *) echo 'The source commit must be on factoidal-core main' >&2; exit 1 ;;
+          esac
+
+          check_package() {
+            local run=$1 set=$2 job=$3
+            shift 3
+            [[ "$run" =~ ^[0-9]+$ ]]
+            local api="repos/$GITHUB_REPOSITORY/actions/runs/$run" run_data jobs build_ref attempt
+            run_data=$(gh api "$api")
+            jq -e --arg repo "$GITHUB_REPOSITORY" '
+              .head_repository.full_name == $repo and
+              .path == ".github/workflows/foafnaut-host-tests.yml" and
+              .status == "completed" and .conclusion == "success"' <<< "$run_data" >/dev/null
+            build_ref=$(jq -er '.head_sha | select(test("^[0-9a-f]{40}$"))' <<< "$run_data")
+            case "$(gh api "repos/$GITHUB_REPOSITORY/compare/main...$build_ref" --jq .status)" in
+              behind|identical) ;;
+              *) echo "Package workflow source is outside builds main: $run" >&2; exit 1 ;;
+            esac
+            attempt=$(jq -er .run_attempt <<< "$run_data")
+            jobs=$(gh api "$api/attempts/$attempt/jobs?per_page=100")
+            local step
+            for step in "$@"; do
+              jq -e --arg job "$job" --arg step "$step" '
+                any(.jobs[]; .name == $job and .conclusion == "success" and
+                  any(.steps[]; .name == $step and .conclusion == "success"))' <<< "$jobs" >/dev/null
+            done
+            mkdir -p "art/$set"
+            jq -er .created_at <<< "$run_data" > "art/$set/built-at.txt"
+            jq -er .html_url <<< "$run_data" > "art/$set/run-url.txt"
+          }
+
+          check_package "$LINUX_RUN_ID" foafnaut-native-linux-x86_64 native-window \
+            'Verify and archive the package' 'Verify the displayed window' \
+            'Verify HTTPS resources and navigation' 'Verify the native address field and Back button'
+          check_package "$MACOS_RUN_ID" foafnaut-native-darwin-arm64 native-macos-package \
+            'Verify and extract the native engine' 'Build and verify the Apple Silicon desktop package'
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: foafnaut-native-linux-x86_64
+          path: art/foafnaut-native-linux-x86_64
+          run-id: ${{ inputs.linux_run_id }}
+          github-token: ${{ github.token }}
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: foafnaut-native-darwin-arm64
+          path: art/foafnaut-native-darwin-arm64
+          run-id: ${{ inputs.macos_run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Verify both archives before promoting either
+        env:
+          SHA: ${{ inputs.core_sha }}
+        run: |
+          set -euo pipefail
+          for set in foafnaut-native-darwin-arm64 foafnaut-native-linux-x86_64; do
+            dir="art/$set"
+            python3 scripts/native-release-record.py "$set" "$SHA" "$dir/$set.tar.gz" \
+              "$(cat "$dir/built-at.txt")" "$(cat "$dir/run-url.txt")" "$dir/build-info.json"
+          done
+
+      - name: Publish the checked native archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ inputs.core_sha }}
+          REF: main
+          PUBLISH_SETS: foafnaut-native-darwin-arm64 foafnaut-native-linux-x86_64
+          FOAFNAUT_NATIVE_DESKTOP: 'true'
+        run: |
+          export SHORT=${SHA:0:12}
+          scripts/publish.sh
