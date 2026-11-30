@@ -10,7 +10,9 @@ LAB="$CORE/labs/demos/foafnaut"
 POLICY_CHECK="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/check-foafnaut-policy.py"
 PACKAGE="$OUT/stage/foafnaut"
 # The native engine first: a core that makes libweb-render.dylib ships it beside the window program.
-if [ -f "$LAB/build-web-render.sh" ]; then bash "$LAB/build-web-render.sh" --native; fi
+if [ -f "$LAB/build-web-render.sh" ]; then
+  python3 "$(dirname "$POLICY_CHECK")/build-foafnaut-native-renderer.py" "$CORE"
+fi
 bash "$LAB/build-executables.sh" "$PACKAGE"
 # A newer core packager includes a checksummed inventory with additional sources.
 # Keep that inventory intact; add these files only for older core revisions.

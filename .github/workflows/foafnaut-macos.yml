@@ -184,7 +184,7 @@ jobs:
           export LEANC_ID="$(tr -d ' \n' < core/formal/lean4/lean-toolchain) darwin-arm64"
           T0=$(date +%s)
           # heavy-step.sh: on the owner's Mac, the 4 GiB floor and the Lean build lock; else as is.
-          PATH="$HOME/leanc-shim:$PATH" bash builds/scripts/heavy-step.sh bash core/labs/demos/foafnaut/build-web-render.sh --native > "$LOG" 2>&1
+          PATH="$HOME/leanc-shim:$PATH" bash builds/scripts/heavy-step.sh python3 builds/scripts/build-foafnaut-native-renderer.py core > "$LOG" 2>&1
           RC=$?
           HITS=$(wc -c < "$HOME/leanc-cache/.hits" 2>/dev/null | tr -d ' ' || echo 0); MISSES=$(wc -c < "$HOME/leanc-cache/.misses" 2>/dev/null | tr -d ' ' || echo 0)
           echo "misses=${MISSES:-0}" >> "$GITHUB_OUTPUT"
