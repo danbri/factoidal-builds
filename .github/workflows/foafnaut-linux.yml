@@ -366,8 +366,7 @@ jobs:
       # foafnaut-macos.yml compares its own pack with this one. After the full run has
       # started, and never fatal: the engine release does not wait for it.
       - name: Render pack
-        if: steps.publish-engine.outputs.created == 'true'
-        if: matrix.arch == 'x86_64'
+        if: matrix.arch == 'x86_64' && steps.publish-engine.outputs.created == 'true'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
