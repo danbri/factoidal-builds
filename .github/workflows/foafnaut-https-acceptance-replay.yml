@@ -35,11 +35,13 @@ jobs:
             -C "$desktop" run-https-acceptance-isolated.sh \
             smoke-linux-https-acceptance.py serve-https-acceptance.py fixtures/https-acceptance |
           docker run --rm -i --network none --cap-add NET_ADMIN \
-            -e MESA_VK_WSI_PRESENT_MODE=immediate -e FOAFNAUT_NATIVE_GPU_TRACE=1 \
+            -e FOAFNAUT_NATIVE_GPU_TRACE=1 \
             foafnaut-https-acceptance bash -ec '
               mkdir -p /tmp/foafnaut-acceptance
               cd /tmp/foafnaut-acceptance
               tar -xf -
               tar -xzf foafnaut-native-linux-x86_64.tar.gz
+              export VK_DRIVER_FILES=$(find /usr/share/vulkan/icd.d -name "lvp_icd*.json" -print -quit)
+              test -n "$VK_DRIVER_FILES"
               bash ./run-https-acceptance-isolated.sh ./foafnaut-native-linux-x86_64
             '
