@@ -869,7 +869,7 @@ jobs:
             install -m 755 builds/release-tests/leanc-cache.sh "$HOME/leanc-shim/leanc"
             export PATH="$HOME/leanc-shim:$PATH"
           fi
-          bash core/labs/demos/foafnaut/build-web-render.sh --native 2>&1 | tee "$RUNNER_TEMP/native-worker.log"
+          python3 builds/scripts/build-foafnaut-native-renderer.py core 2>&1 | tee "$RUNNER_TEMP/native-worker.log"
           lib=core/labs/demos/foafnaut/.build/web-render/engines/libweb-render.so
           test -s "$lib"
           readelf -dW "$lib" > "$RUNNER_TEMP/native-worker-dynamic.txt"

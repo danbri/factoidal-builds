@@ -196,7 +196,7 @@ jobs:
           export LEANC_ID="$(tr -d ' \n' < core/formal/lean4/lean-toolchain) ${{ matrix.arch }}"
           T0=$(date +%s)
           RC=0
-          PATH="$HOME/leanc-shim:$PATH" bash core/labs/demos/foafnaut/build-web-render.sh --native > "$RUNNER_TEMP/build.log" 2>&1 || RC=$?
+          PATH="$HOME/leanc-shim:$PATH" python3 builds/scripts/build-foafnaut-native-renderer.py core > "$RUNNER_TEMP/build.log" 2>&1 || RC=$?
           HITS=$(wc -c < "$HOME/leanc-cache/.hits" 2>/dev/null || echo 0); MISSES=$(wc -c < "$HOME/leanc-cache/.misses" 2>/dev/null || echo 0)
           echo "Build exit $RC in $(( ($(date +%s) - T0) / 60 )) min; C objects: $HITS from the cache, $MISSES compiled." | tee -a "$GITHUB_STEP_SUMMARY"
           echo "misses=$MISSES" >> "$GITHUB_OUTPUT"
