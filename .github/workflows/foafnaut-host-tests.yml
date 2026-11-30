@@ -75,7 +75,6 @@ jobs:
       SOURCE_COMMIT: ${{ inputs.core_ref }}
       PRODUCER_RUN: ${{ inputs.engines_run_id }}
       ARTIFACT_ID: ${{ inputs.web_candidate_artifact_id }}
-      EVIDENCE: ${{ runner.temp }}/held-web-candidate
       REQUIRE_EXACT_PARALLIVERSE_RUNTIME: '1'
       REQUIRE_EXACT_GDSL_RUNTIME: '1'
     steps:
@@ -84,6 +83,7 @@ jobs:
         run: |
           [[ "$SOURCE_COMMIT" =~ ^[0-9a-f]{40}$ ]]
           [[ "$PRODUCER_RUN" =~ ^[1-9][0-9]*$ && "$ARTIFACT_ID" =~ ^[1-9][0-9]*$ ]]
+          printf 'EVIDENCE=%s\n' "$RUNNER_TEMP/held-web-candidate" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
         with:
           path: builds
