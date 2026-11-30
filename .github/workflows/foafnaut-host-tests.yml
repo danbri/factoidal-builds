@@ -144,7 +144,7 @@ jobs:
           c243cea2a0665429e7f5234a088e7d0de22445c20282fc82cf5a4d24b8cd4caf  foafnaut-linux-x86_64.tar.gz
           f2b121436df58c06fa35e753d16e42e41607257ec95d02d079e696f86037f8e6  foafnaut-web.tar.gz
           SUMS
-            tar -xOf foafnaut-linux-x86_64.tar.gz foafnaut/libweb-render.so > baseline.so
+            tar -xOf foafnaut-linux-x86_64.tar.gz ./foafnaut/libweb-render.so > baseline.so
             printf '%s  %s\n' "$ENGINE_OLD" baseline.so | sha256sum -c
           )
           runtime=harness/labs/demos/foafnaut/.build/native-html/runtime
