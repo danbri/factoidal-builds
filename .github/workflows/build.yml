@@ -544,6 +544,10 @@ jobs:
           repository: ${{ env.CORE_REPO }}
           ref: ${{ needs.resolve.outputs.sha }}
           path: core
+      - name: Retain the requested engine release marker
+        env:
+          CORE_REF: ${{ inputs.core_ref }}
+        run: bash builds/scripts/fetch-engine-release-tag.sh core "$CORE_REF"
       - name: Install elan
         run: |
           curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
@@ -816,6 +820,10 @@ jobs:
           ref: ${{ needs.resolve.outputs.sha }}
           path: core
           persist-credentials: false
+      - name: Retain the requested engine release marker
+        env:
+          CORE_REF: ${{ inputs.core_ref }}
+        run: bash builds/scripts/fetch-engine-release-tag.sh core "$CORE_REF"
       - name: Install elan and native build dependencies
         run: |
           set -euo pipefail

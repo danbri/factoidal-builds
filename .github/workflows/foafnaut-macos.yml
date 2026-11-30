@@ -121,6 +121,10 @@ jobs:
           repository: ${{ env.CORE_REPO }}
           ref: ${{ needs.resolve.outputs.sha }}
           path: core
+      - name: Retain the requested engine release marker
+        env:
+          CORE_REF: ${{ inputs.core_ref }}
+        run: bash builds/scripts/fetch-engine-release-tag.sh core "$CORE_REF"
       - name: Check that the macOS compiler can run
         run: xcrun clang --version
       - name: Install elan and the pinned Lean
