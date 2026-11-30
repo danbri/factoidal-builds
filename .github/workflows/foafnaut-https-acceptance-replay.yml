@@ -27,21 +27,9 @@ jobs:
       - name: Exercise one HTTPS session in the isolated X11 window
         shell: bash
         run: |
-          desktop="$PWD/core/labs/demos/foafnaut/native-desktop"
-          docker build -f "$desktop/fixtures/https-acceptance/Containerfile" \
-            -t foafnaut-https-acceptance "$desktop/fixtures/https-acceptance"
-          tar --format=ustar -cf - \
-            -C "$PWD/native" foafnaut-native-linux-x86_64.tar.gz \
-            -C "$desktop" run-https-acceptance-isolated.sh \
-            smoke-linux-https-acceptance.py serve-https-acceptance.py fixtures/https-acceptance |
-          docker run --rm -i --network none --cap-add NET_ADMIN \
-            -e FOAFNAUT_NATIVE_GPU_TRACE=1 \
-            foafnaut-https-acceptance bash -ec '
-              mkdir -p /tmp/foafnaut-acceptance
-              cd /tmp/foafnaut-acceptance
-              tar -xf -
-              tar -xzf foafnaut-native-linux-x86_64.tar.gz
-              export VK_DRIVER_FILES=$(find /usr/share/vulkan/icd.d -name "lvp_icd*.json" -print -quit)
-              test -n "$VK_DRIVER_FILES"
-              bash ./run-https-acceptance-isolated.sh ./foafnaut-native-linux-x86_64 --browser
-            '
+          set -euo pipefail
+          archive="$PWD/native/foafnaut-native-linux-x86_64.tar.gz"
+          archive_check=$(sha256sum "$archive")
+          bash core/labs/demos/foafnaut/native-desktop/replay-linux-https-acceptance.sh "$archive" --browser
+          sha256sum --check <<< "$archive_check"
+          printf 'Controlled HTTPS acceptance archive SHA-256 `%s`\n' "${archive_check%% *}" | tee -a "$GITHUB_STEP_SUMMARY"
