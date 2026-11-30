@@ -180,44 +180,39 @@ jobs:
             "$PWD/core/labs/demos/foafnaut/native-desktop/text-input.html" --type
 
       # The tested archive keeps the requested host and renderer. This pin
-      # supplies only the public and isolated HTTPS fixture scripts.
+      # supplies only the isolated HTTPS fixture scripts.
       - name: Check out the native HTTPS fixtures
         if: ${{ !cancelled() && steps.native-package-artifact.conclusion == 'success' && (inputs.verify_native_https || inputs.verify_native_chrome || inputs.verify_native_controlled_https) }}
         uses: actions/checkout@v4
         with:
           repository: danbri/factoidal-core
-          ref: 53b99a747110dad70a868df3cec8feac713c5c23
+          ref: c2c323cd12529527e646efdcb386fe82831799a6
           path: native-https-fixtures
           persist-credentials: false
           sparse-checkout: labs/demos/foafnaut/native-desktop
 
       - name: Verify HTTPS resources and navigation
         if: ${{ !cancelled() && inputs.verify_native_https && (success() || steps.displayed-window.conclusion == 'failure') }}
-        env:
-          MESA_VK_WSI_PRESENT_MODE: immediate
         run: |
           set -euo pipefail
           bundle="$RUNNER_TEMP/foafnaut-native-linux-x86_64"
-          driver=$(find /usr/share/vulkan/icd.d -name 'lvp_icd*.json' -print -quit)
-          test -n "$driver"
-          export VK_DRIVER_FILES="$driver" XDG_RUNTIME_DIR="$(mktemp -d)"
+          archive="$bundle.tar.gz"
+          archive_check=$(sha256sum "$archive")
           "$bundle/foafnaut-native-desktop" "$bundle/libweb-render.so" \
             --check-url https://www.iana.org/help/example-domains | jq -e '.stylesheets >= 1 and .images >= 1 and .sceneFloats > 0'
-          bash native-https-fixtures/labs/demos/foafnaut/native-desktop/smoke-linux-navigation.sh \
-            "$bundle/foafnaut-native-desktop" "$bundle/libweb-render.so" "$bundle/libnative-window.so"
+          env -u FOAFNAUT_NATIVE_BOOTSTRAP_URL -u FOAFNAUT_EXPECT_ENGINE_SHA bash \
+            native-https-fixtures/labs/demos/foafnaut/native-desktop/replay-linux-https-acceptance.sh "$archive"
+          sha256sum --check <<< "$archive_check"
 
       - name: Verify the native address field and Back button
         if: ${{ !cancelled() && inputs.verify_native_chrome && (success() || steps.displayed-window.conclusion == 'failure') }}
-        env:
-          MESA_VK_WSI_PRESENT_MODE: immediate
         run: |
           set -euo pipefail
-          bundle="$RUNNER_TEMP/foafnaut-native-linux-x86_64"
-          driver=$(find /usr/share/vulkan/icd.d -name 'lvp_icd*.json' -print -quit)
-          test -n "$driver"
-          export VK_DRIVER_FILES="$driver" XDG_RUNTIME_DIR="$(mktemp -d)"
-          bash native-https-fixtures/labs/demos/foafnaut/native-desktop/smoke-linux-navigation.sh \
-            "$bundle/foafnaut-native-desktop" "$bundle/libweb-render.so" "$bundle/libnative-window.so" --chrome
+          archive="$RUNNER_TEMP/foafnaut-native-linux-x86_64.tar.gz"
+          archive_check=$(sha256sum "$archive")
+          env -u FOAFNAUT_NATIVE_BOOTSTRAP_URL -u FOAFNAUT_EXPECT_ENGINE_SHA bash \
+            native-https-fixtures/labs/demos/foafnaut/native-desktop/replay-linux-https-acceptance.sh "$archive" --address
+          sha256sum --check <<< "$archive_check"
 
       - name: Verify controlled HTTPS stylesheet, image, link and Back
         if: ${{ !cancelled() && inputs.verify_native_controlled_https && steps.native-package-artifact.conclusion == 'success' }}
@@ -225,7 +220,7 @@ jobs:
           WORKER_SHA: ${{ inputs.native_worker_sha }}
         run: |
           set -euo pipefail
-          fixture_sha=53b99a747110dad70a868df3cec8feac713c5c23
+          fixture_sha=c2c323cd12529527e646efdcb386fe82831799a6
           test "$(git -C native-https-fixtures rev-parse HEAD)" = "$fixture_sha"
           host_sha=$(git -C core rev-parse HEAD)
           bundle=foafnaut-native-linux-x86_64
