@@ -26,7 +26,7 @@ on:
         description: 'factoidal-core commit (the one the engines run built)'
         required: true
       engines_run_id:
-        description: 'Run with the engine or native worker artifact to test'
+        description: 'Run with the engine, native worker or typography candidate package to test'
         required: true
       native_worker_sha:
         description: 'Expected source commit of the Linux native worker. When set, run the Rust desktop smoke instead.'
@@ -53,6 +53,10 @@ on:
         description: 'Verify HTTPS asset pixels, link and Back on the exact Linux archive'
         type: boolean
         default: false
+      native_typography_archive_sha256:
+        description: 'Candidate Linux TAR SHA-256. When set, compare the existing package to 0.38.0 typography.'
+        required: false
+        default: ''
       native_benchmark_immediate_present:
         description: 'Diagnose software Vulkan waits by running both X11 benchmark hosts with Mesa immediate presentation'
         type: boolean
@@ -68,7 +72,7 @@ permissions:
 
 jobs:
   host-tests:
-    if: github.event_name != 'workflow_dispatch' || (inputs.native_worker_sha == '' && inputs.native_macos_engine_sha == '' && inputs.native_wayland_package_run == '')
+    if: github.event_name != 'workflow_dispatch' || (inputs.native_worker_sha == '' && inputs.native_macos_engine_sha == '' && inputs.native_wayland_package_run == '' && inputs.native_typography_archive_sha256 == '')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -300,6 +304,91 @@ jobs:
           name: native-input-latency-linux
           path: ${{ runner.temp }}/native-input-latency-linux.json
           if-no-files-found: error
+
+  native-linux-typography:
+    if: github.event_name == 'workflow_dispatch' && inputs.native_typography_archive_sha256 != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: danbri/factoidal-core
+          ref: ${{ inputs.core_ref }}
+          path: core
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: foafnaut-native-linux-x86_64
+          path: ${{ runner.temp }}/typography-candidate
+          run-id: ${{ inputs.engines_run_id }}
+          github-token: ${{ github.token }}
+      - name: Verify and extract the two desktop packages
+        env:
+          CORE_SHA: ${{ inputs.core_ref }}
+          CANDIDATE_SHA256: ${{ inputs.native_typography_archive_sha256 }}
+          BASELINE_SHA256: 9fe644620fc62e206eec827c9b79edba34e80a630b79541128ef529c90c3e483
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          [[ "$CORE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$CANDIDATE_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          test "$(git -C core rev-parse HEAD)" = "$CORE_SHA"
+
+          candidate="$RUNNER_TEMP/typography-candidate"
+          baseline="$RUNNER_TEMP/typography-baseline"
+          candidate_tar="$candidate/foafnaut-native-linux-x86_64.tar.gz"
+          baseline_tar="$baseline/foafnaut-browser-linux-x86_64.tar.gz"
+          mkdir -p "$baseline"
+          printf '%s  %s\n' "$CANDIDATE_SHA256" "$candidate_tar" | sha256sum -c
+          curl --fail --location --retry 3 -o "$baseline_tar" \
+            'https://github.com/danbri/factoidal-builds/releases/download/build-023a9ce1211b-foafnaut-browser-linux-x86_64/foafnaut-browser-linux-x86_64.tar.gz'
+          printf '%s  %s\n' "$BASELINE_SHA256" "$baseline_tar" | sha256sum -c
+          tar -xzf "$candidate_tar" -C "$candidate"
+          tar -xzf "$baseline_tar" -C "$baseline"
+      - name: Install X11 and Vulkan replay dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libsdl2-2.0-0 libcurl4t64 libvulkan1 mesa-vulkan-drivers \
+            xvfb xauth xdotool imagemagick
+      - name: Compare the first presented typography frames
+        env:
+          CORE_SHA: ${{ inputs.core_ref }}
+          # Both hosts use the same software Vulkan driver and present mode on Xvfb.
+          MESA_VK_WSI_PRESENT_MODE: immediate
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/typography-evidence"
+          mkdir -p "$evidence"
+          driver=$(find /usr/share/vulkan/icd.d -name 'lvp_icd*.json' -print -quit)
+          test -n "$driver"
+          export VK_DRIVER_FILES="$driver" XDG_RUNTIME_DIR="$(mktemp -d)"
+          xvfb-run -a -s '-screen 0 800x600x24' \
+            python3 core/labs/demos/foafnaut/native-desktop/typography-parity-linux.py \
+              "$RUNNER_TEMP/typography-baseline/foafnaut-linux-x86_64" \
+              --candidate "$RUNNER_TEMP/typography-candidate/foafnaut-native-linux-x86_64" \
+              --candidate-sha "$CORE_SHA" --evidence "$evidence" 2>&1 | tee "$evidence/replay.log"
+      - name: Record typography outcome
+        if: ${{ !cancelled() }}
+        env:
+          PACKAGE_RUN: ${{ inputs.engines_run_id }}
+          CANDIDATE_SHA256: ${{ inputs.native_typography_archive_sha256 }}
+        run: |
+          {
+            printf '### Linux typography comparison\n\n'
+            printf 'Package run %s, TAR SHA-256 `%s`.\n\n' "$PACKAGE_RUN" "$CANDIDATE_SHA256"
+            report="$RUNNER_TEMP/typography-evidence/typography.json"
+            if [[ -f "$report" ]]; then
+              jq -r '"Parity passed: \(.parityPassed). See the typography evidence artefact for measurements and screenshots."' "$report"
+            else
+              printf 'The comparison did not complete. See the job log and any replay evidence.\n'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: foafnaut-linux-typography-evidence
+          path: ${{ runner.temp }}/typography-evidence
+          if-no-files-found: ignore
 
   native-wayland:
     if: github.event_name == 'workflow_dispatch' && inputs.native_wayland_package_run != ''
