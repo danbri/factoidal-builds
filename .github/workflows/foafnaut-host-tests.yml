@@ -15,6 +15,7 @@ name: Foafnaut host tests
 # The engines must be built from the same core commit for the result to mean anything.
 # Set native_macos_installed=true and use the signed package producer for engines_run_id
 # to verify the installed Apple Silicon package against its exact core source.
+# Also set native_macos_live_title=true for a candidate that provides the live title probe.
 
 on:
   workflow_call:
@@ -65,6 +66,10 @@ on:
         default: ''
       native_macos_installed:
         description: 'Run the installed tests against the signed Apple Silicon package from engines_run_id'
+        type: boolean
+        default: false
+      native_macos_live_title:
+        description: 'Require the live-title probe in the signed Mac installed tests'
         type: boolean
         default: false
 
@@ -476,7 +481,8 @@ jobs:
     env:
       CORE_SHA: ${{ inputs.core_ref }}
       PACKAGE_RUN: ${{ inputs.engines_run_id }}
-      VERIFIER_SHA: ca1fbeb101e440cb7eaaa01df29218f4e1dbac73
+      VERIFIER_SHA: ${{ inputs.native_macos_live_title && '264e98e96a46e6dabd0ee2e3e7076340795edfc3' || 'ca1fbeb101e440cb7eaaa01df29218f4e1dbac73' }}
+      REQUIRE_LIVE_TITLE: ${{ inputs.native_macos_live_title }}
       B995_WHEEL_PROBE_SHA: 1bb90611bff9ca6a38f9f473e849673e76631990
     steps:
       - name: Require an exact candidate and package run
@@ -486,6 +492,10 @@ jobs:
           [[ "$CORE_SHA" =~ ^[0-9a-f]{40}$ ]]
           [[ "$PACKAGE_RUN" =~ ^[1-9][0-9]*$ ]]
           test "$(uname -m)" = arm64
+          if [[ "$REQUIRE_LIVE_TITLE" == true && "$CORE_SHA" == b9952236fd9ab403effb39715fe788284d32b406 ]]; then
+            echo "The signed b995 replay uses its original installed probe set."
+            exit 1
+          fi
       - uses: actions/checkout@v4
         with:
           repository: danbri/factoidal-core
@@ -601,9 +611,12 @@ jobs:
           bundle=foafnaut-native-darwin-arm64
           archive="$stage/$bundle.tar.gz"
           checksum=$(shasum -a 256 "$archive")
-          python3 verifier/labs/demos/foafnaut/native-desktop/verify-macos-installed-candidate.py \
-            "$stage/unpacked/$bundle" "$CORE_SHA" "$(cat "$RUNNER_TEMP/installed-test-path")" \
-            | tee "$RUNNER_TEMP/installed-test.log"
+          verify=(python3 verifier/labs/demos/foafnaut/native-desktop/verify-macos-installed-candidate.py
+            "$stage/unpacked/$bundle" "$CORE_SHA" "$(cat "$RUNNER_TEMP/installed-test-path")")
+          if [[ "$REQUIRE_LIVE_TITLE" == true ]]; then
+            verify+=(--require-live-title)
+          fi
+          "${verify[@]}" | tee "$RUNNER_TEMP/installed-test.log"
           shasum -a 256 -c <<< "$checksum"
           tail -n 1 "$RUNNER_TEMP/installed-test.log" | jq -e \
             --arg archive "${checksum%% *}" --arg run "$PACKAGE_RUN" --arg verifier "$VERIFIER_SHA" \
