@@ -207,15 +207,37 @@ jobs:
           core/labs/demos/foafnaut/native-desktop/smoke-linux-navigation.sh \
             "$bundle/foafnaut-native-desktop" "$bundle/libweb-render.so" "$bundle/libnative-window.so" --chrome
 
+      # The archive retains the requested host and renderer. The pin supplies
+      # only the disposable guest fixture, including directory access for Python.
+      - name: Check out the controlled HTTPS fixture
+        if: ${{ !cancelled() && inputs.verify_native_controlled_https && steps.native-package-artifact.conclusion == 'success' }}
+        uses: actions/checkout@v4
+        with:
+          repository: danbri/factoidal-core
+          ref: e9215fb193b6f9ede512900a3cd3818cd8423d8b
+          path: controlled-https-fixture
+          persist-credentials: false
+          sparse-checkout: labs/demos/foafnaut/native-desktop
+
       - name: Verify controlled HTTPS stylesheet, image, link and Back
         if: ${{ !cancelled() && inputs.verify_native_controlled_https && steps.native-package-artifact.conclusion == 'success' }}
+        env:
+          WORKER_SHA: ${{ inputs.native_worker_sha }}
         run: |
           set -euo pipefail
-          archive="$RUNNER_TEMP/foafnaut-native-linux-x86_64.tar.gz"
+          fixture_sha=e9215fb193b6f9ede512900a3cd3818cd8423d8b
+          test "$(git -C controlled-https-fixture rev-parse HEAD)" = "$fixture_sha"
+          host_sha=$(git -C core rev-parse HEAD)
+          bundle=foafnaut-native-linux-x86_64
+          archive="$RUNNER_TEMP/$bundle.tar.gz"
           archive_check=$(sha256sum "$archive")
-          bash core/labs/demos/foafnaut/native-desktop/replay-linux-https-acceptance.sh "$archive" --browser
+          test "$(tar -xOf "$archive" "$bundle/host-source-commit.txt")" = "$host_sha"
+          test "$(tar -xOf "$archive" "$bundle/engine-source-commit.txt")" = "$WORKER_SHA"
+          env -u FOAFNAUT_NATIVE_BOOTSTRAP_URL -u FOAFNAUT_EXPECT_ENGINE_SHA bash \
+            controlled-https-fixture/labs/demos/foafnaut/native-desktop/replay-linux-https-acceptance.sh "$archive" --browser
           sha256sum --check <<< "$archive_check"
-          printf 'Controlled HTTPS acceptance archive SHA-256 `%s`\n' "${archive_check%% *}" | tee -a "$GITHUB_STEP_SUMMARY"
+          printf 'Controlled HTTPS acceptance archive SHA-256 `%s`\nFixture `%s`, host `%s`, renderer `%s`\n' \
+            "${archive_check%% *}" "$fixture_sha" "$host_sha" "$WORKER_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/download-artifact@v4
         id: benchmark-browser
