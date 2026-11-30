@@ -19,7 +19,7 @@ on:
       mode:
         description: Which native controls to replay
         type: choice
-        options: [controls, tabs, address, long-links, history]
+        options: [controls, tabs, address, long-links, history, vk-present-comparison]
         default: controls
 
 permissions:
@@ -65,14 +65,43 @@ jobs:
           sparse-checkout: |
             /labs/demos/foafnaut/native-desktop/smoke-linux-navigation.sh
           sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        if: inputs.mode == 'vk-present-comparison'
+        with:
+          repository: danbri/factoidal-core
+          ref: 258ca2a24e54a3dac527b1843e3749ddf12b5ed4
+          path: core
+          persist-credentials: false
+          sparse-checkout: labs/demos/foafnaut/native-desktop
       - uses: actions/download-artifact@v4
         with:
           name: foafnaut-native-linux-x86_64
           path: native
           run-id: ${{ inputs.package_run }}
           github-token: ${{ github.token }}
+      - name: Compare FIFO and immediate on the exact archive
+        if: inputs.mode == 'vk-present-comparison'
+        shell: bash
+        env:
+          SOURCE_SHA: ${{ inputs.source }}
+          STARTUP_ENGINE: ${{ inputs.startup_engine }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ && -z "$STARTUP_ENGINE" ]]
+          test "$(git -C core rev-parse HEAD)" = 258ca2a24e54a3dac527b1843e3749ddf12b5ed4
+          archive="$PWD/native/foafnaut-native-linux-x86_64.tar.gz"
+          archive_check=$(sha256sum "$archive")
+          result=0
+          bash core/labs/demos/foafnaut/native-desktop/replay-linux-https-acceptance.sh \
+            "$archive" --vk-present-comparison "$SOURCE_SHA" 2>&1 \
+            | tee "$RUNNER_TEMP/vulkan-present-comparison.log" || result=$?
+          sha256sum --check <<< "$archive_check"
+          printf 'Core source commit `%s`, archive SHA-256 `%s`\n' \
+            "$SOURCE_SHA" "${archive_check%% *}" >> "$GITHUB_STEP_SUMMARY"
+          sed -n '/^Vulkan WSI diagnostic /p' "$RUNNER_TEMP/vulkan-present-comparison.log" >> "$GITHUB_STEP_SUMMARY"
+          exit "$result"
       - name: Replay the integrated controls in an isolated X11 window
-        if: inputs.mode != 'address'
+        if: inputs.mode != 'address' && inputs.mode != 'vk-present-comparison'
         shell: bash
         env:
           REPLAY_MODE: ${{ inputs.mode }}
@@ -157,4 +186,5 @@ jobs:
           path: |
             ${{ runner.temp }}/controls-replay.log
             ${{ runner.temp }}/startup-off.log
+            ${{ runner.temp }}/vulkan-present-comparison.log
           if-no-files-found: ignore
