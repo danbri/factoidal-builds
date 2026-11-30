@@ -43,7 +43,7 @@ on:
   workflow_dispatch:
     inputs:
       core_ref:
-        description: '40-hex factoidal-core commit on main (empty: the commit of the newest foafnaut-darwin-arm64 release)'
+        description: 'factoidal-core commit or release tag on main (empty: the commit of the newest foafnaut-darwin-arm64 release)'
         required: false
         default: ''
       arm64:
@@ -51,7 +51,7 @@ on:
         type: boolean
         default: false
       force:
-        description: 'Rebuild when the release exists'
+        description: 'Rebuild and run checks when the release exists, preserving the published archives'
         type: boolean
         default: false
 
@@ -147,6 +147,10 @@ jobs:
           repository: ${{ env.CORE_REPO }}
           ref: ${{ needs.resolve.outputs.sha }}
           path: core
+      - name: Retain the requested engine release marker
+        env:
+          CORE_REF: ${{ inputs.core_ref }}
+        run: bash builds/scripts/fetch-engine-release-tag.sh core "$CORE_REF"
       - name: Install elan and the pinned Lean
         shell: bash
         run: |
@@ -318,6 +322,7 @@ jobs:
           cat "$RUNNER_TEMP"/gate/part0.jsonl | head -c 600; echo
           python3 -c 'import json,glob,sys; r=[json.loads(l) for f in glob.glob(sys.argv[1]+"/part*.jsonl") for l in open(f) if l.strip()]; assert r and r[0]["harness"]=="OK" and any(s["status"]=="PASS" for s in r[0]["subtests"]), r' "$RUNNER_TEMP/gate"
       - name: Publish
+        id: publish-engine
         env:
           GH_TOKEN: ${{ github.token }}
           SHORT: ${{ needs.resolve.outputs.short }}
@@ -328,13 +333,17 @@ jobs:
         run: |
           set -euo pipefail
           TAG="build-$SHORT-$SET"
-          gh release delete "$TAG" -R "${{ github.repository }}" --yes --cleanup-tag 2>/dev/null || true
+          if gh release view "$TAG" -R "${{ github.repository }}" >/dev/null 2>&1; then
+            echo "Preserving published release $TAG"
+            exit 0
+          fi
           gh release create "$TAG" -R "${{ github.repository }}" --latest=false --title "$TAG" \
             --notes "Built from https://github.com/$CORE_REPO/commit/$SHA (main) by $RUN_URL. Linux native Foafnaut engine library (libweb-render.so) for Textnaut and the WPT runner; $([ "$SELF_CONTAINED" = true ] && echo 'self-contained: needs only the C library (textnaut --install-native installs it)' || echo 'needs the Lean toolchain named in foafnaut/lean-toolchain at run time') (foafnaut/README-linux.txt)." \
             "$RUNNER_TEMP/pkg/$SET.tar.gz" "$RUNNER_TEMP/pkg/build-info.json"
+          echo 'created=true' >> "$GITHUB_OUTPUT"
       # The Linux full WPT run of this commit starts now, not when this workflow ends.
       - name: Start the Linux full run
-        if: matrix.arch == 'x86_64'
+        if: matrix.arch == 'x86_64' && steps.publish-engine.outputs.created == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           SHORT: ${{ needs.resolve.outputs.short }}
@@ -345,7 +354,7 @@ jobs:
       # The macOS engine library of the same commit (foafnaut-macos.yml: one build at a
       # time, a waiting run is replaced by a newer one).
       - name: Start the macOS engine build
-        if: matrix.arch == 'x86_64'
+        if: matrix.arch == 'x86_64' && steps.publish-engine.outputs.created == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           SHA: ${{ needs.resolve.outputs.sha }}
@@ -357,6 +366,7 @@ jobs:
       # foafnaut-macos.yml compares its own pack with this one. After the full run has
       # started, and never fatal: the engine release does not wait for it.
       - name: Render pack
+        if: steps.publish-engine.outputs.created == 'true'
         if: matrix.arch == 'x86_64'
         continue-on-error: true
         env:

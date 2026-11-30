@@ -20,6 +20,12 @@ package. The Apple Silicon job verifies the engine, app
 signature, package manifest and headless render and audio checks. A separate
 desktop session is needed to verify interactive macOS browsing.
 
+For a versioned source cut, dispatch the engine producers with the Core
+`v<version>` tag. The renderer checkout verifies that the marker points to
+the resolved commit and agrees with the version in the source tree. The
+standalone engine producers preserve existing releases when a rebuild is
+requested, including the archives pinned by Textnaut.
+
 Release tags are `build-<core SHA prefix>-foafnaut-native-darwin-arm64` and
 `build-<core SHA prefix>-foafnaut-native-linux-x86_64`. Each release carries
 its original CI archive and a `build-info.json` containing the source SHA,

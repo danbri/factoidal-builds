@@ -40,7 +40,7 @@ on:
         required: false
         default: ''
       force:
-        description: 'Rebuild when the release exists'
+        description: 'Rebuild and run checks when the release exists, preserving the published archives'
         type: boolean
         default: false
       branch:
@@ -313,6 +313,7 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Publish
+        id: publish-engine
         if: needs.resolve.outputs.release == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -322,16 +323,20 @@ jobs:
         run: |
           set -euo pipefail
           TAG="build-$SHORT-$SET"
-          gh release delete "$TAG" -R "${{ github.repository }}" --yes --cleanup-tag 2>/dev/null || true
+          if gh release view "$TAG" -R "${{ github.repository }}" >/dev/null 2>&1; then
+            echo "Preserving published release $TAG"
+            exit 0
+          fi
           gh release create "$TAG" -R "${{ github.repository }}" --latest=false --title "$TAG" \
             --notes "Built from https://github.com/$CORE_REPO/commit/$SHA (main) by $RUN_URL. The macOS arm64 Foafnaut engine library alone (foafnaut/libweb-render.dylib, static Lean runtime), for drawing pages and WPT runs with the same commit of factoidal-core. Not the packaged demo set (foafnaut-darwin-arm64) and without build.yml's other gates; gate here: the engine build and one WPT page. build-info.json lists the sha256 of every file." \
             "$RUNNER_TEMP/pkg/$SET.tar.gz" "$RUNNER_TEMP/pkg/build-info.json"
+          echo 'created=true' >> "$GITHUB_OUTPUT"
           echo "Published $TAG" >> "$GITHUB_STEP_SUMMARY"
       # The render report (release-tests/render-report.py): core's fixture pages drawn by this
       # build (checked scene, CPU reference pixels) against the Linux build of the same
       # commit, whose pack is an asset of its engine release. Never fatal.
       - name: Render pack and report against Linux
-        if: needs.resolve.outputs.release == 'true'
+        if: steps.publish-engine.outputs.created == 'true'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
