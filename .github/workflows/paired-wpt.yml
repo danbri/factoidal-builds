@@ -1,0 +1,175 @@
+name: Paired WPT against Foafnaut 0.38.1
+
+on:
+  workflow_call:
+    inputs:
+      selection:
+        type: string
+        required: true
+
+permissions:
+  actions: read
+  contents: read
+
+env:
+  HARNESS_REPO: danbri/factoidal-core
+  HARNESS_REF: bd0d78dd12ff727140262b5f88934c69d1f2d005
+  WEB_TAG: build-bd0d78dd12ff-foafnaut-web
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      score_matrix: ${{ steps.plan.outputs.score_matrix }}
+      commit: ${{ steps.plan.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the baseline manifests and candidate engine artefacts
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SELECTION: ${{ inputs.selection }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 release-tests/paired-wpt.py prepare --selection "$SELECTION" --out "$RUNNER_TEMP/paired"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paired-linux-x86_64
+          path: ${{ runner.temp }}/paired/linux-x86_64/
+          if-no-files-found: error
+          overwrite: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paired-macos-arm64
+          path: ${{ runner.temp }}/paired/macos-arm64/
+          if-no-files-found: error
+          overwrite: true
+
+  shard:
+    name: Paired ${{ matrix.platform }} index ${{ matrix.index }}
+    needs: prepare
+    runs-on: ${{ matrix.image }}
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: comparison
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.driver_ref }}
+          path: builds
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.HARNESS_REPO }}
+          ref: ${{ env.HARNESS_REF }}
+          path: harness
+          persist-credentials: false
+          sparse-checkout: |
+            tests/browser-wpt
+            labs/demos/foafnaut
+            docs/web/hub/foafnaut
+      - uses: actions/download-artifact@v4
+        with:
+          name: paired-${{ matrix.platform }}
+          path: ${{ runner.temp }}/paired
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.9.4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Set up PyYAML
+        run: python3 -m pip install --quiet --target "$RUNNER_TEMP/pydeps" PyYAML==6.0.3
+      - name: Install system libraries for the self-contained Linux engine
+        if: matrix.platform == 'linux-x86_64'
+        run: sudo apt-get update -q && sudo apt-get install -y -q libuv1-dev libc++-dev libc++abi-dev
+      - name: Check native engine identity and pinned harness
+        env:
+          PLATFORM: ${{ matrix.platform }}
+          CORE_COMMIT: ${{ needs.prepare.outputs.commit }}
+        run: |
+          python3 comparison/release-tests/paired-wpt.py preflight --platform "$PLATFORM" \
+            --commit "$CORE_COMMIT" --harness harness --stage "$RUNNER_TEMP/paired" --out "$RUNNER_TEMP/out"
+      - name: Run the pinned shard
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLATFORM: ${{ matrix.platform }}
+          LIBRARY: ${{ matrix.library }}
+          INDEX: ${{ matrix.index }}
+          COUNT: ${{ matrix.shards }}
+        run: |
+          set -euo pipefail
+          WRAP=()
+          if [ "$PLATFORM" = linux-x86_64 ]; then
+            WRAP=(sudo --preserve-env env "PATH=$PATH" "HOME=$HOME" systemd-run --scope --quiet -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=continue --uid="$(id -u)" --gid="$(id -g)" --)
+          fi
+          ${WRAP[@]+"${WRAP[@]}"} "$(command -v python3)" builds/release-tests/release-tests.py wpt-shard \
+            --inputs "$RUNNER_TEMP/paired/inputs" --core harness --engine-dir "$RUNNER_TEMP/engine" \
+            --work "$RUNNER_TEMP/work" --out "$RUNNER_TEMP/out" --engine-lib "$RUNNER_TEMP/paired/engine/$LIBRARY" \
+            --web-tag "$WEB_TAG" --index "$INDEX" --shards "$COUNT" --platform "$PLATFORM" \
+            --script-engine bubblepop --jobs 3 --max-minutes 170 --pydeps "$RUNNER_TEMP/pydeps" --webdriver
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wpt-shard-${{ matrix.platform }}-${{ matrix.index }}
+          overwrite: true
+          path: ${{ runner.temp }}/out/
+          retention-days: 30
+
+  score:
+    name: Paired score ${{ matrix.platform }}
+    needs: [prepare, shard]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare.outputs.score_matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: comparison
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.driver_ref }}
+          path: builds
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.HARNESS_REPO }}
+          ref: ${{ env.HARNESS_REF }}
+          sparse-checkout: tests/browser-wpt
+          path: harness
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: paired-${{ matrix.platform }}
+          path: ${{ runner.temp }}/paired
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: wpt-shard-${{ matrix.platform }}-*
+          path: ${{ runner.temp }}/shards
+      - name: Score with the pinned baseline scorer and apply validity gates
+        env:
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          python3 comparison/release-tests/paired-wpt.py merge --platform "$PLATFORM" \
+            --driver builds/release-tests/release-tests.py --harness harness --stage "$RUNNER_TEMP/paired" \
+            --shards "$RUNNER_TEMP/shards" --out "$RUNNER_TEMP/result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paired-result-${{ matrix.platform }}
+          overwrite: true
+          path: ${{ runner.temp }}/result/
+          retention-days: 90

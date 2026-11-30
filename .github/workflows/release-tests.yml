@@ -64,7 +64,7 @@ on:
   workflow_dispatch:
     inputs:
       release:
-        description: 'Release tag (build-<12 hex>-<set>) or core commit; empty: the newest complete release'
+        description: 'Release tag, core commit, or paired:<core SHA>:<Linux run>:<Mac run>; empty: newest complete release'
         required: false
         default: ''
       wpt_commit:
@@ -124,7 +124,17 @@ env:
   CORE_REPO: danbri/factoidal-core
 
 jobs:
+  paired:
+    if: github.event_name == 'workflow_dispatch' && startsWith(inputs.release, 'paired:')
+    permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/paired-wpt.yml
+    with:
+      selection: ${{ inputs.release }}
+
   resolve:
+    if: ${{ github.event_name != 'workflow_dispatch' || !startsWith(inputs.release, 'paired:') }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
     outputs:
