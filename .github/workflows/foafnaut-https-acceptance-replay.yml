@@ -14,7 +14,7 @@ on:
       mode:
         description: Which native controls to replay
         type: choice
-        options: [controls, tabs, address]
+        options: [controls, tabs, address, long-links]
         default: controls
 
 permissions:
@@ -27,10 +27,18 @@ jobs:
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
-        if: inputs.mode != 'address'
+        if: inputs.mode != 'address' && inputs.mode != 'long-links'
         with:
           repository: danbri/factoidal-core
           ref: eb03e70001aaa0bca4e42e2739862fdd09e67ea8
+          path: core
+          persist-credentials: false
+          sparse-checkout: labs/demos/foafnaut/native-desktop
+      - uses: actions/checkout@v4
+        if: inputs.mode == 'long-links'
+        with:
+          repository: danbri/factoidal-core
+          ref: 66fff2ced6037e02d3b8576c9bdca08c49bbc5bd
           path: core
           persist-credentials: false
           sparse-checkout: labs/demos/foafnaut/native-desktop
@@ -59,7 +67,7 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
-          [[ "$REPLAY_MODE" == controls || "$REPLAY_MODE" == tabs ]]
+          [[ "$REPLAY_MODE" == controls || "$REPLAY_MODE" == tabs || "$REPLAY_MODE" == long-links ]]
           archive="$PWD/native/foafnaut-native-linux-x86_64.tar.gz"
           archive_check=$(sha256sum "$archive")
           bash core/labs/demos/foafnaut/native-desktop/replay-linux-https-acceptance.sh \
