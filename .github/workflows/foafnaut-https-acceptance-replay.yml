@@ -11,6 +11,11 @@ on:
         description: Exact factoidal-core source commit recorded in the package
         required: true
         type: string
+      startup_engine:
+        description: Exact renderer revision for the experimental two-source startup comparison
+        required: false
+        type: string
+        default: ''
       mode:
         description: Which native controls to replay
         type: choice
@@ -46,7 +51,7 @@ jobs:
         if: inputs.mode == 'long-links'
         with:
           repository: danbri/factoidal-core
-          ref: 66fff2ced6037e02d3b8576c9bdca08c49bbc5bd
+          ref: e9215fb193b6f9ede512900a3cd3818cd8423d8b
           path: core
           persist-credentials: false
           sparse-checkout: labs/demos/foafnaut/native-desktop
@@ -72,6 +77,7 @@ jobs:
         env:
           REPLAY_MODE: ${{ inputs.mode }}
           SOURCE_SHA: ${{ inputs.source }}
+          STARTUP_ENGINE: ${{ inputs.startup_engine }}
         run: |
           set -euo pipefail
           [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
@@ -79,6 +85,27 @@ jobs:
              "$REPLAY_MODE" == history ]]
           archive="$PWD/native/foafnaut-native-linux-x86_64.tar.gz"
           archive_check=$(sha256sum "$archive")
+          if [[ -n "$STARTUP_ENGINE" ]]; then
+            [[ "$REPLAY_MODE" == long-links && "$STARTUP_ENGINE" =~ ^[0-9a-f]{40}$ ]]
+            export FOAFNAUT_EXPECT_ENGINE_SHA="$STARTUP_ENGINE"
+            export FOAFNAUT_NATIVE_BOOTSTRAP_URL=0
+            if bash core/labs/demos/foafnaut/native-desktop/replay-linux-https-acceptance.sh \
+              "$archive" "--$REPLAY_MODE" "$SOURCE_SHA" 2>&1 | tee "$RUNNER_TEMP/startup-off.log"; then
+              printf 'Direct launch with bootstrap disabled passed.\n' >> "$GITHUB_STEP_SUMMARY"
+            else
+              grep -F 'Timed out waiting for first HTTPS frame' "$RUNNER_TEMP/startup-off.log"
+              grep -F 'native GPU: presenting frame' "$RUNNER_TEMP/startup-off.log"
+              if grep -Fq 'native GPU: frame presented' "$RUNNER_TEMP/startup-off.log"; then
+                echo 'Direct launch did not reproduce a stall inside presentation' >&2
+                exit 1
+              fi
+              printf 'Direct launch with bootstrap disabled stalled at first presentation.\n' >> "$GITHUB_STEP_SUMMARY"
+            fi
+            sha256sum --check <<< "$archive_check"
+            export FOAFNAUT_NATIVE_BOOTSTRAP_URL=1
+            printf 'Startup comparison host `%s`, renderer `%s`\n' \
+              "$SOURCE_SHA" "$STARTUP_ENGINE" >> "$GITHUB_STEP_SUMMARY"
+          fi
           bash core/labs/demos/foafnaut/native-desktop/replay-linux-https-acceptance.sh \
             "$archive" "--$REPLAY_MODE" "$SOURCE_SHA" 2>&1 | tee "$RUNNER_TEMP/controls-replay.log"
           sha256sum --check <<< "$archive_check"
@@ -127,5 +154,7 @@ jobs:
         if: always()
         with:
           name: foafnaut-linux-controls-replay
-          path: ${{ runner.temp }}/controls-replay.log
+          path: |
+            ${{ runner.temp }}/controls-replay.log
+            ${{ runner.temp }}/startup-off.log
           if-no-files-found: ignore
