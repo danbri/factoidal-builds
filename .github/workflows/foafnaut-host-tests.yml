@@ -26,8 +26,12 @@ on:
         description: 'factoidal-core commit (the one the engines run built)'
         required: true
       engines_run_id:
-        description: 'build.yml run whose foafnaut-engines artifact to test'
+        description: 'Engine producer run, or paired run for Selection differential'
         required: true
+      selection_differential:
+        description: 'Replay the exact b995 vs 0.38.1 Linux Selection stall'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -35,6 +39,7 @@ permissions:
 
 jobs:
   host-tests:
+    if: github.event_name != 'workflow_dispatch' || !inputs.selection_differential
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -61,3 +66,139 @@ jobs:
       - name: test.sh on the engines (every check; all failures listed at the end)
         shell: bash
         run: bash core/labs/demos/foafnaut/test.sh --skip-build
+
+  selection-differential:
+    if: github.event_name == 'workflow_dispatch' && inputs.selection_differential
+    runs-on: ubuntu-latest
+    timeout-minutes: 48
+    env:
+      CORE_SHA: b9952236fd9ab403effb39715fe788284d32b406
+      HARNESS_SHA: bd0d78dd12ff727140262b5f88934c69d1f2d005
+      WPT_SHA: 67903cd58bad06f6eb145dd58c5ff2822b5204b8
+      PAIRED_RUN: '46498596742'
+      PAIRED_ID: '15414108990'
+      PAIRED_ZIP: 77ebcc4ba5b34add8b0ef8fda81510525330b36f9ca453d908a81dc3129893c8
+      ENGINE_OLD: 0c81ae4ae4292b70fd970e5b8d7d5f245e9209dd6d880dfb42e7609a228b716a
+      ENGINE_NEW: 75281da6e03f6343109f319838c6f7af8cfbabd71e7a4588cd835416d7e8e794
+    steps:
+      - name: Require the measured Linux inputs
+        shell: bash
+        env:
+          REQUESTED_CORE: ${{ inputs.core_ref }}
+          REQUESTED_RUN: ${{ inputs.engines_run_id }}
+        run: |
+          test "$REQUESTED_CORE" = "$CORE_SHA"
+          test "$REQUESTED_RUN" = "$PAIRED_RUN"
+          test "$(uname -m)" = x86_64
+          test "$ImageOS" = ubuntu26
+          test "$ImageVersion" = 20261122.9.1
+          uname -a
+      - uses: actions/checkout@v4
+        with:
+          path: builds
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: danbri/factoidal-core
+          ref: bd0d78dd12ff727140262b5f88934c69d1f2d005
+          path: harness
+          persist-credentials: false
+          sparse-checkout: |
+            tests/browser-wpt
+            labs/demos/foafnaut
+            docs/web/hub/foafnaut
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.9.4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.18'
+      - name: Prepare the measured test harness and exact archives
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -q
+          sudo apt-get install -y -q libuv1-dev libc++-dev libc++abi-dev
+          python3 -m pip install --quiet --target "$RUNNER_TEMP/pydeps" PyYAML==6.0.3
+          stage="$RUNNER_TEMP/paired"
+          evidence="$RUNNER_TEMP/selection"
+          mkdir -p "$stage" "$evidence"
+          gh api "repos/danbri/factoidal-builds/actions/artifacts/$PAIRED_ID" |
+            jq -e --arg run "$PAIRED_RUN" --arg digest "sha256:$PAIRED_ZIP" \
+              '.name == "paired-linux-x86_64" and (.workflow_run.id | tostring) == $run and .digest == $digest and .expired == false'
+          gh api "repos/danbri/factoidal-builds/actions/artifacts/$PAIRED_ID/zip" > "$stage/input.zip"
+          printf '%s  %s\n' "$PAIRED_ZIP" "$stage/input.zip" | sha256sum -c
+          unzip -q "$stage/input.zip" -d "$stage"
+          printf '%s  %s\n' "$ENGINE_NEW" "$stage/engine/libweb-render.so" | sha256sum -c
+          python3 builds/release-tests/paired-wpt.py preflight --platform linux-x86_64 \
+            --commit "$CORE_SHA" --harness harness --stage "$stage" --out "$evidence"
+          gh release download build-bd0d78dd12ff-foafnaut-linux-x86_64 --repo danbri/factoidal-builds \
+            --pattern foafnaut-linux-x86_64.tar.gz --dir "$stage"
+          gh release download build-bd0d78dd12ff-foafnaut-web --repo danbri/factoidal-builds \
+            --pattern foafnaut-web.tar.gz --dir "$stage"
+          (
+            cd "$stage"
+            sha256sum -c <<'SUMS'
+          c243cea2a0665429e7f5234a088e7d0de22445c20282fc82cf5a4d24b8cd4caf  foafnaut-linux-x86_64.tar.gz
+          f2b121436df58c06fa35e753d16e42e41607257ec95d02d079e696f86037f8e6  foafnaut-web.tar.gz
+          SUMS
+            tar -xOf foafnaut-linux-x86_64.tar.gz foafnaut/libweb-render.so > baseline.so
+            printf '%s  %s\n' "$ENGINE_OLD" baseline.so | sha256sum -c
+          )
+          runtime=harness/labs/demos/foafnaut/.build/native-html/runtime
+          mkdir -p "$runtime"
+          for file in web-render.mjs web-render.wasm; do
+            tar -xOf "$stage/foafnaut-web.tar.gz" "docs/web/hub/html-webgpu/runtime/$file" > "$runtime/$file"
+          done
+          python3 --version
+          deno --version
+          ldd "$stage/baseline.so"
+          sha256sum "$stage/baseline.so" "$stage/engine/libweb-render.so" "$runtime/"* \
+            harness/tests/browser-wpt/wpt-score.py | tee "$evidence/checksums.txt"
+          python3 - "$stage/inputs/full.list" "$evidence" <<'PY'
+          import pathlib, sys
+          source, out = map(pathlib.Path, sys.argv[1:])
+          names = source.read_text().splitlines()
+          test = "/selection/addRange-56.html"
+          index = names.index(test)
+          assert index == 32066 and names.count(test) == 1
+          (out / "solo.list").write_text(test + "\n")
+          (out / "context.list").write_text("\n".join(names[index-144:index+145:36]) + "\n")
+          PY
+          PYTHONPATH="$RUNNER_TEMP/pydeps" python3 harness/tests/browser-wpt/wpt-score.py tree \
+            --wpt-root "$RUNNER_TEMP/wpt" --list "$evidence/context.list" --commit "$WPT_SHA"
+      - name: Repeat the case alone and in its original worker order
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/paired"
+          evidence="$RUNNER_TEMP/selection"
+          export PYTHONPATH="$RUNNER_TEMP/pydeps" NO_COLOR=1
+          run_case() {
+            local engine=$1 order=$2 attempt=$3 lib="$stage/baseline.so"
+            if [[ "$engine" == b995 ]]; then lib="$stage/engine/libweb-render.so"; fi
+            local out="$evidence/$attempt-$engine-$order"
+            sudo --preserve-env env "PATH=$PATH" "HOME=$HOME" "PYTHONPATH=$PYTHONPATH" NO_COLOR=1 \
+              systemd-run --scope --quiet -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=continue \
+              --uid="$(id -u)" --gid="$(id -g)" -- timeout --kill-after=10s 680s \
+              "$(command -v python3)" harness/tests/browser-wpt/wpt-score.py run \
+              --list "$evidence/$order.list" --dir "$out" --wpt-root "$RUNNER_TEMP/wpt" \
+              --native-engine "$lib" --jobs 1 --stall 300 --max-hours 0.17 \
+              -- --script-engine bubblepop --wpt-commit "$WPT_SHA" --dangerously-enable-webdriver-endpoint
+            jq -ec 'select(.file == "selection/addRange-56.html") |
+              {file,harness,ms,instructions,message,counts:([.subtests[].status] | group_by(.) | map({(.[0]):length}) | add // {})}' \
+              "$out/part0.jsonl" | tee -a "$evidence/selection-results.jsonl" "$GITHUB_STEP_SUMMARY"
+          }
+          run_case baseline solo 1
+          run_case b995 solo 1
+          run_case b995 solo 2
+          run_case baseline solo 2
+          run_case baseline context 3
+          run_case b995 context 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-selection-differential
+          path: ${{ runner.temp }}/selection/
