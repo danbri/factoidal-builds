@@ -14,7 +14,7 @@ on:
       mode:
         description: Which native controls to replay
         type: choice
-        options: [controls, tabs]
+        options: [controls, tabs, address]
         default: controls
 
 permissions:
@@ -27,12 +27,23 @@ jobs:
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
+        if: inputs.mode != 'address'
         with:
           repository: danbri/factoidal-core
           ref: eb03e70001aaa0bca4e42e2739862fdd09e67ea8
           path: core
           persist-credentials: false
           sparse-checkout: labs/demos/foafnaut/native-desktop
+      - uses: actions/checkout@v4
+        if: inputs.mode == 'address'
+        with:
+          repository: danbri/factoidal-core
+          ref: 65dff9028dff50dc1aa361db306b779900421064
+          path: core
+          persist-credentials: false
+          sparse-checkout: |
+            /labs/demos/foafnaut/native-desktop/smoke-linux-navigation.sh
+          sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@v4
         with:
           name: foafnaut-native-linux-x86_64
@@ -40,6 +51,7 @@ jobs:
           run-id: ${{ inputs.package_run }}
           github-token: ${{ github.token }}
       - name: Replay the integrated controls in an isolated X11 window
+        if: inputs.mode != 'address'
         shell: bash
         env:
           REPLAY_MODE: ${{ inputs.mode }}
@@ -55,6 +67,45 @@ jobs:
           sha256sum --check <<< "$archive_check"
           printf 'Core source commit `%s`, archive SHA-256 `%s`\n' \
             "$SOURCE_SHA" "${archive_check%% *}" >> "$GITHUB_STEP_SUMMARY"
+      - name: Install address smoke dependencies
+        if: inputs.mode == 'address'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libsdl2-2.0-0 libvulkan1 \
+            mesa-vulkan-drivers xvfb xauth xdotool
+      - name: Verify the native address field and Back on the exact archive
+        if: inputs.mode == 'address'
+        shell: bash
+        env:
+          SOURCE_SHA: ${{ inputs.source }}
+          MESA_VK_WSI_PRESENT_MODE: immediate
+          FOAFNAUT_NO_STATE: '1'
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          archive="$PWD/native/foafnaut-native-linux-x86_64.tar.gz"
+          checksum=$(sha256sum "$archive")
+          stage=$(mktemp -d)
+          python3 - "$archive" "$stage" <<'PYEXTRACT'
+          import sys
+          import tarfile
+
+          with tarfile.open(sys.argv[1], "r:gz") as archive:
+              archive.extractall(sys.argv[2], filter="data")
+          PYEXTRACT
+          bundle="$stage/foafnaut-native-linux-x86_64"
+          (cd "$bundle" && sha256sum -c --strict SHA256SUMS)
+          test "$(cat "$bundle/host-source-commit.txt")" = "$SOURCE_SHA"
+          test "$(cat "$bundle/engine-source-commit.txt")" = "$SOURCE_SHA"
+          driver=$(find /usr/share/vulkan/icd.d -name 'lvp_icd*.json' -print -quit)
+          test -n "$driver"
+          export VK_DRIVER_FILES="$driver" XDG_RUNTIME_DIR="$(mktemp -d)"
+          core/labs/demos/foafnaut/native-desktop/smoke-linux-navigation.sh \
+            "$bundle/foafnaut-native-desktop" "$bundle/libweb-render.so" \
+            "$bundle/libnative-window.so" --chrome 2>&1 | tee "$RUNNER_TEMP/controls-replay.log"
+          sha256sum --check <<< "$checksum"
+          printf 'Core source commit `%s`, archive SHA-256 `%s`\n' \
+            "$SOURCE_SHA" "${checksum%% *}" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
