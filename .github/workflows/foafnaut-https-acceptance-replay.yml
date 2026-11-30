@@ -14,7 +14,7 @@ on:
       mode:
         description: Which native controls to replay
         type: choice
-        options: [controls, tabs, address, long-links]
+        options: [controls, tabs, address, long-links, history]
         default: controls
 
 permissions:
@@ -27,10 +27,18 @@ jobs:
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
-        if: inputs.mode != 'address' && inputs.mode != 'long-links'
+        if: inputs.mode != 'address' && inputs.mode != 'long-links' && inputs.mode != 'history'
         with:
           repository: danbri/factoidal-core
           ref: eb03e70001aaa0bca4e42e2739862fdd09e67ea8
+          path: core
+          persist-credentials: false
+          sparse-checkout: labs/demos/foafnaut/native-desktop
+      - uses: actions/checkout@v4
+        if: inputs.mode == 'history'
+        with:
+          repository: danbri/factoidal-core
+          ref: b22f7e29c816fd5176a11e4de0b2767ff9d46e0b
           path: core
           persist-credentials: false
           sparse-checkout: labs/demos/foafnaut/native-desktop
@@ -67,7 +75,8 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
-          [[ "$REPLAY_MODE" == controls || "$REPLAY_MODE" == tabs || "$REPLAY_MODE" == long-links ]]
+          [[ "$REPLAY_MODE" == controls || "$REPLAY_MODE" == tabs || "$REPLAY_MODE" == long-links ||
+             "$REPLAY_MODE" == history ]]
           archive="$PWD/native/foafnaut-native-linux-x86_64.tar.gz"
           archive_check=$(sha256sum "$archive")
           bash core/labs/demos/foafnaut/native-desktop/replay-linux-https-acceptance.sh \
