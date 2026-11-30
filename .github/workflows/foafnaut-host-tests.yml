@@ -96,10 +96,14 @@ jobs:
         shell: bash
         run: bash core/labs/demos/foafnaut/test.sh --skip-build
 
-  native-window:
+  native-linux-package:
     if: github.event_name == 'workflow_dispatch' && inputs.native_worker_sha != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    outputs:
+      artifact_id: ${{ steps.native-package-artifact.outputs.artifact-id }}
+      archive_sha256: ${{ steps.archive.outputs.archive_sha256 }}
+      host_sha: ${{ steps.archive.outputs.host_sha }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -123,11 +127,10 @@ jobs:
           cd "$RUNNER_TEMP/native-worker"
           grep -Fx "$WORKER_SHA" source-commit.txt
           sha256sum -c SHA256SUMS
-      - name: Install Linux window test dependencies
+      - name: Install Linux package dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y libsdl2-dev libvulkan1 mesa-vulkan-drivers \
-            xvfb xauth xdotool imagemagick
+          sudo apt-get install -y libsdl2-dev libvulkan1
       - name: Build the native desktop package
         working-directory: core/labs/demos/foafnaut
         env:
@@ -141,6 +144,7 @@ jobs:
           cp native-desktop/smoke-linux-window.sh "$bundle/"
           (cd "$bundle" && sha256sum host-source-commit.txt engine-source-commit.txt smoke-linux-window.sh >> SHA256SUMS)
       - name: Verify and archive the package
+        id: archive
         run: |
           set -euo pipefail
           bundle="$RUNNER_TEMP/foafnaut-native-linux-x86_64"
@@ -149,8 +153,10 @@ jobs:
           library="$bundle/libweb-render.so"
           "$host" "$library"
           FOAFNAUT_AUDIO_SINK=null "$host" "$library" --check-audio
-          tar -czf "$RUNNER_TEMP/foafnaut-native-linux-x86_64.tar.gz" \
-            -C "$RUNNER_TEMP" foafnaut-native-linux-x86_64
+          archive="$bundle.tar.gz"
+          tar -czf "$archive" -C "$RUNNER_TEMP" foafnaut-native-linux-x86_64
+          digest=$(sha256sum "$archive")
+          printf 'archive_sha256=%s\nhost_sha=%s\n' "${digest%% *}" "$(git -C core rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         id: native-package-artifact
         with:
@@ -158,6 +164,50 @@ jobs:
           path: ${{ runner.temp }}/foafnaut-native-linux-x86_64.tar.gz
           if-no-files-found: error
           compression-level: 0
+
+  native-window:
+    needs: native-linux-package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: danbri/factoidal-core
+          ref: ${{ needs.native-linux-package.outputs.host_sha }}
+          path: core
+          persist-credentials: false
+          sparse-checkout: labs/demos/foafnaut/native-desktop
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.native-linux-package.outputs.artifact_id }}
+          merge-multiple: true
+          path: ${{ runner.temp }}
+      - name: Verify the downloaded Linux package
+        id: native-package-verified
+        env:
+          ARTIFACT_ID: ${{ needs.native-linux-package.outputs.artifact_id }}
+          ARCHIVE_SHA: ${{ needs.native-linux-package.outputs.archive_sha256 }}
+          HOST_SHA: ${{ needs.native-linux-package.outputs.host_sha }}
+          WORKER_SHA: ${{ inputs.native_worker_sha }}
+        run: |
+          set -euo pipefail
+          [[ "$ARTIFACT_ID" =~ ^[1-9][0-9]*$ && "$ARCHIVE_SHA" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$HOST_SHA" =~ ^[0-9a-f]{40}$ && "$WORKER_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git -C core rev-parse HEAD)" = "$HOST_SHA"
+          bundle="$RUNNER_TEMP/foafnaut-native-linux-x86_64"
+          archive="$bundle.tar.gz"
+          printf '%s  %s\n' "$ARCHIVE_SHA" "$archive" | sha256sum --check
+          tar -xzf "$archive" -C "$RUNNER_TEMP"
+          (cd "$bundle" && sha256sum --check --strict SHA256SUMS)
+          test "$(cat "$bundle/host-source-commit.txt")" = "$HOST_SHA"
+          test "$(cat "$bundle/engine-source-commit.txt")" = "$WORKER_SHA"
+          printf 'Linux package artefact `%s`, archive SHA-256 `%s`\nHost `%s`, renderer `%s`\n' \
+            "$ARTIFACT_ID" "$ARCHIVE_SHA" "$HOST_SHA" "$WORKER_SHA" >> "$GITHUB_STEP_SUMMARY"
+      - name: Install Linux window test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libsdl2-2.0-0 libvulkan1 mesa-vulkan-drivers \
+            xvfb xauth xdotool imagemagick
       - name: Verify the displayed window
         id: displayed-window
         env:
@@ -182,7 +232,7 @@ jobs:
       # The tested archive keeps the requested host and renderer. This pin
       # supplies only the isolated HTTPS fixture scripts.
       - name: Check out the native HTTPS fixtures
-        if: ${{ !cancelled() && steps.native-package-artifact.conclusion == 'success' && (inputs.verify_native_https || inputs.verify_native_chrome || inputs.verify_native_controlled_https) }}
+        if: ${{ !cancelled() && steps.native-package-verified.conclusion == 'success' && (inputs.verify_native_https || inputs.verify_native_chrome || inputs.verify_native_controlled_https) }}
         uses: actions/checkout@v4
         with:
           repository: danbri/factoidal-core
@@ -215,7 +265,7 @@ jobs:
           sha256sum --check <<< "$archive_check"
 
       - name: Verify controlled HTTPS stylesheet, image, link and Back
-        if: ${{ !cancelled() && inputs.verify_native_controlled_https && steps.native-package-artifact.conclusion == 'success' }}
+        if: ${{ !cancelled() && inputs.verify_native_controlled_https && steps.native-package-verified.conclusion == 'success' }}
         env:
           WORKER_SHA: ${{ inputs.native_worker_sha }}
         run: |

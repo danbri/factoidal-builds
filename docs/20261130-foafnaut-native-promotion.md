@@ -13,12 +13,18 @@ uses the existing release publisher to write the platform release and pointer.
 3. Once both runs succeed, dispatch `publish-foafnaut-native.yml` on builds
    main with `core_sha`, `linux_run_id`, and `macos_run_id`.
 
-The promotion requires successful Linux archive, X11 display, HTTPS and
-browser controls checks. The isolated HTTPS replay checks the stylesheet and
-image pixels, a link click and the toolbar Back button on the archived
-package. The Apple Silicon job verifies the engine, app
-signature, package manifest and headless render and audio checks. A separate
-desktop session is needed to verify interactive macOS browsing.
+The Linux package job builds, verifies and uploads the archive. A fresh runner
+in the same workflow run downloads that artefact by ID, checks the tarball
+SHA-256 against the package job's output, and checks the host and renderer
+source markers and the extracted file manifest. It then verifies the displayed
+X11 window, live IANA resources, and the isolated HTTPS fixture's stylesheet,
+image, link click, typed navigation and toolbar Back button. The optional
+benchmarks also use the verified package. Promotion requires the package and
+runtime gates to succeed in the same run attempt.
+
+The Apple Silicon job verifies the engine, app signature, package manifest and
+headless render and audio checks. A separate desktop session is needed to
+verify interactive macOS browsing.
 
 For a versioned source cut, dispatch the engine producers with the Core
 `v<version>` tag. The renderer checkout verifies that the marker points to

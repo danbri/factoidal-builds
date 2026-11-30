@@ -43,8 +43,8 @@ jobs:
           esac
 
           check_package() {
-            local run=$1 set=$2 job=$3
-            shift 3
+            local run=$1 set=$2
+            shift 2
             [[ "$run" =~ ^[0-9]+$ ]]
             local api="repos/$GITHUB_REPOSITORY/actions/runs/$run" run_data jobs build_ref attempt
             run_data=$(gh api "$api")
@@ -59,8 +59,10 @@ jobs:
             esac
             attempt=$(jq -er .run_attempt <<< "$run_data")
             jobs=$(gh api "$api/attempts/$attempt/jobs?per_page=100")
-            local step
-            for step in "$@"; do
+            local gate job step
+            for gate in "$@"; do
+              job=${gate%%:*}
+              step=${gate#*:}
               jq -e --arg job "$job" --arg step "$step" '
                 any(.jobs[]; .name == $job and .conclusion == "success" and
                   any(.steps[]; .name == $step and .conclusion == "success"))' <<< "$jobs" >/dev/null
@@ -70,12 +72,16 @@ jobs:
             jq -er .html_url <<< "$run_data" > "art/$set/run-url.txt"
           }
 
-          check_package "$LINUX_RUN_ID" foafnaut-native-linux-x86_64 native-window \
-            'Verify and archive the package' 'Verify the displayed window' \
-            'Verify HTTPS resources and navigation' 'Verify the native address field and Back button' \
-            'Verify controlled HTTPS stylesheet, image, link and Back'
-          check_package "$MACOS_RUN_ID" foafnaut-native-darwin-arm64 native-macos-package \
-            'Verify and extract the native engine' 'Build and verify the Apple Silicon desktop package'
+          check_package "$LINUX_RUN_ID" foafnaut-native-linux-x86_64 \
+            'native-linux-package:Verify and archive the package' \
+            'native-window:Verify the downloaded Linux package' \
+            'native-window:Verify the displayed window' \
+            'native-window:Verify HTTPS resources and navigation' \
+            'native-window:Verify the native address field and Back button' \
+            'native-window:Verify controlled HTTPS stylesheet, image, link and Back'
+          check_package "$MACOS_RUN_ID" foafnaut-native-darwin-arm64 \
+            'native-macos-package:Verify and extract the native engine' \
+            'native-macos-package:Build and verify the Apple Silicon desktop package'
 
       - uses: actions/download-artifact@v4
         with:
