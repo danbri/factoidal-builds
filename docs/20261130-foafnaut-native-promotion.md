@@ -41,6 +41,13 @@ the resolved commit and agrees with the version in the source tree. The
 standalone engine producers preserve existing releases when a rebuild is
 requested, including the archives pinned by Textnaut.
 
+The marked 0.39.0 project status page adds release text. The native renderer
+driver accepts its measured 15,908 paint items and 445,160 floats. It checks
+the earlier status page under the original 15,000 and 420,000 limits and
+runs the unchanged default-page check. The driver verifies all input
+digests. The Core checkout, renderer source witness and binary budget stay
+the same.
+
 Release tags are `build-<core SHA prefix>-foafnaut-native-darwin-arm64` and
 `build-<core SHA prefix>-foafnaut-native-linux-x86_64`. Each release carries
 its original CI archive and a `build-info.json` containing the source SHA,
