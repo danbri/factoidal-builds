@@ -1,7 +1,16 @@
 name: Native Foafnaut HTTPS acceptance replay
+
 on:
-  push:
-    branches: [wip/1233-https-acceptance-replay]
+  workflow_dispatch:
+    inputs:
+      package_run:
+        description: Linux native package workflow run ID
+        required: true
+        type: string
+      source:
+        description: Exact factoidal-core source commit recorded in the package
+        required: true
+        type: string
 
 permissions:
   actions: read
@@ -10,26 +19,38 @@ permissions:
 jobs:
   replay:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
         with:
           repository: danbri/factoidal-core
-          ref: wip/1233-https-acceptance
+          ref: 2ea865708ef97bb4345435961ceac11dc9ddec75
           path: core
           persist-credentials: false
+          sparse-checkout: labs/demos/foafnaut/native-desktop
       - uses: actions/download-artifact@v4
         with:
           name: foafnaut-native-linux-x86_64
           path: native
-          run-id: '46351238687'
+          run-id: ${{ inputs.package_run }}
           github-token: ${{ github.token }}
-      - name: Exercise one HTTPS session in the isolated X11 window
+      - name: Replay the integrated controls in an isolated X11 window
         shell: bash
+        env:
+          SOURCE_SHA: ${{ inputs.source }}
         run: |
           set -euo pipefail
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
           archive="$PWD/native/foafnaut-native-linux-x86_64.tar.gz"
           archive_check=$(sha256sum "$archive")
-          bash core/labs/demos/foafnaut/native-desktop/replay-linux-https-acceptance.sh "$archive" --browser
+          bash core/labs/demos/foafnaut/native-desktop/replay-linux-https-acceptance.sh \
+            "$archive" --controls "$SOURCE_SHA" 2>&1 | tee "$RUNNER_TEMP/controls-replay.log"
           sha256sum --check <<< "$archive_check"
-          printf 'Controlled HTTPS acceptance archive SHA-256 `%s`\n' "${archive_check%% *}" | tee -a "$GITHUB_STEP_SUMMARY"
+          printf 'Core source commit `%s`, archive SHA-256 `%s`\n' \
+            "$SOURCE_SHA" "${archive_check%% *}" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: foafnaut-linux-controls-replay
+          path: ${{ runner.temp }}/controls-replay.log
+          if-no-files-found: ignore
