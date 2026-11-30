@@ -257,7 +257,7 @@ def merge(a):
                   f"0.38.1 passed {baseline:,} ({100 * baseline / want:.4f}%). "
                   f"Change {delta:+,} ({100 * delta / want:+.4f} percentage points).", file=out)
             print(f"\nWith encoding excluded: {row['share_ex_encoding_pct']}%. "
-                  f"With WebDriver excluded: {row['share_ex_webdriver_pct']}%. "
+                  f"With WebDriver excluded: {result['webdriver']['share_ex_webdriver_pct']}%. "
                   f"Crashes: {row['crash']:,}. Stalls: {row['stall']:,}.", file=out)
         else:
             print("Comparison invalid. No change in score reported.", file=out)
