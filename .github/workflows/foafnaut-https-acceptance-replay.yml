@@ -27,7 +27,7 @@ jobs:
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
-        if: inputs.mode != 'address' && inputs.mode != 'long-links' && inputs.mode != 'history'
+        if: inputs.mode == 'controls'
         with:
           repository: danbri/factoidal-core
           ref: eb03e70001aaa0bca4e42e2739862fdd09e67ea8
@@ -35,10 +35,10 @@ jobs:
           persist-credentials: false
           sparse-checkout: labs/demos/foafnaut/native-desktop
       - uses: actions/checkout@v4
-        if: inputs.mode == 'history'
+        if: inputs.mode == 'history' || inputs.mode == 'tabs'
         with:
           repository: danbri/factoidal-core
-          ref: 7afba7c5dde44f43757e9b7ae016942a21407906
+          ref: 9f932eb9a2c94cb3eb10f567c6cf24f3547dadb8
           path: core
           persist-credentials: false
           sparse-checkout: labs/demos/foafnaut/native-desktop
