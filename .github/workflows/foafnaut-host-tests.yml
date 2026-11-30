@@ -49,6 +49,10 @@ on:
         description: 'Check typed native HTTPS navigation and the Back button'
         type: boolean
         default: false
+      verify_native_controlled_https:
+        description: 'Verify HTTPS asset pixels, link and Back on the exact Linux archive'
+        type: boolean
+        default: false
       native_benchmark_immediate_present:
         description: 'Diagnose software Vulkan waits by running both X11 benchmark hosts with Mesa immediate presentation'
         type: boolean
@@ -148,6 +152,7 @@ jobs:
           tar -czf "$RUNNER_TEMP/foafnaut-native-linux-x86_64.tar.gz" \
             -C "$RUNNER_TEMP" foafnaut-native-linux-x86_64
       - uses: actions/upload-artifact@v4
+        id: native-package-artifact
         with:
           name: foafnaut-native-linux-x86_64
           path: ${{ runner.temp }}/foafnaut-native-linux-x86_64.tar.gz
@@ -201,6 +206,16 @@ jobs:
           export VK_DRIVER_FILES="$driver" XDG_RUNTIME_DIR="$(mktemp -d)"
           core/labs/demos/foafnaut/native-desktop/smoke-linux-navigation.sh \
             "$bundle/foafnaut-native-desktop" "$bundle/libweb-render.so" "$bundle/libnative-window.so" --chrome
+
+      - name: Verify controlled HTTPS stylesheet, image, link and Back
+        if: ${{ !cancelled() && inputs.verify_native_controlled_https && steps.native-package-artifact.conclusion == 'success' }}
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/foafnaut-native-linux-x86_64.tar.gz"
+          archive_check=$(sha256sum "$archive")
+          bash core/labs/demos/foafnaut/native-desktop/replay-linux-https-acceptance.sh "$archive" --browser
+          sha256sum --check <<< "$archive_check"
+          printf 'Controlled HTTPS acceptance archive SHA-256 `%s`\n' "${archive_check%% *}" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/download-artifact@v4
         id: benchmark-browser
