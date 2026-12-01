@@ -88,8 +88,8 @@ jobs:
           archive="$PWD/native/foafnaut-native-linux-x86_64.tar.gz"
           archive_check=$(sha256sum "$archive")
           if [[ "$REPLAY_MODE" == tabs || "$REPLAY_MODE" == history ]]; then
-            test "$SOURCE_SHA" = e497972cf42d9a38069c8b215962e74ecefbc4ed
-            test "${archive_check%% *}" = 3a1893a6413da58fd511e4541d0fdf0bb5a972cfdba902cdc97acdc1112c064f
+            test "$SOURCE_SHA" = f6609c967b0b1e6b1d58db9610d2da565c8d9434
+            test "${archive_check%% *}" = 8aa8be998ce6ca5916f4b00adf403f6e3fed9ef016edc4cd538569f9b373f266
             printf 'Verified exact Linux candidate archive SHA-256 %s\n' "${archive_check%% *}"
           fi
           bash core/labs/demos/foafnaut/native-desktop/replay-linux-https-acceptance.sh \
