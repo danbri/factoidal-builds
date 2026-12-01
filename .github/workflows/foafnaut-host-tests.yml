@@ -704,6 +704,15 @@ jobs:
             --arg probe "${PROBE_SOURCE_SHA:-$CORE_SHA}" \
             '. + {archiveSha256: $archive, packageRunId: $run, verifierCommit: $verifier, probeSourceCommit: $probe}' \
             | tee "$RUNNER_TEMP/macos-installed-test-receipt.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: Check the private Guest profile through the signed package
+        shell: bash
+        run: |
+          set -euo pipefail
+          lab=core/labs/demos/foafnaut/native-desktop
+          if [[ -f "$lab/tests/guest_package.rs" ]]; then
+            export FOAFNAUT_TEST_ENGINE="$RUNNER_TEMP/signed-candidate/unpacked/foafnaut-native-darwin-arm64/libweb-render.dylib"
+            cargo test --locked --manifest-path "$lab/Cargo.toml" --test guest_package -- --ignored
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: foafnaut-macos-installed-test-receipt
