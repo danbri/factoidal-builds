@@ -1,4 +1,4 @@
-name: Foafnaut exact Linux parity preview
+name: Foafnaut corrected Linux parity preview
 
 on: workflow_dispatch
 
@@ -8,7 +8,7 @@ permissions:
 
 env:
   CORE_REPO: danbri/factoidal-core
-  CORE_SHA: 8b910da7d80ea568e78832c5b91073e04b3a8c42
+  CORE_SHA: c61bec1d324e2f5a08ce5996bfbdbda488c1ae46
 
 jobs:
   foafnaut-linux-native-worker:
@@ -170,6 +170,8 @@ jobs:
           lib="$RUNNER_TEMP/foafnaut-native-linux-x86_64/libweb-render.so"
           export FOAFNAUT_TEST_ENGINE="$lib" FOAFNAUT_TEST_STREAM_ENGINE="$lib"
           cargo test --locked --release -- --ignored 2>&1 | tee "$RUNNER_TEMP/native-installed-probes.log"
+          python3 check-css-import-redirect.py "$(dirname "$lib")/foafnaut-native-desktop" "$lib" \
+            2>&1 | tee -a "$RUNNER_TEMP/native-installed-probes.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
