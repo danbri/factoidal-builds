@@ -52,14 +52,25 @@ jobs:
             --mount "type=bind,source=$bundle,destination=/bundle,readonly" \
             --mount "type=bind,source=$PWD/probe-first-scene.py,destination=/probe.py,readonly" \
             "$image" bash -euo pipefail -c '
+              echo "Preparing the isolated X11 and loopback environment"
               ip addr add 93.184.216.34/32 dev lo
               icds=(/usr/share/vulkan/icd.d/lvp_icd*.json)
               test "${#icds[@]}" = 1
               test -f "${icds[0]}"
               export VK_DRIVER_FILES="${icds[0]}" SDL_VIDEODRIVER=x11
               export XDG_RUNTIME_DIR=$(mktemp -d)
-              exec xvfb-run -a -s "-screen 0 1024x768x24" \
-                python3 /probe.py /bundle --expect-progressive --hold-seconds 2.0
+              echo "Starting the X11 probe with a 95-second process deadline"
+              exec timeout --kill-after=5s 95s xvfb-run -a -e /dev/stderr -s "-screen 0 1024x768x24" \
+                python3 -u -X faulthandler -c "
+          import faulthandler
+          import runpy
+          import sys
+
+          print(\"X11 is ready; starting the exact Python fixture\", flush=True)
+          faulthandler.dump_traceback_later(30, repeat=True)
+          sys.argv = sys.argv[1:]
+          runpy.run_path(sys.argv[0], run_name=\"__main__\")
+          " /probe.py /bundle --case=image --expect-progressive --hold-seconds 2.0
             ' 2>&1 | tee "$RUNNER_TEMP/progressive-replay.log"
       - uses: actions/upload-artifact@v4
         if: always()
