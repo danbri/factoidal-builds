@@ -9,7 +9,7 @@ permissions:
 env:
   CORE_REPO: danbri/factoidal-core
   CORE_SHA: 0eb20528f4f6e335718e950aa1e6c88a14ed09b5
-  FIXTURE_SHA: 6d9abb48c29305879370c742c2f216a810ea11e0
+  FIXTURE_SHA: 0fead9d086d66ffb147e78ca8f706a0e0b5f344c
   PACKAGE_RUN: '46548082664'
   ARTIFACT_ID: '15441792506'
   ARCHIVE_SHA: d803bbab0dacad74ba3bd67cfcacee58ca722e8964f6226896577fe78103bd6f
@@ -46,6 +46,8 @@ jobs:
           done
           printf 'Package artefact `%s`, archive SHA-256 `%s`\nHost and renderer `%s`, fixtures `%s`\n' \
             "$ARTIFACT_ID" "$ARCHIVE_SHA" "$CORE_SHA" "$FIXTURE_SHA" >> "$GITHUB_STEP_SUMMARY"
+          export FOAFNAUT_CAPTURE_DIR="$RUNNER_TEMP/native-click-captures"
+          install -d -m 1777 "$FOAFNAUT_CAPTURE_DIR"
           bash fixtures/labs/demos/foafnaut/native-desktop/replay-linux-https-acceptance.sh \
             "$archive" --wayland-cancel-click 2>&1 | tee "$RUNNER_TEMP/native-click-replay.log"
           sha256sum --check <<< "$archive_check"
@@ -53,6 +55,8 @@ jobs:
         if: always()
         with:
           name: native-click-replay
-          path: ${{ runner.temp }}/native-click-replay.log
+          path: |
+            ${{ runner.temp }}/native-click-replay.log
+            ${{ runner.temp }}/native-click-captures/*.png
           if-no-files-found: ignore
           retention-days: 7
