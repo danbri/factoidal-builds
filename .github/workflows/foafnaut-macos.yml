@@ -47,6 +47,10 @@ on:
         description: 'core_ref is a branch, tag or commit that need not be on main: build and gate it, keep it as the artifact foafnaut-engine-darwin-arm64 of this run (5 days), publish no release'
         type: boolean
         default: false
+      thinlto:
+        description: 'Build the renderer and Lean runtime with ThinLTO. Requires branch mode.'
+        type: boolean
+        default: false
       mac_runner:
         description: 'Where the macOS job runs: auto, github, or self-hosted'
         type: choice
@@ -85,8 +89,13 @@ jobs:
           IN_REF: ${{ inputs.core_ref }}
           FORCE: ${{ inputs.force }}
           BRANCH: ${{ inputs.branch }}
+          THINLTO: ${{ inputs.thinlto }}
         run: |
           set -euo pipefail
+          if [[ "$THINLTO" == true && "$BRANCH" != true ]]; then
+            echo '::error::ThinLTO experiments require branch mode'
+            exit 1
+          fi
           ARGS=()
           if [ -n "${IN_REF:-}" ]; then ARGS+=(--ref "$IN_REF"); fi
           if [ "${FORCE:-false}" = true ]; then ARGS+=(--force); fi
@@ -173,6 +182,7 @@ jobs:
         shell: bash
         env:
           CACHE_KEY: ${{ steps.lake.outputs.cache-matched-key }}
+          FOAFNAUT_NATIVE_LTO: ${{ inputs.thinlto && '1' || '0' }}
         run: |
           set -uo pipefail
           LOG=$RUNNER_TEMP/build.log
@@ -186,6 +196,10 @@ jobs:
           # heavy-step.sh: on the owner's Mac, the 4 GiB floor and the Lean build lock; else as is.
           PATH="$HOME/leanc-shim:$PATH" bash builds/scripts/heavy-step.sh python3 builds/scripts/build-foafnaut-native-renderer.py core > "$LOG" 2>&1
           RC=$?
+          if [[ "$RC" -eq 0 ]] && ! grep -qx "NATIVE_LTO=$FOAFNAUT_NATIVE_LTO" "$LOG"; then
+            echo 'The renderer did not record the requested ThinLTO mode.' >> "$LOG"
+            RC=1
+          fi
           HITS=$(wc -c < "$HOME/leanc-cache/.hits" 2>/dev/null | tr -d ' ' || echo 0); MISSES=$(wc -c < "$HOME/leanc-cache/.misses" 2>/dev/null | tr -d ' ' || echo 0)
           echo "misses=${MISSES:-0}" >> "$GITHUB_OUTPUT"
           T1=$(date +%s)
