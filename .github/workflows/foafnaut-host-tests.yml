@@ -1,4 +1,4 @@
-name: Foafnaut visible external-app confirmation
+name: Foafnaut visible tabs and Find verification
 
 on:
   workflow_dispatch:
@@ -21,7 +21,7 @@ permissions:
   actions: read
 
 jobs:
-  external-app:
+  tab-and-find:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -61,7 +61,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y libsdl2-2.0-0 libvulkan1 mesa-vulkan-drivers xvfb xauth xdotool imagemagick
-      - name: Replay confirmation, cancel, refusal and ordinary link
+      - name: Replay tab navigation, reopen and Find
         env:
           MESA_VK_WSI_PRESENT_MODE: immediate
         run: |
@@ -71,18 +71,18 @@ jobs:
           export XDG_RUNTIME_DIR="$(mktemp -d)"
           export XDG_CACHE_HOME="$(mktemp -d)"
           export HOME="$(getent passwd "$(id -u)" | cut -d: -f6)"
-          evidence="$RUNNER_TEMP/foafnaut-external-evidence"
+          evidence="$RUNNER_TEMP/foafnaut-tab-find-evidence"
           mkdir "$evidence"
           # All fixture HTTP and X11 stay inside the fresh network namespace.
           sudo --preserve-env=HOME,MESA_VK_WSI_PRESENT_MODE,VK_DRIVER_FILES,XDG_RUNTIME_DIR,XDG_CACHE_HOME \
             unshare --net -- bash -c 'ip link set lo up && ip addr add 93.184.216.34/32 dev lo && exec "$@"' fixture \
             setpriv --reuid "$(id -u)" --regid "$(id -g)" --clear-groups --no-new-privs -- \
             xvfb-run -a -s '-screen 0 1440x900x24' \
-            python3 tools/probe-visible-outside.py "$RUNNER_TEMP/foafnaut-native-linux-x86_64" \
+            python3 tools/probe-visible-tabs.py "$RUNNER_TEMP/foafnaut-native-linux-x86_64" \
               "$GITHUB_WORKSPACE/core/labs/demos/foafnaut/native-desktop" "$evidence"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: foafnaut-external-evidence
-          path: ${{ runner.temp }}/foafnaut-external-evidence
+          name: foafnaut-tab-find-evidence
+          path: ${{ runner.temp }}/foafnaut-tab-find-evidence
           if-no-files-found: warn
