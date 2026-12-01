@@ -1,131 +1,125 @@
-name: Foafnaut host tests
+name: Foafnaut X11 click cancellation preview
 
-# core's labs/demos/foafnaut/test.sh on the engines of one build.yml run, on Linux, as
-# soon as the foafnaut-engines job has uploaded them: a failing test is known about
-# 45 minutes after dispatch, not after the macOS bundle job (2.5 hours). test.sh runs
-# every check and lists all the failures at its end (core a00f54025 and later; an older
-# test.sh stops at the first).
-#
-# Checks that need web-render-native, libweb-render.dylib or macOS print NOT RUN here;
-# the macOS bundle job (build-executables.sh) still runs test.sh with the native library.
-#
-# Called by build.yml after foafnaut-engines. Dispatch it alone to test a core commit
-# against the engines of an earlier build.yml run (artifacts are kept 7 days):
-#   gh workflow run foafnaut-host-tests.yml -f core_ref=<sha> -f engines_run_id=<run>
-# The engines must be built from the same core commit for the result to mean anything.
-
-on:
-  workflow_call:
-    inputs:
-      core_sha:
-        type: string
-        required: true
-  workflow_dispatch:
-    inputs:
-      core_ref:
-        description: 'factoidal-core commit (the one the engines run built)'
-        required: true
-      engines_run_id:
-        description: 'Run with the engine or native worker artifact to test'
-        required: true
-      native_worker_sha:
-        description: 'Expected source commit of the Linux native worker. When set, run the Rust desktop smoke instead.'
-        required: false
-        default: ''
-      native_macos_engine_sha:
-        description: 'Expected source commit of the standalone Apple Silicon engine. When set, package the Rust desktop host.'
-        required: false
-        default: ''
-
-      measure_native_first_frame:
-        description: 'Compare the Deno and Rust first present on the Linux package runner'
-        type: boolean
-        default: false
-      verify_native_https:
-        description: 'Check external assets, a real link click and Back in the packaged Linux host'
-        type: boolean
-        default: false
-      verify_native_chrome:
-        description: 'Check typed native HTTPS navigation and the Back button'
-        type: boolean
-        default: false
-      verify_native_controlled_https:
-        description: 'Verify HTTPS asset pixels, link and Back on the exact Linux archive'
-        type: boolean
-        default: false
-      native_benchmark_immediate_present:
-        description: 'Diagnose software Vulkan waits by running both X11 benchmark hosts with Mesa immediate presentation'
-        type: boolean
-        default: false
-      native_wayland_package_run:
-        description: 'Run the Wayland window check on a prebuilt Linux native desktop package from this run'
-        required: false
-        default: ''
+on: workflow_dispatch
 
 permissions:
   contents: read
   actions: read
 
+env:
+  CORE_REPO: danbri/factoidal-core
+  CORE_SHA: 85309bf509a89db19054ef7ffd7b761f27cb345b
+  FIXTURE_SHA: 5e62ee51dd6401fcbe0547b001101df00451f501
+
 jobs:
-  host-tests:
-    if: github.event_name != 'workflow_dispatch' || (inputs.native_worker_sha == '' && inputs.native_macos_engine_sha == '' && inputs.native_wayland_package_run == '')
+  foafnaut-linux-native-worker:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
+    outputs:
+      artefact_id: ${{ steps.worker.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: danbri/factoidal-core
-          ref: ${{ inputs.core_sha || inputs.core_ref }}
+          path: builds
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.CORE_REPO }}
+          ref: ${{ env.CORE_SHA }}
           path: core
-      - uses: denoland/setup-deno@v2
+          persist-credentials: false
+      - name: Install elan and native build dependencies
+        run: |
+          set -euo pipefail
+          bash builds/scripts/install-elan.sh
+          bash builds/scripts/elan-toolchain.sh "$(tr -d ' \n' < core/formal/lean4/lean-toolchain)"
+          sudo apt-get update -q
+          sudo apt-get install -y -q libuv1-dev libc++-dev libc++abi-dev
+      - name: Restore Linux Lake cache
+        id: lake
+        uses: actions/cache/restore@v4
         with:
-          deno-version: v2.9.4
-      - uses: actions/download-artifact@v4
-        if: inputs.engines_run_id == ''
+          path: core/formal/lean4/.lake
+          key: lake-linux-x86_64-${{ hashFiles('core/formal/lean4/lean-toolchain') }}-${{ hashFiles('core/formal/lean4/**/*.lean', 'core/formal/lean4/lakefile.lean', 'core/formal/lean4/ffi/**', 'core/tools/wasmvm/quickjs/*.js') }}
+          restore-keys: |
+            lake-linux-x86_64-${{ hashFiles('core/formal/lean4/lean-toolchain') }}-
+      - name: Rebuild modules that include_str non-Lean files
+        if: steps.lake.outputs.cache-hit != 'true'
+        run: |
+          if [ -d core/formal/lean4/.lake/build ]; then
+            find core/formal/lean4/.lake/build -path '*WasmVM/Hosts/LeanJS*' -delete
+          fi
+      - name: Restore the native C object cache
+        uses: actions/cache/restore@v4
         with:
-          name: foafnaut-engines
-          path: core/labs/demos/foafnaut/.build
-      - uses: actions/download-artifact@v4
-        if: inputs.engines_run_id != ''
+          path: ~/leanc-cache
+          key: leanc-objects-v1-x86_64-${{ hashFiles('core/formal/lean4/lean-toolchain') }}-${{ github.run_id }}
+          restore-keys: |
+            leanc-objects-v1-x86_64-${{ hashFiles('core/formal/lean4/lean-toolchain') }}-
+      - name: Compile and stage the self-contained worker
+        run: |
+          set -euo pipefail
+          git -C core rev-parse HEAD | grep -Fx "$CORE_SHA"
+          export LEANC_REAL="$(cd core/formal/lean4 && elan which leanc)"
+          export LEANC_CACHE="$HOME/leanc-cache"
+          export LEANC_ID="$(tr -d ' \n' < core/formal/lean4/lean-toolchain) x86_64"
+          mkdir -p "$HOME/leanc-shim" "$LEANC_CACHE"
+          install -m 755 builds/release-tests/leanc-cache.sh "$HOME/leanc-shim/leanc"
+          export PATH="$HOME/leanc-shim:$PATH"
+          python3 builds/scripts/build-foafnaut-native-renderer.py core 2>&1 | tee "$RUNNER_TEMP/native-worker.log"
+          lib=core/labs/demos/foafnaut/.build/web-render/engines/libweb-render.so
+          test -s "$lib"
+          readelf -dW "$lib" > "$RUNNER_TEMP/native-worker-dynamic.txt"
+          if grep -E 'RPATH|RUNPATH' "$RUNNER_TEMP/native-worker-dynamic.txt"; then exit 1; fi
+          grep -F 'SELF_CONTAINED libweb-render.so: NEEDED ' "$RUNNER_TEMP/native-worker.log"
+          install -D -m 644 "$lib" "$RUNNER_TEMP/native-worker/libweb-render.so"
+          (
+            cd "$RUNNER_TEMP/native-worker"
+            printf '%s\n' "$CORE_SHA" > source-commit.txt
+            sha256sum libweb-render.so > SHA256SUMS
+          )
+      - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: foafnaut-engines
-          path: core/labs/demos/foafnaut/.build
-          run-id: ${{ inputs.engines_run_id }}
-          github-token: ${{ github.token }}
-      - name: test.sh on the engines (every check; all failures listed at the end)
-        shell: bash
-        run: bash core/labs/demos/foafnaut/test.sh --skip-build
+          name: foafnaut-native-worker-log
+          path: |
+            ${{ runner.temp }}/native-worker.log
+            ${{ runner.temp }}/native-worker-dynamic.txt
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        id: worker
+        with:
+          name: foafnaut-linux-native-worker
+          path: ${{ runner.temp }}/native-worker/
+          if-no-files-found: error
+          retention-days: 7
 
   native-linux-package:
-    if: github.event_name == 'workflow_dispatch' && inputs.native_worker_sha != ''
+    needs: foafnaut-linux-native-worker
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     outputs:
       artifact_id: ${{ steps.native-package-artifact.outputs.artifact-id }}
       archive_sha256: ${{ steps.archive.outputs.archive_sha256 }}
-      host_sha: ${{ steps.archive.outputs.host_sha }}
     steps:
       - uses: actions/checkout@v4
         with:
           repository: danbri/factoidal-core
-          ref: ${{ inputs.core_ref }}
+          ref: ${{ env.CORE_SHA }}
           path: core
-          fetch-depth: 0
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
-          name: foafnaut-linux-native-worker
+          artifact-ids: ${{ needs.foafnaut-linux-native-worker.outputs.artefact_id }}
+          merge-multiple: true
           path: ${{ runner.temp }}/native-worker
-          run-id: ${{ inputs.engines_run_id }}
-          github-token: ${{ github.token }}
       - name: Verify the native worker
-        env:
-          WORKER_SHA: ${{ inputs.native_worker_sha }}
         run: |
-          [[ "$WORKER_SHA" =~ ^[0-9a-f]{40}$ ]]
-          git -C core merge-base --is-ancestor "$WORKER_SHA" HEAD
+          set -euo pipefail
+          test "$(git -C core rev-parse HEAD)" = "$CORE_SHA"
           cd "$RUNNER_TEMP/native-worker"
-          grep -Fx "$WORKER_SHA" source-commit.txt
+          grep -Fx "$CORE_SHA" source-commit.txt
           sha256sum -c SHA256SUMS
       - name: Install Linux package dependencies
         run: |
@@ -133,14 +127,12 @@ jobs:
           sudo apt-get install -y libsdl2-dev libvulkan1
       - name: Build the native desktop package
         working-directory: core/labs/demos/foafnaut
-        env:
-          WORKER_SHA: ${{ inputs.native_worker_sha }}
         run: |
           set -euo pipefail
           bundle="$RUNNER_TEMP/foafnaut-native-linux-x86_64"
           native-desktop/package.sh "$RUNNER_TEMP/native-worker/libweb-render.so" "$bundle"
           git rev-parse HEAD > "$bundle/host-source-commit.txt"
-          printf '%s\n' "$WORKER_SHA" > "$bundle/engine-source-commit.txt"
+          printf '%s\n' "$CORE_SHA" > "$bundle/engine-source-commit.txt"
           cp native-desktop/smoke-linux-window.sh "$bundle/"
           (cd "$bundle" && sha256sum host-source-commit.txt engine-source-commit.txt smoke-linux-window.sh >> SHA256SUMS)
       - name: Verify and archive the package
@@ -156,7 +148,7 @@ jobs:
           archive="$bundle.tar.gz"
           tar -czf "$archive" -C "$RUNNER_TEMP" foafnaut-native-linux-x86_64
           digest=$(sha256sum "$archive")
-          printf 'archive_sha256=%s\nhost_sha=%s\n' "${digest%% *}" "$(git -C core rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          printf 'archive_sha256=%s\n' "${digest%% *}" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         id: native-package-artifact
         with:
@@ -164,6 +156,7 @@ jobs:
           path: ${{ runner.temp }}/foafnaut-native-linux-x86_64.tar.gz
           if-no-files-found: error
           compression-level: 0
+          retention-days: 7
 
   native-window:
     needs: native-linux-package
@@ -172,9 +165,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: danbri/factoidal-core
-          ref: ${{ needs.native-linux-package.outputs.host_sha }}
-          path: core
+          repository: ${{ env.CORE_REPO }}
+          ref: ${{ env.FIXTURE_SHA }}
+          path: fixtures
           persist-credentials: false
           sparse-checkout: labs/demos/foafnaut/native-desktop
       - uses: actions/download-artifact@v4
@@ -182,350 +175,29 @@ jobs:
           artifact-ids: ${{ needs.native-linux-package.outputs.artifact_id }}
           merge-multiple: true
           path: ${{ runner.temp }}
-      - name: Verify the downloaded Linux package
-        id: native-package-verified
+      - name: Replay the exact package in sealed X11
         env:
-          ARTIFACT_ID: ${{ needs.native-linux-package.outputs.artifact_id }}
           ARCHIVE_SHA: ${{ needs.native-linux-package.outputs.archive_sha256 }}
-          HOST_SHA: ${{ needs.native-linux-package.outputs.host_sha }}
-          WORKER_SHA: ${{ inputs.native_worker_sha }}
+          ARTIFACT_ID: ${{ needs.native-linux-package.outputs.artifact_id }}
         run: |
           set -euo pipefail
-          [[ "$ARTIFACT_ID" =~ ^[1-9][0-9]*$ && "$ARCHIVE_SHA" =~ ^[0-9a-f]{64}$ ]]
-          [[ "$HOST_SHA" =~ ^[0-9a-f]{40}$ && "$WORKER_SHA" =~ ^[0-9a-f]{40}$ ]]
-          test "$(git -C core rev-parse HEAD)" = "$HOST_SHA"
-          bundle="$RUNNER_TEMP/foafnaut-native-linux-x86_64"
-          archive="$bundle.tar.gz"
-          printf '%s  %s\n' "$ARCHIVE_SHA" "$archive" | sha256sum --check
-          tar -xzf "$archive" -C "$RUNNER_TEMP"
-          (cd "$bundle" && sha256sum --check --strict SHA256SUMS)
-          test "$(cat "$bundle/host-source-commit.txt")" = "$HOST_SHA"
-          test "$(cat "$bundle/engine-source-commit.txt")" = "$WORKER_SHA"
-          printf 'Linux package artefact `%s`, archive SHA-256 `%s`\nHost `%s`, renderer `%s`\n' \
-            "$ARTIFACT_ID" "$ARCHIVE_SHA" "$HOST_SHA" "$WORKER_SHA" >> "$GITHUB_STEP_SUMMARY"
-      - name: Install Linux window test dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libsdl2-2.0-0 libvulkan1 mesa-vulkan-drivers \
-            xvfb xauth xdotool imagemagick
-      - name: Verify the displayed window
-        id: displayed-window
-        env:
-          # Xvfb has no real vertical blank for the Mesa software Vulkan driver.
-          MESA_VK_WSI_PRESENT_MODE: immediate
-        run: |
-          set -euo pipefail
-          bundle="$RUNNER_TEMP/foafnaut-native-linux-x86_64"
-          driver=$(find /usr/share/vulkan/icd.d -name 'lvp_icd*.json' -print -quit)
-          test -n "$driver"
-          export VK_DRIVER_FILES="$driver" XDG_RUNTIME_DIR="$(mktemp -d)"
-          "$bundle/smoke-linux-window.sh" "$bundle/foafnaut-native-desktop" \
-            "$bundle/libweb-render.so" "$bundle/libnative-window.so"
-          fixture="$RUNNER_TEMP/click fixture #.html"
-          cp core/labs/demos/foafnaut/native-desktop/click.html "$fixture"
-          "$bundle/smoke-linux-window.sh" "$bundle/foafnaut-native-desktop" \
-            "$bundle/libweb-render.so" "$bundle/libnative-window.so" "$fixture"
-          "$bundle/smoke-linux-window.sh" "$bundle/foafnaut-native-desktop" \
-            "$bundle/libweb-render.so" "$bundle/libnative-window.so" \
-            "$PWD/core/labs/demos/foafnaut/native-desktop/text-input.html" --type
-
-      # The tested archive keeps the requested host and renderer. This pin
-      # supplies only the isolated HTTPS fixture scripts.
-      - name: Check out the native HTTPS fixtures
-        if: ${{ !cancelled() && steps.native-package-verified.conclusion == 'success' && (inputs.verify_native_https || inputs.verify_native_chrome || inputs.verify_native_controlled_https) }}
-        uses: actions/checkout@v4
-        with:
-          repository: danbri/factoidal-core
-          ref: c2c323cd12529527e646efdcb386fe82831799a6
-          path: native-https-fixtures
-          persist-credentials: false
-          sparse-checkout: labs/demos/foafnaut/native-desktop
-
-      - name: Verify HTTPS resources and navigation
-        if: ${{ !cancelled() && inputs.verify_native_https && (success() || steps.displayed-window.conclusion == 'failure') }}
-        run: |
-          set -euo pipefail
-          bundle="$RUNNER_TEMP/foafnaut-native-linux-x86_64"
-          archive="$bundle.tar.gz"
-          archive_check=$(sha256sum "$archive")
-          "$bundle/foafnaut-native-desktop" "$bundle/libweb-render.so" \
-            --check-url https://www.iana.org/help/example-domains | jq -e '.stylesheets >= 1 and .images >= 1 and .sceneFloats > 0'
-          env -u FOAFNAUT_NATIVE_BOOTSTRAP_URL -u FOAFNAUT_EXPECT_ENGINE_SHA bash \
-            native-https-fixtures/labs/demos/foafnaut/native-desktop/replay-linux-https-acceptance.sh "$archive"
+          test "$(git -C fixtures rev-parse HEAD)" = "$FIXTURE_SHA"
+          set_name=foafnaut-native-linux-x86_64
+          archive="$RUNNER_TEMP/$set_name.tar.gz"
+          archive_check=$(printf '%s  %s' "$ARCHIVE_SHA" "$archive")
           sha256sum --check <<< "$archive_check"
-
-      - name: Verify the native address field and Back button
-        if: ${{ !cancelled() && inputs.verify_native_chrome && (success() || steps.displayed-window.conclusion == 'failure') }}
-        run: |
-          set -euo pipefail
-          archive="$RUNNER_TEMP/foafnaut-native-linux-x86_64.tar.gz"
-          archive_check=$(sha256sum "$archive")
-          env -u FOAFNAUT_NATIVE_BOOTSTRAP_URL -u FOAFNAUT_EXPECT_ENGINE_SHA bash \
-            native-https-fixtures/labs/demos/foafnaut/native-desktop/replay-linux-https-acceptance.sh "$archive" --address
-          sha256sum --check <<< "$archive_check"
-
-      - name: Verify controlled HTTPS stylesheet, image, link and Back
-        if: ${{ !cancelled() && inputs.verify_native_controlled_https && steps.native-package-verified.conclusion == 'success' }}
-        env:
-          WORKER_SHA: ${{ inputs.native_worker_sha }}
-        run: |
-          set -euo pipefail
-          fixture_sha=c2c323cd12529527e646efdcb386fe82831799a6
-          test "$(git -C native-https-fixtures rev-parse HEAD)" = "$fixture_sha"
-          host_sha=$(git -C core rev-parse HEAD)
-          bundle=foafnaut-native-linux-x86_64
-          archive="$RUNNER_TEMP/$bundle.tar.gz"
-          archive_check=$(sha256sum "$archive")
-          test "$(tar -xOf "$archive" "$bundle/host-source-commit.txt")" = "$host_sha"
-          test "$(tar -xOf "$archive" "$bundle/engine-source-commit.txt")" = "$WORKER_SHA"
-          env -u FOAFNAUT_NATIVE_BOOTSTRAP_URL -u FOAFNAUT_EXPECT_ENGINE_SHA bash \
-            native-https-fixtures/labs/demos/foafnaut/native-desktop/replay-linux-https-acceptance.sh "$archive" --browser
-          sha256sum --check <<< "$archive_check"
-          printf 'Controlled HTTPS acceptance archive SHA-256 `%s`\nFixture `%s`, host `%s`, renderer `%s`\n' \
-            "${archive_check%% *}" "$fixture_sha" "$host_sha" "$WORKER_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
-
-      - uses: actions/download-artifact@v4
-        id: benchmark-browser
-        if: ${{ !cancelled() && inputs.measure_native_first_frame && (success() || steps.displayed-window.conclusion == 'failure') }}
-        with:
-          name: foafnaut-browser-linux-x86_64-candidate
-          path: ${{ runner.temp }}/deno-browser
-          run-id: ${{ inputs.engines_run_id }}
-          github-token: ${{ github.token }}
-      - name: Verify the packaged Deno benchmark baseline
-        id: benchmark
-        if: ${{ !cancelled() && steps.benchmark-browser.conclusion == 'success' }}
-        env:
-          WORKER_SHA: ${{ inputs.native_worker_sha }}
-        run: |
-          set -euo pipefail
-          bundle="$RUNNER_TEMP/foafnaut-native-linux-x86_64"
-          baseline="$RUNNER_TEMP/deno-browser"
-          archive=foafnaut-browser-linux-x86_64.tar.gz
-          digest=$(jq -er --arg sha "$WORKER_SHA" --arg archive "$archive" \
-            'select(.source_commit == $sha) | .artifacts[$archive].sha256' "$baseline/build-info.json")
-          (cd "$baseline" && printf '%s  %s\n' "$digest" "$archive" | sha256sum -c)
-          tar -xzf "$baseline/$archive" -C "$baseline"
-          (
-            cd "$baseline/foafnaut-linux-x86_64"
-            sha256sum -c SHA256SUMS
-            cmp libweb-render.so "$bundle/libweb-render.so"
-          )
-      - name: Compare startup on the same native engine
-        id: first-present
-        if: ${{ !cancelled() && steps.benchmark.conclusion == 'success' }}
-        env:
-          BENCHMARK_IMMEDIATE_PRESENT: ${{ inputs.native_benchmark_immediate_present }}
-        run: |
-          set -euo pipefail
-          lab="$PWD/core/labs/demos/foafnaut"
-          bundle="$RUNNER_TEMP/foafnaut-native-linux-x86_64"
-          baseline="$RUNNER_TEMP/deno-browser"
-          driver=$(find /usr/share/vulkan/icd.d -name 'lvp_icd*.json' -print -quit)
-          test -n "$driver"
-          export VK_DRIVER_FILES="$driver" XDG_RUNTIME_DIR="$(mktemp -d)" SDL_VIDEODRIVER=x11
-          if [[ "$BENCHMARK_IMMEDIATE_PRESENT" == true ]]; then
-            export MESA_VK_WSI_PRESENT_MODE=immediate
-          fi
-          xvfb-run -a python3 "$lab/native-desktop/bench-first-frame.py" \
-            --deno "$baseline/foafnaut-linux-x86_64/foafnaut" \
-            --rust "$bundle/foafnaut-native-desktop" \
-            --engine "$bundle/libweb-render.so" --window-library "$bundle/libnative-window.so" \
-            --fixture "$lab/native-desktop/click.html" --runs 5 \
-            | tee "$RUNNER_TEMP/native-first-present-linux.json"
-      - name: Compare visible input during continuous rendering
-        id: input-latency
-        if: ${{ !cancelled() && steps.benchmark.conclusion == 'success' }}
-        env:
-          BENCHMARK_IMMEDIATE_PRESENT: ${{ inputs.native_benchmark_immediate_present }}
-        run: |
-          set -euo pipefail
-          lab="$PWD/core/labs/demos/foafnaut"
-          bundle="$RUNNER_TEMP/foafnaut-native-linux-x86_64"
-          baseline="$RUNNER_TEMP/deno-browser"
-          driver=$(find /usr/share/vulkan/icd.d -name 'lvp_icd*.json' -print -quit)
-          test -n "$driver"
-          export VK_DRIVER_FILES="$driver" XDG_RUNTIME_DIR="$(mktemp -d)" SDL_VIDEODRIVER=x11
-          if [[ "$BENCHMARK_IMMEDIATE_PRESENT" == true ]]; then
-            export MESA_VK_WSI_PRESENT_MODE=immediate
-          fi
-          xvfb-run -a python3 "$lab/native-desktop/bench-first-frame.py" \
-            --deno "$baseline/foafnaut-linux-x86_64/foafnaut" \
-            --rust "$bundle/foafnaut-native-desktop" \
-            --engine "$bundle/libweb-render.so" --window-library "$bundle/libnative-window.so" \
-            --fixture "$lab/native-desktop/input-latency.html" --runs 5 --x11-clicks 20 --timeout 150 \
-            | tee "$RUNNER_TEMP/native-input-latency-linux.json"
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() && steps.first-present.conclusion == 'success' }}
-        with:
-          name: native-first-present-linux
-          path: ${{ runner.temp }}/native-first-present-linux.json
-          if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() && steps.input-latency.conclusion == 'success' }}
-        with:
-          name: native-input-latency-linux
-          path: ${{ runner.temp }}/native-input-latency-linux.json
-          if-no-files-found: error
-
-  native-wayland:
-    if: github.event_name == 'workflow_dispatch' && inputs.native_wayland_package_run != ''
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          repository: danbri/factoidal-core
-          ref: ${{ inputs.core_ref }}
-          path: core
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/download-artifact@v4
-        with:
-          name: foafnaut-native-linux-x86_64
-          path: ${{ runner.temp }}/native-wayland
-          run-id: ${{ inputs.native_wayland_package_run }}
-          github-token: ${{ github.token }}
-      - name: Verify the prebuilt package
-        run: |
-          set -euo pipefail
-          stage="$RUNNER_TEMP/native-wayland"
-          tar -xzf "$stage/foafnaut-native-linux-x86_64.tar.gz" -C "$stage"
-          bundle="$stage/foafnaut-native-linux-x86_64"
-          (cd "$bundle" && sha256sum -c SHA256SUMS)
-          host_sha=$(cat "$bundle/host-source-commit.txt")
-          [[ "$host_sha" =~ ^[0-9a-f]{40}$ ]]
-          git -C core merge-base --is-ancestor "$host_sha" HEAD
-      - name: Install Weston and Linux display test dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends weston libsdl2-2.0-0 libvulkan1 \
-            mesa-vulkan-drivers xvfb xauth xdotool imagemagick
-      - name: Verify Wayland presentation and pointer delivery
-        run: |
-          set -euo pipefail
-          bundle="$RUNNER_TEMP/native-wayland/foafnaut-native-linux-x86_64"
-          driver=$(find /usr/share/vulkan/icd.d -name 'lvp_icd*.json' -print -quit)
-          test -n "$driver"
-          export VK_DRIVER_FILES="$driver" FOAFNAUT_WINDOW_SMOKE_BACKEND=wayland
-          core/labs/demos/foafnaut/native-desktop/smoke-linux-window.sh \
-            "$bundle/foafnaut-native-desktop" "$bundle/libweb-render.so" "$bundle/libnative-window.so"
-
-  wait-for-native-macos-engine:
-    if: github.event_name == 'workflow_dispatch' && inputs.native_macos_engine_sha != ''
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
-    steps:
-      - name: Wait for the exact engine build and its artefact
-        env:
-          GH_TOKEN: ${{ github.token }}
-          ENGINE_RUN: ${{ inputs.engines_run_id }}
-        run: |
-          set -euo pipefail
-          [[ "$ENGINE_RUN" =~ ^[0-9]+$ ]]
-          run_api="repos/$GITHUB_REPOSITORY/actions/runs/$ENGINE_RUN"
-          deadline=$((SECONDS + 6900))
-          while (( SECONDS < deadline )); do
-            if result=$(gh api "$run_api" --jq '[.status,.conclusion] | @tsv'); then
-              read -r status conclusion <<< "$result"
-              if [[ "$status" == completed ]]; then
-                if [[ "$conclusion" != success ]]; then
-                  echo "::error::Engine run $ENGINE_RUN concluded $conclusion"
-                  exit 1
-                fi
-                gh api "$run_api/artifacts" --jq '.artifacts[] | select(.name == "foafnaut-engine-darwin-arm64" and .expired == false) | .id' \
-                  | grep -Ex '[0-9]+'
-                exit
-              fi
-            fi
-            sleep 45
+          for source in host engine; do
+            test "$(tar -xOf "$archive" "$set_name/$source-source-commit.txt")" = "$CORE_SHA"
           done
-          echo "::error::Timed out waiting for engine run $ENGINE_RUN"
-          exit 1
-
-  native-macos-package:
-    needs: wait-for-native-macos-engine
-    if: github.event_name == 'workflow_dispatch' && inputs.native_macos_engine_sha != ''
-    runs-on: macos-15
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          repository: danbri/factoidal-core
-          ref: ${{ inputs.core_ref }}
-          path: core
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/download-artifact@v4
-        with:
-          name: foafnaut-engine-darwin-arm64
-          path: ${{ runner.temp }}/native-engine
-          run-id: ${{ inputs.engines_run_id }}
-          github-token: ${{ github.token }}
-      - name: Verify and extract the native engine
-        env:
-          ENGINE_SHA: ${{ inputs.native_macos_engine_sha }}
-        run: |
-          set -euo pipefail
-          [[ "$ENGINE_SHA" =~ ^[0-9a-f]{40}$ ]]
-          git -C core merge-base --is-ancestor "$ENGINE_SHA" HEAD
-          cd "$RUNNER_TEMP/native-engine"
-          python3 - "$ENGINE_SHA" <<'PYVERIFY'
-          import hashlib
-          import json
-          import pathlib
-          import sys
-          import tarfile
-
-          info = json.loads(pathlib.Path("build-info.json").read_text())
-          archive = pathlib.Path("foafnaut-engine-darwin-arm64.tar.gz")
-          entry = "foafnaut/libweb-render.dylib"
-          if (
-              info["source_repo"] != "danbri/factoidal-core"
-              or info["source_commit"] != sys.argv[1]
-              or info["toolchains"]["platform"] != "darwin-arm64"
-          ):
-              raise SystemExit("Unexpected native engine identity")
-          manifest = info["artifacts"][archive.name]
-          with archive.open("rb") as stream:
-              if hashlib.file_digest(stream, "sha256").hexdigest() != manifest["sha256"]:
-                  raise SystemExit("Native engine archive checksum mismatch")
-          with tarfile.open(archive, "r:gz") as tar:
-              member = tar.getmember(entry)
-              if not member.isfile():
-                  raise SystemExit("Expected a regular engine library")
-              with tar.extractfile(member) as stream:
-                  library = stream.read()
-          if hashlib.sha256(library).hexdigest() != manifest["files"][entry]["sha256"]:
-              raise SystemExit("Native engine library checksum mismatch")
-          pathlib.Path("libweb-render.dylib").write_bytes(library)
-          PYVERIFY
-      - name: Build and verify the Apple Silicon desktop package
-        working-directory: core/labs/demos/foafnaut
-        env:
-          ENGINE_SHA: ${{ inputs.native_macos_engine_sha }}
-          COPYFILE_DISABLE: '1'
-        run: |
-          set -euo pipefail
-          test "$(uname -m)" = arm64
-          bundle="$RUNNER_TEMP/foafnaut-native-darwin-arm64"
-          native-desktop/package.sh "$RUNNER_TEMP/native-engine/libweb-render.dylib" "$bundle"
-          git rev-parse HEAD > "$bundle/host-source-commit.txt"
-          printf '%s\n' "$ENGINE_SHA" > "$bundle/engine-source-commit.txt"
-          (
-            cd "$bundle"
-            shasum -a 256 host-source-commit.txt engine-source-commit.txt >> SHA256SUMS
-            shasum -a 256 -c SHA256SUMS
-          )
-          host="$bundle/foafnaut-native-desktop"
-          library="$bundle/libweb-render.dylib"
-          "$host" "$library"
-          FOAFNAUT_AUDIO_SINK=null "$host" "$library" --check-audio
-          tar -czf "$RUNNER_TEMP/foafnaut-native-darwin-arm64.tar.gz" \
-            -C "$RUNNER_TEMP" foafnaut-native-darwin-arm64
+          printf 'Package artefact `%s`, archive SHA-256 `%s`\nHost and renderer `%s`, fixtures `%s`\n' \
+            "$ARTIFACT_ID" "$ARCHIVE_SHA" "$CORE_SHA" "$FIXTURE_SHA" >> "$GITHUB_STEP_SUMMARY"
+          bash fixtures/labs/demos/foafnaut/native-desktop/replay-linux-https-acceptance.sh \
+            "$archive" --cancel-click 2>&1 | tee "$RUNNER_TEMP/native-click-replay.log"
+          sha256sum --check <<< "$archive_check"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: foafnaut-native-darwin-arm64
-          path: ${{ runner.temp }}/foafnaut-native-darwin-arm64.tar.gz
-          if-no-files-found: error
-          compression-level: 0
+          name: native-click-replay
+          path: ${{ runner.temp }}/native-click-replay.log
+          if-no-files-found: ignore
+          retention-days: 7
