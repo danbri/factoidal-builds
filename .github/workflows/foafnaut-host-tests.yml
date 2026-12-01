@@ -1,4 +1,4 @@
-name: Foafnaut X11 click cancellation preview
+name: Foafnaut exact Linux parity preview
 
 on: workflow_dispatch
 
@@ -8,8 +8,7 @@ permissions:
 
 env:
   CORE_REPO: danbri/factoidal-core
-  CORE_SHA: 0eb20528f4f6e335718e950aa1e6c88a14ed09b5
-  FIXTURE_SHA: 5e62ee51dd6401fcbe0547b001101df00451f501
+  CORE_SHA: 8b910da7d80ea568e78832c5b91073e04b3a8c42
 
 jobs:
   foafnaut-linux-native-worker:
@@ -141,14 +140,20 @@ jobs:
           set -euo pipefail
           bundle="$RUNNER_TEMP/foafnaut-native-linux-x86_64"
           (cd "$bundle" && sha256sum -c SHA256SUMS)
+          for source in host engine; do
+            test "$(cat "$bundle/$source-source-commit.txt")" = "$CORE_SHA"
+          done
           host="$bundle/foafnaut-native-desktop"
           library="$bundle/libweb-render.so"
           "$host" "$library"
+          "$host" "$library" --check-render-plan
           FOAFNAUT_AUDIO_SINK=null "$host" "$library" --check-audio
           archive="$bundle.tar.gz"
           tar -czf "$archive" -C "$RUNNER_TEMP" foafnaut-native-linux-x86_64
           digest=$(sha256sum "$archive")
           printf 'archive_sha256=%s\n' "${digest%% *}" >> "$GITHUB_OUTPUT"
+          printf 'Exact Core source `%s`, package archive SHA-256 `%s`\n' \
+            "$CORE_SHA" "${digest%% *}" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         id: native-package-artifact
         with:
@@ -170,52 +175,5 @@ jobs:
         with:
           name: native-installed-probes
           path: ${{ runner.temp }}/native-installed-probes.log
-          if-no-files-found: ignore
-          retention-days: 7
-
-  native-window:
-    needs: native-linux-package
-    # The preview remains failed if an installed probe fails. Still run the
-    # independent visible replay of the verified archive when one exists.
-    if: ${{ !cancelled() && needs.native-linux-package.outputs.artifact_id != '' && needs.native-linux-package.outputs.archive_sha256 != '' }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          repository: ${{ env.CORE_REPO }}
-          ref: ${{ env.FIXTURE_SHA }}
-          path: fixtures
-          persist-credentials: false
-          sparse-checkout: labs/demos/foafnaut/native-desktop
-      - uses: actions/download-artifact@v4
-        with:
-          artifact-ids: ${{ needs.native-linux-package.outputs.artifact_id }}
-          merge-multiple: true
-          path: ${{ runner.temp }}
-      - name: Replay the exact package in sealed X11
-        env:
-          ARCHIVE_SHA: ${{ needs.native-linux-package.outputs.archive_sha256 }}
-          ARTIFACT_ID: ${{ needs.native-linux-package.outputs.artifact_id }}
-        run: |
-          set -euo pipefail
-          test "$(git -C fixtures rev-parse HEAD)" = "$FIXTURE_SHA"
-          set_name=foafnaut-native-linux-x86_64
-          archive="$RUNNER_TEMP/$set_name.tar.gz"
-          archive_check=$(printf '%s  %s' "$ARCHIVE_SHA" "$archive")
-          sha256sum --check <<< "$archive_check"
-          for source in host engine; do
-            test "$(tar -xOf "$archive" "$set_name/$source-source-commit.txt")" = "$CORE_SHA"
-          done
-          printf 'Package artefact `%s`, archive SHA-256 `%s`\nHost and renderer `%s`, fixtures `%s`\n' \
-            "$ARTIFACT_ID" "$ARCHIVE_SHA" "$CORE_SHA" "$FIXTURE_SHA" >> "$GITHUB_STEP_SUMMARY"
-          bash fixtures/labs/demos/foafnaut/native-desktop/replay-linux-https-acceptance.sh \
-            "$archive" --cancel-click 2>&1 | tee "$RUNNER_TEMP/native-click-replay.log"
-          sha256sum --check <<< "$archive_check"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: native-click-replay
-          path: ${{ runner.temp }}/native-click-replay.log
           if-no-files-found: ignore
           retention-days: 7
