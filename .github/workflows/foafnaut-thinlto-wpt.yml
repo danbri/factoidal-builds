@@ -1,0 +1,210 @@
+name: Paired Apple Silicon ThinLTO WPT
+
+on:
+  workflow_call:
+    inputs:
+      selection:
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+env:
+  CORE_REPO: danbri/factoidal-core
+  CORE_SHA: 937aabdccf2c011e95a3227d5d5ca3bd84b52e71
+  WPT_SHA: fe0710b86100a1039dd03fe0227fcbe244964ebd
+  INPUTS_RUN: '46625878337'
+  BASELINE_RUN: '46619751105'
+  WEB_TAG: build-937aabdccf2c-foafnaut-web
+  ENGINE_SET: foafnaut-engine-darwin-arm64
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 125
+    steps:
+      - name: Wait for the ThinLTO renderer artifact
+        id: renderer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SELECTION: ${{ inputs.selection }}
+        run: |
+          set -euo pipefail
+          [[ "$SELECTION" =~ ^thinlto:([0-9]+)$ ]]
+          candidate=${BASH_REMATCH[1]}
+          endpoint="repos/$GITHUB_REPOSITORY/actions/runs/$candidate"
+          deadline=$((SECONDS + 6900))
+          while (( SECONDS < deadline )); do
+            if record=$(gh api "$endpoint"); then
+              jq -e '.path == ".github/workflows/foafnaut-macos.yml" and .event == "workflow_dispatch"' <<< "$record"
+              if jq -e '.status == "completed"' <<< "$record" >/dev/null; then
+                jq -e '.conclusion == "success"' <<< "$record"
+                echo "run=$candidate" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+            fi
+            sleep 30
+          done
+          echo '::error::Timed out waiting for the ThinLTO renderer'
+          exit 1
+      - name: Verify both build modes and exact renderer bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE_RUN: ${{ steps.renderer.outputs.run }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pair"
+          for arm in baseline thinlto; do
+            run=$BASELINE_RUN
+            mode=0
+            if [[ "$arm" == thinlto ]]; then run=$CANDIDATE_RUN; mode=1; fi
+            source="$RUNNER_TEMP/$arm"
+            gh run download "$run" -R "$GITHUB_REPOSITORY" -n "$ENGINE_SET" -n build-log -D "$source"
+            grep -qx "NATIVE_LTO=$mode" "$source/build-log/build.log"
+            bundle="$source/$ENGINE_SET"
+            tarball="$ENGINE_SET.tar.gz"
+            member=foafnaut/libweb-render.dylib
+            jq -e --arg sha "$CORE_SHA" --arg set "$ENGINE_SET" '.source_commit == $sha and .set == $set' "$bundle/build-info.json"
+            expected=$(jq -er --arg archive "$tarball" '.artifacts[$archive].sha256' "$bundle/build-info.json")
+            printf '%s  %s\n' "$expected" "$bundle/$tarball" | sha256sum --check
+            tar -xOzf "$bundle/$tarball" "$member" > "$RUNNER_TEMP/pair/$arm.dylib"
+            expected=$(jq -er --arg archive "$tarball" --arg member "$member" '.artifacts[$archive].files[$member].sha256' "$bundle/build-info.json")
+            printf '%s  %s\n' "$expected" "$RUNNER_TEMP/pair/$arm.dylib" | sha256sum --check
+            cp "$bundle/build-info.json" "$RUNNER_TEMP/pair/$arm-build-info.json"
+          done
+          ! cmp -s "$RUNNER_TEMP/pair/baseline.dylib" "$RUNNER_TEMP/pair/thinlto.dylib"
+          printf '%s\n' "$CANDIDATE_RUN" > "$RUNNER_TEMP/pair/thinlto-run.txt"
+      - uses: actions/download-artifact@v4
+        with:
+          name: wpt-inputs
+          path: ${{ runner.temp }}/pair/inputs
+          github-token: ${{ github.token }}
+          run-id: ${{ env.INPUTS_RUN }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: plan
+          path: ${{ runner.temp }}/pair
+          github-token: ${{ github.token }}
+          run-id: ${{ env.INPUTS_RUN }}
+      - name: Check the pinned suite
+        run: |
+          set -euo pipefail
+          jq -e --arg sha "$CORE_SHA" --arg wpt "$WPT_SHA" --arg web "$WEB_TAG" \
+            '.core_commit == $sha and .wpt_commit == $wpt and .kind == "full" and .script_engine == "bubblepop" and .release_sets["foafnaut-web"].tag == $web' \
+            "$RUNNER_TEMP/pair/plan.json"
+          jq -e --arg wpt "$WPT_SHA" '.wpt_commit == $wpt' "$RUNNER_TEMP/pair/inputs/inputs.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: thinlto-pinned-inputs
+          path: ${{ runner.temp }}/pair
+          if-no-files-found: error
+
+  shard:
+    needs: prepare
+    runs-on: macos-15
+    timeout-minutes: 280
+    strategy:
+      fail-fast: false
+      matrix:
+        index: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: builds
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.CORE_REPO }}
+          ref: ${{ env.CORE_SHA }}
+          path: core
+          sparse-checkout: |
+            tests/browser-wpt
+            labs/demos/foafnaut
+            docs/web/hub/foafnaut
+      - uses: actions/download-artifact@v4
+        with:
+          name: thinlto-pinned-inputs
+          path: ${{ runner.temp }}/pair
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.9.4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Run both arms sequentially on the same Mac
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INDEX: ${{ matrix.index }}
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet --target "$RUNNER_TEMP/pydeps" PyYAML==6.0.3
+          order=(baseline thinlto)
+          if (( INDEX % 2 )); then order=(thinlto baseline); fi
+          wpt_tree=""
+          for arm in "${order[@]}"; do
+            work="$RUNNER_TEMP/work-$arm"
+            mkdir -p "$work"
+            if [[ -n "$wpt_tree" ]]; then ln -s "$wpt_tree" "$work/wpt"; fi
+            python3 builds/release-tests/release-tests.py wpt-shard --inputs "$RUNNER_TEMP/pair/inputs" --core core \
+              --engine-dir "$RUNNER_TEMP/engine-$arm" --work "$work" \
+              --out "$RUNNER_TEMP/results/$arm/wpt-shard-macos-arm64-$INDEX" \
+              --engine-lib "$RUNNER_TEMP/pair/$arm.dylib" --web-tag "$WEB_TAG" --index "$INDEX" --shards 4 \
+              --platform macos-arm64 --script-engine bubblepop --jobs 3 --max-minutes 125 --pydeps "$RUNNER_TEMP/pydeps" --webdriver
+            wpt_tree="$work/wpt"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: thinlto-shard-${{ matrix.index }}
+          path: ${{ runner.temp }}/results
+
+  score:
+    needs: [prepare, shard]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: builds
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.CORE_REPO }}
+          ref: ${{ env.CORE_SHA }}
+          path: core
+          sparse-checkout: tests/browser-wpt
+      - uses: actions/download-artifact@v4
+        with:
+          name: thinlto-pinned-inputs
+          path: ${{ runner.temp }}/pair
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: thinlto-shard-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/results
+      - name: Score both full runs and print the difference
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          pair="$RUNNER_TEMP/pair"
+          out="$RUNNER_TEMP/comparison"
+          driver=builds/release-tests/release-tests.py
+          mkdir -p "$out"
+          for arm in baseline thinlto; do
+            jq --arg arm "$arm" --arg url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+              '.platforms = ["macos-arm64"] | .shards_by_platform = {"macos-arm64": 4} | .workflow_run_url = $url | .release_sets["foafnaut-darwin-arm64"].tag += ("/" + $arm)' \
+              "$pair/plan.json" > "$out/$arm-plan.json"
+            expected=$(sha256sum "$pair/$arm.dylib" | cut -d' ' -f1)
+            for meta in "$RUNNER_TEMP/results/$arm"/wpt-shard-*/shard-meta.json; do
+              jq -e --arg hash "$expected" --arg sha "$CORE_SHA" '.engine_sha256 == $hash and .tool_commit == $sha' "$meta"
+            done
+            python3 "$driver" wpt-merge --plan "$out/$arm-plan.json" --inputs "$pair/inputs" \
+              --shards-dir "$RUNNER_TEMP/results/$arm" --core core --platform macos-arm64 --out "$out/$arm"
+          done
+          python3 "$driver" wpt-changes --prev "$out/baseline/wpt-full.json" --cur "$out/thinlto/wpt-full.json" --out "$out"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: thinlto-wpt-comparison
+          path: ${{ runner.temp }}/comparison

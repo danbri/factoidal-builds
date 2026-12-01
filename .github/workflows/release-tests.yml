@@ -124,7 +124,17 @@ env:
   CORE_REPO: danbri/factoidal-core
 
 jobs:
+  thinlto:
+    if: github.event_name == 'workflow_dispatch' && startsWith(inputs.release, 'thinlto:')
+    permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/foafnaut-thinlto-wpt.yml
+    with:
+      selection: ${{ inputs.release }}
+
   resolve:
+    if: github.event_name != 'workflow_dispatch' || !startsWith(inputs.release, 'thinlto:')
     runs-on: ubuntu-latest
     timeout-minutes: 75
     outputs:
