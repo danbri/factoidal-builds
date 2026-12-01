@@ -46,7 +46,7 @@ jobs:
         if: inputs.mode == 'tabs'
         with:
           repository: danbri/factoidal-core
-          ref: 5a20b541adcd616f61418f23f3125a9fc6d48838
+          ref: 1d48fc721d094e484ba907c140195baaac25f96d
           path: core
           persist-credentials: false
           sparse-checkout: labs/demos/foafnaut/native-desktop
@@ -87,6 +87,11 @@ jobs:
              "$REPLAY_MODE" == history ]]
           archive="$PWD/native/foafnaut-native-linux-x86_64.tar.gz"
           archive_check=$(sha256sum "$archive")
+          if [[ "$REPLAY_MODE" == tabs ]]; then
+            test "$SOURCE_SHA" = 79361b6b828c8c90ee7235ab7949bf66a88810de
+            test "${archive_check%% *}" = c686364b84c8671a45bb60a02b6bdb23875989da1626cb835e9bc2a5291b8af5
+            printf 'Verified published Linux tab archive SHA-256 %s\n' "${archive_check%% *}"
+          fi
           bash core/labs/demos/foafnaut/native-desktop/replay-linux-https-acceptance.sh \
             "$archive" "--$REPLAY_MODE" "$SOURCE_SHA" 2>&1 | tee "$RUNNER_TEMP/controls-replay.log"
           sha256sum --check <<< "$archive_check"
