@@ -15,7 +15,7 @@ run-name: >-
 #   build-<12 hex>-darwin-arm64   bin/darwin-arm64/  same, macOS arm64
 #   build-<12 hex>-web            npm/ + docs/       Lean wasm
 #   (Lean only since 2026-11-15: no F* build, test or release product runs here.)
-#   build-<12 hex>-foafnaut-darwin-arm64  experimental native graphics demos
+#   build-<12 hex>-foafnaut-native-darwin-arm64  BubbleWrap desktop browser
 #   build-<12 hex>-foafnaut-browser-linux-x86_64  native Linux browser
 #   build-<12 hex>-foafnaut-web   experimental SVG WebGPU runtime
 #
@@ -37,8 +37,8 @@ run-name: >-
 #   lean-wasm  Wasm/build-wasm.sh (Emscripten 6.0.8, cached work dir from
 #              the toolchain-cache branch) and the npm Lean-engine tests.
 #   foafnaut-host-tests  core's labs/demos/foafnaut/test.sh on the foafnaut-engines
-#              artifact (Linux, Wasm engines), beside the macOS bundle job; gates
-#              foafnaut-web. The bundle job runs test.sh again with the native library.
+#              artifact (Linux, Wasm engines); gates foafnaut-web.
+#   foafnaut  the signed Apple Silicon BubbleWrap bundle and its installed-renderer probes.
 #   web-gates  the npm package suite on the Lean engine, the OWL package checks
 #              and the Touchstone LWS client lab
 #              (tools/lws-touchstone-client.sh; JDK 25 and Maven; any
@@ -124,6 +124,7 @@ jobs:
       short: ${{ steps.r.outputs.short }}
       proceed: ${{ steps.r.outputs.proceed }}
       foafnaut: ${{ steps.r.outputs.foafnaut }}
+      foafnaut_native_macos: ${{ steps.r.outputs.foafnaut_native_macos }}
       foafnaut_web: ${{ steps.r.outputs.foafnaut_web }}
       foafnaut_linux_browser: ${{ steps.r.outputs.foafnaut_linux_browser }}
       macos: ${{ steps.r.outputs.macos }}
@@ -791,8 +792,7 @@ jobs:
 
   # core's test.sh on the engines just built, on Linux, beside the slow macOS bundle job:
   # a test failure shows about 45 minutes after dispatch instead of 2.5 hours, and test.sh
-  # lists every failing check. The bundle job runs test.sh again with the native library
-  # (the native halves of the Wasm-and-native tests); here those print NOT RUN.
+  # lists every failing check. The Mac bundle runs its installed native desktop probes.
   foafnaut-host-tests:
     needs: [resolve, foafnaut-engines]
     if: needs.resolve.outputs.proceed == 'true' && needs.resolve.outputs.foafnaut == 'true'
@@ -1048,10 +1048,10 @@ jobs:
           overwrite: true
 
   foafnaut:
-    needs: [resolve, lean-macos, foafnaut-engines]
-    if: needs.resolve.outputs.proceed == 'true' && needs.resolve.outputs.foafnaut == 'true' && needs.resolve.outputs.macos == 'true'
+    needs: [resolve, lean-macos]
+    if: needs.resolve.outputs.proceed == 'true' && needs.resolve.outputs.foafnaut_native_macos == 'true' && needs.resolve.outputs.macos == 'true'
     runs-on: ${{ fromJSON(needs.resolve.outputs.mac_runs_on) }}
-    timeout-minutes: 150  # 60 cancelled run 43620498679 at 60 min (2026-11-14) in "Package, relocate and check the native demos"; 30 was cancelled on 2026-11-08 (run 42520417546)
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
         with:
@@ -1061,13 +1061,6 @@ jobs:
           repository: ${{ env.CORE_REPO }}
           ref: ${{ needs.resolve.outputs.sha }}
           path: core
-      - uses: denoland/setup-deno@v2
-        with:
-          deno-version: v2.9.4
-      - uses: actions/download-artifact@v4
-        with:
-          name: foafnaut-engines
-          path: core/labs/demos/foafnaut/.build
       # build-web-render.sh --native runs `lake build` on part of the library: 70 of this job's
       # 99 minutes on 2026-11-15 (run 43686125908) with no cache. The macOS lean job of this run
       # (a need of this job) saved its .lake under this exact key.
@@ -1113,8 +1106,44 @@ jobs:
           { echo "LEANC_REAL=$REAL"; echo "LEANC_CACHE=$HOME/leanc-cache"
             echo "LEANC_ID=$(tr -d ' \n' < core/formal/lean4/lean-toolchain) darwin-arm64"; } >> "$GITHUB_ENV"
           echo "$HOME/leanc-shim" >> "$GITHUB_PATH"
-      - name: Package, relocate and check the native demos
-        run: bash builds/scripts/heavy-step.sh bash builds/scripts/build-foafnaut.sh core "$RUNNER_TEMP/foafnaut-out"
+      - name: Build the native Lean renderer
+        run: bash builds/scripts/heavy-step.sh python3 builds/scripts/build-foafnaut-native-renderer.py core
+      - name: Package and verify BubbleWrap with Xcode
+        shell: bash
+        env:
+          CORE_SHA: ${{ needs.resolve.outputs.sha }}
+          COPYFILE_DISABLE: '1'
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          test "$(git -C core rev-parse HEAD)" = "$CORE_SHA"
+          xcodebuild -version
+          lab="$PWD/core/labs/demos/foafnaut"
+          set_name=foafnaut-native-darwin-arm64
+          bundle="$RUNNER_TEMP/$set_name"
+          artifact="$RUNNER_TEMP/$set_name-artifact"
+          "$lab/native-desktop/package.sh" "$lab/.build/web-render/engines/libweb-render.dylib" "$bundle"
+          printf '%s\n' "$CORE_SHA" > "$bundle/host-source-commit.txt"
+          printf '%s\n' "$CORE_SHA" > "$bundle/engine-source-commit.txt"
+          (cd "$bundle" && shasum -a 256 host-source-commit.txt engine-source-commit.txt >> SHA256SUMS && shasum -a 256 -c SHA256SUMS)
+          codesign --verify --deep --strict "$bundle/Foafnaut Native.app"
+          load_commands=$(xcrun otool -l "$bundle/foafnaut-native-desktop" "$bundle/libweb-render.dylib" "$bundle/libnative-window.dylib")
+          if awk '$1 == "sectname" && $2 == "d3n0l4nd" { found = 1 } END { exit !found }' <<<"$load_commands"; then
+            echo "::error::Deno standalone code found in the BubbleWrap release"
+            exit 1
+          fi
+          export FOAFNAUT_TEST_ENGINE="$bundle/libweb-render.dylib"
+          export FOAFNAUT_TEST_STREAM_ENGINE="$FOAFNAUT_TEST_ENGINE"
+          export FOAFNAUT_NO_STATE=1 FOAFNAUT_AUDIO_SINK=null
+          export FOAFNAUT_HOST_COMMIT="$CORE_SHA"
+          FOAFNAUT_HOST_VERSION=$(jq -er '.version | strings' core/npm/factoidal/package.json)
+          export FOAFNAUT_HOST_VERSION
+          "$bundle/foafnaut-native-desktop" "$FOAFNAUT_TEST_ENGINE" --check-audio
+          cargo test --locked --manifest-path "$lab/native-desktop/Cargo.toml" -- --include-ignored --test-threads=1
+          mkdir "$artifact"
+          tar -czf "$artifact/$set_name.tar.gz" -C "$RUNNER_TEMP" "$set_name"
+          date -u '+%Y-%m-%dT%H:%M:%SZ' > "$artifact/built-at.txt"
+          printf '%s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > "$artifact/run-url.txt"
       - name: Save the C object cache
         if: always() && !inputs.cold
         shell: bash
@@ -1144,30 +1173,10 @@ jobs:
           path: ${{ runner.temp }}/cache-audit-native.json
           if-no-files-found: ignore
           retention-days: 14
-      - name: Check standalone native HTML architecture and dependencies
-        run: |
-          python3 - "$RUNNER_TEMP/foafnaut-out/stage/foafnaut/lean-html-scene-darwin-arm64" <<'PY'
-          import json, pathlib, subprocess, sys
-          binary = pathlib.Path(sys.argv[1])
-          if not binary.exists():
-              print('This source has no native HTML producer')
-              raise SystemExit(0)
-          architectures = subprocess.check_output(['lipo', '-archs', str(binary)], text=True).split()
-          if architectures != ['arm64']:
-              raise SystemExit(f'Unexpected native HTML architectures: {architectures}')
-          lines = subprocess.check_output(['otool', '-L', str(binary)], text=True).splitlines()[1:]
-          dependencies = [line.split(' (', 1)[0].strip() for line in lines if line.strip()]
-          if not dependencies or any(not path.startswith(('/usr/lib/', '/System/Library/')) for path in dependencies):
-              raise SystemExit(f'Non-system native HTML runtime dependency: {dependencies}')
-          print(json.dumps({'nativeHtmlArchitectures': architectures, 'systemDependencies': dependencies,
-                            'scope': 'Architecture and dynamic dependencies; behavior has separate relocated CPU checks, no GPU claim'}))
-          PY
       - uses: actions/upload-artifact@v4
         with:
-          name: foafnaut-darwin-arm64
-          path: ${{ runner.temp }}/foafnaut-out/
-          # The staged browser demo imports four checked files from web/.build/engines.
-          include-hidden-files: true
+          name: foafnaut-native-darwin-arm64
+          path: ${{ runner.temp }}/foafnaut-native-darwin-arm64-artifact/
           if-no-files-found: error
           retention-days: 7
 
@@ -1419,20 +1428,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # Only the macOS artifacts (lean-darwin-arm64, foafnaut-darwin-arm64).
+      # Only the macOS CLI and BubbleWrap browser artifacts.
       - uses: actions/download-artifact@v4
         with:
           path: art
           pattern: '*-darwin-arm64'
-      - name: Assemble, pack and publish the macOS sets (darwin-arm64, foafnaut-darwin-arm64)
+      - name: Publish the macOS CLI and checked BubbleWrap package
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           SHA: ${{ needs.resolve.outputs.sha }}
           SHORT: ${{ needs.resolve.outputs.short }}
           REF: ${{ needs.resolve.outputs.ref }}
-          PUBLISH_SETS: darwin-arm64 foafnaut-darwin-arm64
-          FOAFNAUT: ${{ needs.resolve.outputs.foafnaut }}
+          PUBLISH_SETS: darwin-arm64 foafnaut-native-darwin-arm64
+          FOAFNAUT_NATIVE_DESKTOP: ${{ needs.resolve.outputs.foafnaut_native_macos }}
         run: scripts/publish.sh
 
   # Timing and cache record of this run (scripts/ci-metrics.py): a table in the run summary,
