@@ -1,4 +1,4 @@
-name: Foafnaut sealed Wayland cancellation replay
+name: Foafnaut exact parity preview window replay
 
 on: workflow_dispatch
 
@@ -8,16 +8,22 @@ permissions:
 
 env:
   CORE_REPO: danbri/factoidal-core
-  CORE_SHA: 0eb20528f4f6e335718e950aa1e6c88a14ed09b5
+  CORE_SHA: c61bec1d324e2f5a08ce5996bfbdbda488c1ae46
   FIXTURE_SHA: 0fead9d086d66ffb147e78ca8f706a0e0b5f344c
-  PACKAGE_RUN: '46548082664'
-  ARTIFACT_ID: '15441792506'
-  ARCHIVE_SHA: d803bbab0dacad74ba3bd67cfcacee58ca722e8964f6226896577fe78103bd6f
+  PACKAGE_RUN: '46560916621'
+  ARTIFACT_ID: '15447234528'
+  ARCHIVE_SHA: 325b44188efdbe4e092e4af56790e36c41dc65bdcef5620ca7925e915eea2701
 
 jobs:
   native-window:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        backend: [x11, wayland]
+    env:
+      DISPLAY_BACKEND: ${{ matrix.backend }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,7 +39,7 @@ jobs:
           github-token: ${{ github.token }}
           merge-multiple: true
           path: ${{ runner.temp }}
-      - name: Replay the exact package in sealed Wayland
+      - name: Replay click cancellation and Back on the exact package
         run: |
           set -euo pipefail
           test "$(git -C fixtures rev-parse HEAD)" = "$FIXTURE_SHA"
@@ -48,13 +54,17 @@ jobs:
             "$ARTIFACT_ID" "$ARCHIVE_SHA" "$CORE_SHA" "$FIXTURE_SHA" >> "$GITHUB_STEP_SUMMARY"
           export FOAFNAUT_CAPTURE_DIR="$RUNNER_TEMP/native-click-captures"
           install -d -m 1777 "$FOAFNAUT_CAPTURE_DIR"
+          replay=--cancel-click
+          if [[ $DISPLAY_BACKEND == wayland ]]; then
+            replay=--wayland-cancel-click
+          fi
           bash fixtures/labs/demos/foafnaut/native-desktop/replay-linux-https-acceptance.sh \
-            "$archive" --wayland-cancel-click 2>&1 | tee "$RUNNER_TEMP/native-click-replay.log"
+            "$archive" "$replay" 2>&1 | tee "$RUNNER_TEMP/native-click-replay.log"
           sha256sum --check <<< "$archive_check"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: native-click-replay
+          name: native-click-replay-${{ matrix.backend }}
           path: |
             ${{ runner.temp }}/native-click-replay.log
             ${{ runner.temp }}/native-click-captures/*.png
