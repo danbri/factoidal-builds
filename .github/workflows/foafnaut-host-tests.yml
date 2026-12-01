@@ -107,10 +107,40 @@ jobs:
         shell: bash
         run: bash core/labs/demos/foafnaut/test.sh --skip-build
 
+  wait-for-native-linux-worker:
+    if: github.event_name == 'workflow_dispatch' && !inputs.native_macos_installed && inputs.native_worker_sha != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - name: Wait for the verified Linux worker
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRODUCER_RUN: ${{ inputs.engines_run_id }}
+        run: |
+          set -euo pipefail
+          [[ "$PRODUCER_RUN" =~ ^[1-9][0-9]*$ ]]
+          api="repos/$GITHUB_REPOSITORY/actions/runs/$PRODUCER_RUN"
+          deadline=$((SECONDS + 5700))
+          while (( SECONDS < deadline )); do
+            if gh api "$api/artifacts" --jq '.artifacts[] | select(.name == "foafnaut-linux-native-worker" and .expired == false) | .id' | grep -E '^[0-9]+$'; then
+              exit 0
+            fi
+            if result=$(gh api "$api/jobs" --jq '[.jobs[] | select(.name == "foafnaut-linux-native-worker")][0] | .status // ""'); then
+              if [[ "$result" == completed ]]; then
+                echo "::error::The Linux worker job completed without its native package input"
+                exit 1
+              fi
+            fi
+            sleep 30
+          done
+          echo "::error::Timed out waiting for the Linux worker from $PRODUCER_RUN"
+          exit 1
+
   native-window:
+    needs: wait-for-native-linux-worker
     if: github.event_name == 'workflow_dispatch' && !inputs.native_macos_installed && inputs.native_worker_sha != ''
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -130,7 +160,7 @@ jobs:
           WORKER_SHA: ${{ inputs.native_worker_sha }}
         run: |
           [[ "$WORKER_SHA" =~ ^[0-9a-f]{40}$ ]]
-          git -C core merge-base --is-ancestor "$WORKER_SHA" HEAD
+          test "$(git -C core rev-parse HEAD)" = "$WORKER_SHA"
           cd "$RUNNER_TEMP/native-worker"
           grep -Fx "$WORKER_SHA" source-commit.txt
           sha256sum -c SHA256SUMS
@@ -312,6 +342,23 @@ jobs:
           path: ${{ runner.temp }}/native-input-latency-linux.json
           if-no-files-found: error
 
+      - name: Run installed Linux native engine checks against the packaged renderer
+        if: ${{ !cancelled() && steps.native-package-artifact.conclusion == 'success' }}
+        working-directory: core/labs/demos/foafnaut/native-desktop
+        run: |
+          set -euo pipefail
+          bundle="$RUNNER_TEMP/foafnaut-native-linux-x86_64"
+          export FOAFNAUT_TEST_ENGINE="$bundle/libweb-render.so"
+          export FOAFNAUT_TEST_STREAM_ENGINE="$FOAFNAUT_TEST_ENGINE"
+          cargo test --locked -- --ignored 2>&1 | tee "$RUNNER_TEMP/linux-installed-probes.log"
+          grep '^test result:' "$RUNNER_TEMP/linux-installed-probes.log" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && steps.native-package-artifact.conclusion == 'success' }}
+        with:
+          name: foafnaut-linux-installed-probe-log
+          path: ${{ runner.temp }}/linux-installed-probes.log
+          if-no-files-found: error
+
   native-wayland:
     if: github.event_name == 'workflow_dispatch' && !inputs.native_macos_installed && inputs.native_wayland_package_run != ''
     runs-on: ubuntu-24.04
@@ -474,7 +521,37 @@ jobs:
           if-no-files-found: error
           compression-level: 0
 
+  wait-for-signed-macos-package:
+    if: github.event_name == 'workflow_dispatch' && inputs.native_macos_installed
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - name: Wait for the signed Mac package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRODUCER_RUN: ${{ inputs.engines_run_id }}
+        run: |
+          set -euo pipefail
+          [[ "$PRODUCER_RUN" =~ ^[1-9][0-9]*$ ]]
+          api="repos/$GITHUB_REPOSITORY/actions/runs/$PRODUCER_RUN"
+          deadline=$((SECONDS + 5700))
+          while (( SECONDS < deadline )); do
+            if gh api "$api/artifacts" --jq '.artifacts[] | select(.name == "foafnaut-native-darwin-arm64" and .expired == false) | .id' | grep -E '^[0-9]+$'; then
+              exit 0
+            fi
+            if result=$(gh api "$api/jobs" --jq '[.jobs[] | select(.name == "native-macos-package")][0] | .status // ""'); then
+              if [[ "$result" == completed ]]; then
+                echo "::error::The Mac packaging job completed without its signed package"
+                exit 1
+              fi
+            fi
+            sleep 30
+          done
+          echo "::error::Timed out waiting for the signed Mac package from $PRODUCER_RUN"
+          exit 1
+
   native-macos-installed:
+    needs: wait-for-signed-macos-package
     if: github.event_name == 'workflow_dispatch' && inputs.native_macos_installed
     runs-on: macos-15
     timeout-minutes: 20
@@ -503,8 +580,11 @@ jobs:
           path: core
           persist-credentials: false
           sparse-checkout: |
-            labs/demos/foafnaut/native-desktop
-            npm/factoidal
+            /labs/demos/foafnaut/native-desktop/
+            /labs/demos/foafnaut/pages/hello-wasm.wasm
+            /labs/demos/foafnaut/pages/hello-wasi.wasm
+            /npm/factoidal/package.json
+          sparse-checkout-cone-mode: false
       - uses: actions/checkout@v4
         with:
           repository: danbri/factoidal-core
