@@ -46,8 +46,16 @@ fi
 if [[ "$REF" =~ ^[0-9a-f]{40}$ ]]; then
   SHA="$REF"
 else
-  SHA="$(git ls-remote "$CORE_URL" "refs/heads/$REF" "refs/tags/$REF" \
-         | awk -v h="refs/heads/$REF" -v t="refs/tags/$REF" '$2==h||$2==t{print $1; exit}')"
+  SHA="$(git ls-remote "$CORE_URL" "refs/heads/$REF" "refs/tags/$REF" "refs/tags/$REF^{}" \
+         | awk -v h="refs/heads/$REF" -v t="refs/tags/$REF" '
+           $2 == h { branch = $1 }
+           $2 == t { tag = $1 }
+           $2 == t "^{}" { peeled = $1 }
+           END {
+             if (branch) print branch
+             else if (peeled) print peeled
+             else if (tag) print tag
+           }')"
 fi
 [ -n "$SHA" ] || { echo "::error::cannot resolve $REF in $CORE_URL"; exit 1; }
 SHORT="${SHA:0:12}"
