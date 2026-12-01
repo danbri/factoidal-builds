@@ -75,11 +75,13 @@ jobs:
           export VK_DRIVER_FILES="$(find /usr/share/vulkan/icd.d -name 'lvp_icd*.json' -print -quit)"
           test -n "$VK_DRIVER_FILES"
           export XDG_RUNTIME_DIR="$(mktemp -d)"
+          export XDG_CACHE_HOME="$(mktemp -d)"
+          export HOME="$(getent passwd "$(id -u)" | cut -d: -f6)"
           evidence="$RUNNER_TEMP/foafnaut-start-evidence"
           mkdir "$evidence"
           # A fresh network namespace starts with only a down loopback device.
           # Xvfb and the browser communicate through a local Unix socket in it.
-          sudo --preserve-env=MESA_VK_WSI_PRESENT_MODE,VK_DRIVER_FILES,XDG_RUNTIME_DIR \
+          sudo --preserve-env=HOME,MESA_VK_WSI_PRESENT_MODE,VK_DRIVER_FILES,XDG_RUNTIME_DIR,XDG_CACHE_HOME \
             unshare --net -- \
             setpriv --reuid "$(id -u)" --regid "$(id -g)" --clear-groups --no-new-privs -- \
             xvfb-run -a -s '-screen 0 1440x900x24' \

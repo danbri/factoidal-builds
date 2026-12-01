@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import time
 
 bundle, fixture, evidence = map(Path, sys.argv[1:])
 sys.path.insert(0, str(fixture))
@@ -23,7 +24,8 @@ def run(*args):
 
 def visible_window(host):
     try:
-        return run("xdotool", "search", "--onlyvisible", "--pid", str(host.pid)).decode().split()[0]
+        ids = run("xdotool", "search", "--onlyvisible", "--pid", str(host.pid)).decode().split()
+        return ids[0] if ids else None
     except subprocess.CalledProcessError:
         return None
 
@@ -50,8 +52,26 @@ def capture_start(window, path):
 
 
 def replay(host, log):
-    initial = wait_for(host, "default Start frame", lambda: shown_frame(log, START, 0))
     window = wait_for(host, "Foafnaut X11 window", lambda: visible_window(host))
+    started = time.monotonic()
+    initial = None
+    # The full start page can take longer than a tiny fixture on software Vulkan.
+    for checkpoint in (15, 30, 60, 120):
+        while time.monotonic() - started < checkpoint:
+            if host.poll() is not None:
+                raise RuntimeError("Foafnaut exited before it presented the start page")
+            initial = shown_frame(log, START, 0)
+            if initial:
+                break
+            time.sleep(0.2)
+        if initial:
+            break
+        report = run("ps", "-o", "pid,stat,etime,time,pcpu,wchan", "-p", str(host.pid))
+        print(f"No start frame after {checkpoint}s\n{report.decode()}", flush=True)
+        run("import", "-window", window, evidence / f"waiting-{checkpoint}s.png")
+    if initial is None:
+        raise RuntimeError("Timed out waiting for the first start page presentation")
+    print(f"First start-page presentation after {time.monotonic() - started:.1f}s", flush=True)
     run("xdotool", "windowsize", "--sync", window, str(WIDTH), str(HEIGHT))
     first = wait_for(host, "wide Start frame", lambda: full_size_frame(log, START, initial["frame"] - 1))
     capture_start(window, evidence / "launch.png")
@@ -76,7 +96,7 @@ def main():
         raise RuntimeError(f"Expected only a down loopback device, found {links}")
     log = evidence / "host.log"
     env = {**os.environ, "FOAFNAUT_NO_STATE": "1", "FOAFNAUT_NATIVE_PERF": "1",
-           "SDL_VIDEODRIVER": "x11"}
+           "FOAFNAUT_NATIVE_GPU_TRACE": "1", "SDL_VIDEODRIVER": "x11"}
     with log.open("wb") as output, subprocess.Popen(
         [bundle / "foafnaut"], env=env, stdout=output, stderr=subprocess.STDOUT,
     ) as host:
