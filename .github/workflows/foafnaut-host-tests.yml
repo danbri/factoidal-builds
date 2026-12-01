@@ -1,4 +1,4 @@
-name: Foafnaut corrected Linux parity preview
+name: Foafnaut staged Linux parity preview
 
 on: workflow_dispatch
 
@@ -8,7 +8,7 @@ permissions:
 
 env:
   CORE_REPO: danbri/factoidal-core
-  CORE_SHA: c61bec1d324e2f5a08ce5996bfbdbda488c1ae46
+  CORE_SHA: 0f0826a829670e5795c533709e1f3031fde42bb7
 
 jobs:
   foafnaut-linux-native-worker:
@@ -172,10 +172,32 @@ jobs:
           cargo test --locked --release -- --ignored 2>&1 | tee "$RUNNER_TEMP/native-installed-probes.log"
           python3 check-css-import-redirect.py "$(dirname "$lib")/foafnaut-native-desktop" "$lib" \
             2>&1 | tee -a "$RUNNER_TEMP/native-installed-probes.log"
+      - name: Measure the staged progressive frames in a sealed X11 window
+        working-directory: core/labs/demos/foafnaut/native-desktop
+        run: |
+          set -euo pipefail
+          image=foafnaut-progressive-fixture:ubuntu24
+          docker build -t "$image" -f fixtures/https-acceptance/Containerfile fixtures/https-acceptance
+          bundle="$RUNNER_TEMP/foafnaut-native-linux-x86_64"
+          docker run --rm --network none --cap-add NET_ADMIN \
+            --mount "type=bind,source=$bundle,destination=/bundle,readonly" \
+            --mount "type=bind,source=$PWD/probe-first-scene.py,destination=/probe.py,readonly" \
+            "$image" bash -euo pipefail -c '
+              ip addr add 93.184.216.34/32 dev lo
+              icds=(/usr/share/vulkan/icd.d/lvp_icd*.json)
+              test "${#icds[@]}" = 1
+              test -f "${icds[0]}"
+              export VK_DRIVER_FILES="${icds[0]}" SDL_VIDEODRIVER=x11
+              export XDG_RUNTIME_DIR=$(mktemp -d)
+              exec xvfb-run -a -s "-screen 0 1024x768x24" \
+                python3 /probe.py /bundle --expect-progressive --hold-seconds 2.0
+            ' 2>&1 | tee "$RUNNER_TEMP/native-progressive-frames.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: native-installed-probes
-          path: ${{ runner.temp }}/native-installed-probes.log
+          path: |
+            ${{ runner.temp }}/native-installed-probes.log
+            ${{ runner.temp }}/native-progressive-frames.log
           if-no-files-found: ignore
           retention-days: 7
