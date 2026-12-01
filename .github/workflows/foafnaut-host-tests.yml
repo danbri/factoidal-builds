@@ -1,4 +1,4 @@
-name: Foafnaut staged Linux parity preview
+name: Foafnaut exact progressive image replay
 
 on: workflow_dispatch
 
@@ -7,100 +7,15 @@ permissions:
   actions: read
 
 env:
-  CORE_REPO: danbri/factoidal-core
   CORE_SHA: 0f0826a829670e5795c533709e1f3031fde42bb7
+  PACKAGE_RUN: '46574516520'
+  ARTIFACT_ID: '15453622184'
+  ARCHIVE_SHA: 482bcd44df4cc6270b2d1227f4b4faf6c493fab4190a54d1648a132b6cf5f71a
 
 jobs:
-  foafnaut-linux-native-worker:
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    outputs:
-      artefact_id: ${{ steps.worker.outputs.artifact-id }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          path: builds
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          repository: ${{ env.CORE_REPO }}
-          ref: ${{ env.CORE_SHA }}
-          path: core
-          persist-credentials: false
-      - name: Install elan and native build dependencies
-        run: |
-          set -euo pipefail
-          bash builds/scripts/install-elan.sh
-          bash builds/scripts/elan-toolchain.sh "$(tr -d ' \n' < core/formal/lean4/lean-toolchain)"
-          sudo apt-get update -q
-          sudo apt-get install -y -q libuv1-dev libc++-dev libc++abi-dev
-      - name: Restore Linux Lake cache
-        id: lake
-        uses: actions/cache/restore@v4
-        with:
-          path: core/formal/lean4/.lake
-          key: lake-linux-x86_64-${{ hashFiles('core/formal/lean4/lean-toolchain') }}-${{ hashFiles('core/formal/lean4/**/*.lean', 'core/formal/lean4/lakefile.lean', 'core/formal/lean4/ffi/**', 'core/tools/wasmvm/quickjs/*.js') }}
-          restore-keys: |
-            lake-linux-x86_64-${{ hashFiles('core/formal/lean4/lean-toolchain') }}-
-      - name: Rebuild modules that include_str non-Lean files
-        if: steps.lake.outputs.cache-hit != 'true'
-        run: |
-          if [ -d core/formal/lean4/.lake/build ]; then
-            find core/formal/lean4/.lake/build -path '*WasmVM/Hosts/LeanJS*' -delete
-          fi
-      - name: Restore the native C object cache
-        uses: actions/cache/restore@v4
-        with:
-          path: ~/leanc-cache
-          key: leanc-objects-v1-x86_64-${{ hashFiles('core/formal/lean4/lean-toolchain') }}-${{ github.run_id }}
-          restore-keys: |
-            leanc-objects-v1-x86_64-${{ hashFiles('core/formal/lean4/lean-toolchain') }}-
-      - name: Compile and stage the self-contained worker
-        run: |
-          set -euo pipefail
-          git -C core rev-parse HEAD | grep -Fx "$CORE_SHA"
-          export LEANC_REAL="$(cd core/formal/lean4 && elan which leanc)"
-          export LEANC_CACHE="$HOME/leanc-cache"
-          export LEANC_ID="$(tr -d ' \n' < core/formal/lean4/lean-toolchain) x86_64"
-          mkdir -p "$HOME/leanc-shim" "$LEANC_CACHE"
-          install -m 755 builds/release-tests/leanc-cache.sh "$HOME/leanc-shim/leanc"
-          export PATH="$HOME/leanc-shim:$PATH"
-          python3 builds/scripts/build-foafnaut-native-renderer.py core 2>&1 | tee "$RUNNER_TEMP/native-worker.log"
-          lib=core/labs/demos/foafnaut/.build/web-render/engines/libweb-render.so
-          test -s "$lib"
-          readelf -dW "$lib" > "$RUNNER_TEMP/native-worker-dynamic.txt"
-          if grep -E 'RPATH|RUNPATH' "$RUNNER_TEMP/native-worker-dynamic.txt"; then exit 1; fi
-          grep -F 'SELF_CONTAINED libweb-render.so: NEEDED ' "$RUNNER_TEMP/native-worker.log"
-          install -D -m 644 "$lib" "$RUNNER_TEMP/native-worker/libweb-render.so"
-          (
-            cd "$RUNNER_TEMP/native-worker"
-            printf '%s\n' "$CORE_SHA" > source-commit.txt
-            sha256sum libweb-render.so > SHA256SUMS
-          )
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: foafnaut-native-worker-log
-          path: |
-            ${{ runner.temp }}/native-worker.log
-            ${{ runner.temp }}/native-worker-dynamic.txt
-          if-no-files-found: ignore
-          retention-days: 7
-      - uses: actions/upload-artifact@v4
-        id: worker
-        with:
-          name: foafnaut-linux-native-worker
-          path: ${{ runner.temp }}/native-worker/
-          if-no-files-found: error
-          retention-days: 7
-
-  native-linux-package:
-    needs: foafnaut-linux-native-worker
+  progressive-x11:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
-    outputs:
-      artifact_id: ${{ steps.native-package-artifact.outputs.artifact-id }}
-      archive_sha256: ${{ steps.archive.outputs.archive_sha256 }}
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -108,77 +23,31 @@ jobs:
           ref: ${{ env.CORE_SHA }}
           path: core
           persist-credentials: false
+          sparse-checkout: labs/demos/foafnaut/native-desktop
       - uses: actions/download-artifact@v4
         with:
-          artifact-ids: ${{ needs.foafnaut-linux-native-worker.outputs.artefact_id }}
+          artifact-ids: ${{ env.ARTIFACT_ID }}
+          run-id: ${{ env.PACKAGE_RUN }}
+          github-token: ${{ github.token }}
           merge-multiple: true
-          path: ${{ runner.temp }}/native-worker
-      - name: Verify the native worker
-        run: |
-          set -euo pipefail
-          test "$(git -C core rev-parse HEAD)" = "$CORE_SHA"
-          cd "$RUNNER_TEMP/native-worker"
-          grep -Fx "$CORE_SHA" source-commit.txt
-          sha256sum -c SHA256SUMS
-      - name: Install Linux package dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libsdl2-dev libvulkan1
-      - name: Build the native desktop package
-        working-directory: core/labs/demos/foafnaut
-        run: |
-          set -euo pipefail
-          bundle="$RUNNER_TEMP/foafnaut-native-linux-x86_64"
-          native-desktop/package.sh "$RUNNER_TEMP/native-worker/libweb-render.so" "$bundle"
-          git rev-parse HEAD > "$bundle/host-source-commit.txt"
-          printf '%s\n' "$CORE_SHA" > "$bundle/engine-source-commit.txt"
-          cp native-desktop/smoke-linux-window.sh "$bundle/"
-          (cd "$bundle" && sha256sum host-source-commit.txt engine-source-commit.txt smoke-linux-window.sh >> SHA256SUMS)
-      - name: Verify and archive the package
-        id: archive
-        run: |
-          set -euo pipefail
-          bundle="$RUNNER_TEMP/foafnaut-native-linux-x86_64"
-          (cd "$bundle" && sha256sum -c SHA256SUMS)
-          for source in host engine; do
-            test "$(cat "$bundle/$source-source-commit.txt")" = "$CORE_SHA"
-          done
-          host="$bundle/foafnaut-native-desktop"
-          library="$bundle/libweb-render.so"
-          "$host" "$library"
-          "$host" "$library" --check-render-plan
-          FOAFNAUT_AUDIO_SINK=null "$host" "$library" --check-audio
-          archive="$bundle.tar.gz"
-          tar -czf "$archive" -C "$RUNNER_TEMP" foafnaut-native-linux-x86_64
-          digest=$(sha256sum "$archive")
-          printf 'archive_sha256=%s\n' "${digest%% *}" >> "$GITHUB_OUTPUT"
-          printf 'Exact Core source `%s`, package archive SHA-256 `%s`\n' \
-            "$CORE_SHA" "${digest%% *}" >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
-        id: native-package-artifact
-        with:
-          name: foafnaut-native-linux-x86_64
-          path: ${{ runner.temp }}/foafnaut-native-linux-x86_64.tar.gz
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 7
-
-      - name: Run packaged Rust integration probes
+          path: ${{ runner.temp }}
+      - name: Verify and replay the staged Linux package
         working-directory: core/labs/demos/foafnaut/native-desktop
         run: |
           set -euo pipefail
-          lib="$RUNNER_TEMP/foafnaut-native-linux-x86_64/libweb-render.so"
-          export FOAFNAUT_TEST_ENGINE="$lib" FOAFNAUT_TEST_STREAM_ENGINE="$lib"
-          cargo test --locked --release -- --ignored 2>&1 | tee "$RUNNER_TEMP/native-installed-probes.log"
-          python3 check-css-import-redirect.py "$(dirname "$lib")/foafnaut-native-desktop" "$lib" \
-            2>&1 | tee -a "$RUNNER_TEMP/native-installed-probes.log"
-      - name: Measure the staged progressive frames in a sealed X11 window
-        working-directory: core/labs/demos/foafnaut/native-desktop
-        run: |
-          set -euo pipefail
+          git rev-parse HEAD | grep -Fx "$CORE_SHA"
+          package=foafnaut-native-linux-x86_64
+          bundle="$RUNNER_TEMP/$package"
+          (
+            cd "$RUNNER_TEMP"
+            printf '%s  %s\n' "$ARCHIVE_SHA" "$package.tar.gz" | sha256sum -c
+            tar -xzf "$package.tar.gz"
+            cd "$package"
+            sha256sum -c SHA256SUMS
+            grep -Fx "$CORE_SHA" host-source-commit.txt engine-source-commit.txt
+          )
           image=foafnaut-progressive-fixture:ubuntu24
           docker build -t "$image" -f fixtures/https-acceptance/Containerfile fixtures/https-acceptance
-          bundle="$RUNNER_TEMP/foafnaut-native-linux-x86_64"
           docker run --rm --network none --cap-add NET_ADMIN \
             --mount "type=bind,source=$bundle,destination=/bundle,readonly" \
             --mount "type=bind,source=$PWD/probe-first-scene.py,destination=/probe.py,readonly" \
@@ -191,13 +60,11 @@ jobs:
               export XDG_RUNTIME_DIR=$(mktemp -d)
               exec xvfb-run -a -s "-screen 0 1024x768x24" \
                 python3 /probe.py /bundle --expect-progressive --hold-seconds 2.0
-            ' 2>&1 | tee "$RUNNER_TEMP/native-progressive-frames.log"
+            ' 2>&1 | tee "$RUNNER_TEMP/progressive-replay.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: native-installed-probes
-          path: |
-            ${{ runner.temp }}/native-installed-probes.log
-            ${{ runner.temp }}/native-progressive-frames.log
+          name: progressive-image-replay
+          path: ${{ runner.temp }}/progressive-replay.log
           if-no-files-found: ignore
           retention-days: 7
