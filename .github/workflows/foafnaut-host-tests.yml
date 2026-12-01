@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       phase:
-        description: Verify the source or exercise the packaged browser
+        description: Verify source, the packaged browser, or the follow-up host
         type: choice
-        options: [premerge, installed]
+        options: [premerge, installed, outcomes]
         default: installed
 
 permissions:
@@ -16,6 +16,7 @@ permissions:
 env:
   CORE_SHA: e497972cf42d9a38069c8b215962e74ecefbc4ed
   BASE_SHA: e11d333b3feb6e992c53e091f5062040a5efecb1
+  OUTCOMES_SHA: 2222271e171ba019b26ca9f4146bfbe9e5a7095a
   WORKER_RUN: '46583105935'
 
 jobs:
@@ -114,5 +115,58 @@ jobs:
         with:
           name: native-installed-probes
           path: ${{ runner.temp }}/native-installed-probes.log
+          if-no-files-found: ignore
+          retention-days: 7
+
+  download-outcomes:
+    if: inputs.phase == 'outcomes'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: danbri/factoidal-core
+          ref: ${{ env.OUTCOMES_SHA }}
+          fetch-depth: 0
+          path: core
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: foafnaut-linux-native-worker
+          run-id: ${{ env.WORKER_RUN }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/native-worker
+      - name: Verify the unchanged renderer and replay the follow-up host
+        working-directory: core/labs/demos/foafnaut/native-desktop
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD | grep -Fx "$OUTCOMES_SHA"
+          git merge-base --is-ancestor "$CORE_SHA" HEAD
+          git diff --exit-code "$CORE_SHA" HEAD -- :/ \
+            ':(top,exclude)docs/20261201-foafnaut-download-console.md' \
+            ':(top,exclude)labs/demos/foafnaut/native-desktop/src/download.rs' \
+            ':(top,exclude)labs/demos/foafnaut/native-desktop/src/main.rs' \
+            ':(top,exclude)labs/demos/foafnaut/native-desktop/src/network.rs'
+          (
+            cd "$RUNNER_TEMP/native-worker"
+            grep -Fx "$CORE_SHA" source-commit.txt
+            sha256sum -c --strict SHA256SUMS
+          )
+          lib="$RUNNER_TEMP/native-worker/libweb-render.so"
+          export FOAFNAUT_TEST_ENGINE="$lib" FOAFNAUT_TEST_STREAM_ENGINE="$lib"
+          log="$RUNNER_TEMP/download-outcomes.log"
+          cargo test --locked --release streamed_download -- --ignored 2>&1 | tee "$log"
+          cargo test --locked --release packaged_engine_console_words_download_results -- --ignored \
+            2>&1 | tee -a "$log"
+          for test in streamed_download_checks_redirect_then_publishes_only_complete_body \
+            packaged_streamed_download_staging_failure_stays_a_download \
+            packaged_engine_console_words_download_results; do
+            grep -E "${test} \.\.\. ok$" "$log"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: download-outcomes
+          path: ${{ runner.temp }}/download-outcomes.log
           if-no-files-found: ignore
           retention-days: 7
