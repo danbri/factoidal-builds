@@ -1,4 +1,4 @@
-name: Foafnaut sealed X11 cancellation replay
+name: Foafnaut sealed Wayland cancellation replay
 
 on: workflow_dispatch
 
@@ -9,7 +9,7 @@ permissions:
 env:
   CORE_REPO: danbri/factoidal-core
   CORE_SHA: 0eb20528f4f6e335718e950aa1e6c88a14ed09b5
-  FIXTURE_SHA: 7868adb015f0f0f1527885a57c036a10a910eb2e
+  FIXTURE_SHA: 6d9abb48c29305879370c742c2f216a810ea11e0
   PACKAGE_RUN: '46548082664'
   ARTIFACT_ID: '15441792506'
   ARCHIVE_SHA: d803bbab0dacad74ba3bd67cfcacee58ca722e8964f6226896577fe78103bd6f
@@ -33,7 +33,7 @@ jobs:
           github-token: ${{ github.token }}
           merge-multiple: true
           path: ${{ runner.temp }}
-      - name: Replay the exact package in sealed X11
+      - name: Replay the exact package in sealed Wayland
         run: |
           set -euo pipefail
           test "$(git -C fixtures rev-parse HEAD)" = "$FIXTURE_SHA"
@@ -47,7 +47,7 @@ jobs:
           printf 'Package artefact `%s`, archive SHA-256 `%s`\nHost and renderer `%s`, fixtures `%s`\n' \
             "$ARTIFACT_ID" "$ARCHIVE_SHA" "$CORE_SHA" "$FIXTURE_SHA" >> "$GITHUB_STEP_SUMMARY"
           bash fixtures/labs/demos/foafnaut/native-desktop/replay-linux-https-acceptance.sh \
-            "$archive" --cancel-click 2>&1 | tee "$RUNNER_TEMP/native-click-replay.log"
+            "$archive" --wayland-cancel-click 2>&1 | tee "$RUNNER_TEMP/native-click-replay.log"
           sha256sum --check <<< "$archive_check"
       - uses: actions/upload-artifact@v4
         if: always()
