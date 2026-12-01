@@ -1,4 +1,4 @@
-name: Foafnaut sealed Wayland cancellation replay
+name: Foafnaut software Vulkan presentation diagnostic
 
 on: workflow_dispatch
 
@@ -9,21 +9,23 @@ permissions:
 env:
   CORE_REPO: danbri/factoidal-core
   CORE_SHA: 0eb20528f4f6e335718e950aa1e6c88a14ed09b5
-  FIXTURE_SHA: 0fead9d086d66ffb147e78ca8f706a0e0b5f344c
   PACKAGE_RUN: '46548082664'
   ARTIFACT_ID: '15441792506'
   ARCHIVE_SHA: d803bbab0dacad74ba3bd67cfcacee58ca722e8964f6226896577fe78103bd6f
 
 jobs:
-  native-window:
+  trace-software-vulkan:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
           repository: ${{ env.CORE_REPO }}
-          ref: ${{ env.FIXTURE_SHA }}
-          path: fixtures
+          ref: ${{ env.CORE_SHA }}
+          path: core
           persist-credentials: false
           sparse-checkout: labs/demos/foafnaut/native-desktop
       - uses: actions/download-artifact@v4
@@ -33,30 +35,72 @@ jobs:
           github-token: ${{ github.token }}
           merge-multiple: true
           path: ${{ runner.temp }}
-      - name: Replay the exact package in sealed Wayland
+      - name: Verify the original package
         run: |
           set -euo pipefail
-          test "$(git -C fixtures rev-parse HEAD)" = "$FIXTURE_SHA"
-          set_name=foafnaut-native-linux-x86_64
-          archive="$RUNNER_TEMP/$set_name.tar.gz"
-          archive_check=$(printf '%s  %s' "$ARCHIVE_SHA" "$archive")
-          sha256sum --check <<< "$archive_check"
-          for source in host engine; do
-            test "$(tar -xOf "$archive" "$set_name/$source-source-commit.txt")" = "$CORE_SHA"
+          test "$(git -C core rev-parse HEAD)" = "$CORE_SHA"
+          package=foafnaut-native-linux-x86_64
+          cd "$RUNNER_TEMP"
+          printf '%s  %s\n' "$ARCHIVE_SHA" "$package.tar.gz" | sha256sum -c
+          tar -xzf "$package.tar.gz"
+          cd "$package"
+          sha256sum -c SHA256SUMS
+          grep -Fx "$CORE_SHA" host-source-commit.txt engine-source-commit.txt
+      - name: Install the presentation diagnostic dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth mesa-vulkan-drivers libsdl2-2.0-0 gdb
+          dpkg-query -W mesa-vulkan-drivers libsdl2-2.0-0 xvfb
+          rustc --version
+      - name: Build a trace-only browser host from the pinned dependency sources
+        working-directory: core/labs/demos/foafnaut/native-desktop
+        run: |
+          set -euo pipefail
+          export CARGO_HOME="$RUNNER_TEMP/wsi-cargo"
+          cargo fetch --locked --target x86_64-unknown-linux-gnu
+          cargo metadata --offline --locked --format-version 1 \
+            --filter-platform x86_64-unknown-linux-gnu >/dev/null
+          sources=("$CARGO_HOME"/registry/src/*)
+          test "${#sources[@]}" = 1
+          patch -d "${sources[0]}" -p1 --forward < "$GITHUB_WORKSPACE/scripts/wsi-diagnostic/wgpu-29.0.4.patch"
+          export FOAFNAUT_HOST_COMMIT="$CORE_SHA"
+          export CARGO_PROFILE_RELEASE_DEBUG=line-tables-only
+          cargo build --offline --locked --release --target x86_64-unknown-linux-gnu
+          install -m 755 target/x86_64-unknown-linux-gnu/release/foafnaut-native-desktop \
+            "$RUNNER_TEMP/foafnaut-wsi-trace"
+      - name: Compare first presentation with and without the trace
+        run: |
+          set -euo pipefail
+          package="$RUNNER_TEMP/foafnaut-native-linux-x86_64"
+          icds=(/usr/share/vulkan/icd.d/lvp_icd*.json)
+          test "${#icds[@]}" = 1
+          test -f "${icds[0]}"
+          export VK_DRIVER_FILES="${icds[0]}"
+          export SDL_VIDEODRIVER=x11 FOAFNAUT_NO_STATE=1 FOAFNAUT_NATIVE_GPU_TRACE=1
+          export FOAFNAUT_NATIVE_PERF=1
+          unset MESA_VK_WSI_PRESENT_MODE
+          results="$RUNNER_TEMP/wsi-results"
+          mkdir "$results"
+          printf 'Source `%s`, original archive SHA-256 `%s`\n\n' "$CORE_SHA" "$ARCHIVE_SHA" >> "$GITHUB_STEP_SUMMARY"
+          for sample in 1 2 3; do
+            for mode in original traced; do
+              if [[ $mode == traced ]]; then
+                export FOAFNAUT_WSI_TRACE=1
+                host="$RUNNER_TEMP/foafnaut-wsi-trace"
+              else
+                unset FOAFNAUT_WSI_TRACE
+                host="$package/foafnaut-native-desktop"
+              fi
+              xvfb-run -a -s '-screen 0 1024x768x24' python3 scripts/wsi-diagnostic/probe.py \
+                "$host" "$package" "$results/$mode-$sample" | tee -a "$results/summary.txt"
+            done
           done
-          printf 'Package artefact `%s`, archive SHA-256 `%s`\nHost and renderer `%s`, fixtures `%s`\n' \
-            "$ARTIFACT_ID" "$ARCHIVE_SHA" "$CORE_SHA" "$FIXTURE_SHA" >> "$GITHUB_STEP_SUMMARY"
-          export FOAFNAUT_CAPTURE_DIR="$RUNNER_TEMP/native-click-captures"
-          install -d -m 1777 "$FOAFNAUT_CAPTURE_DIR"
-          bash fixtures/labs/demos/foafnaut/native-desktop/replay-linux-https-acceptance.sh \
-            "$archive" --wayland-cancel-click 2>&1 | tee "$RUNNER_TEMP/native-click-replay.log"
-          sha256sum --check <<< "$archive_check"
+          cat "$results/summary.txt" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: native-click-replay
-          path: |
-            ${{ runner.temp }}/native-click-replay.log
-            ${{ runner.temp }}/native-click-captures/*.png
+          name: linux-presentation-trace
+          path: ${{ runner.temp }}/wsi-results/
           if-no-files-found: ignore
           retention-days: 7

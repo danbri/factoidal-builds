@@ -1,0 +1,66 @@
+--- a/wgpu-core-29.0.4/src/present.rs
++++ b/wgpu-core-29.0.4/src/present.rs
+@@ -276,0 +277,11 @@
++        #[cfg(feature = "std")]
++        let trace = std::env::var_os("FOAFNAUT_WSI_TRACE").is_some();
++        #[cfg(feature = "std")]
++        let wsi_trace = |stage: &str| {
++            if trace {
++                std::eprintln!("native WSI: {stage}");
++            }
++        };
++        #[cfg(not(feature = "std"))]
++        let wsi_trace = |_stage: &str| {};
++
+@@ -278,0 +290 @@
++        wsi_trace("core presentation lock: before");
+@@ -279,0 +292 @@
++        wsi_trace("core presentation lock: after");
+@@ -294,0 +308 @@
++        wsi_trace("core snatch lock: before");
+@@ -295,0 +310 @@
++        wsi_trace("core snatch lock: after");
+@@ -303,0 +319 @@
++                wsi_trace("core fence lock: before");
+@@ -305 +321,4 @@
+-                unsafe { raw_queue.present(raw_surface, raw) }
++                wsi_trace("core fence lock: after");
++                let result = unsafe { raw_queue.present(raw_surface, raw) };
++                wsi_trace("core HAL present: returned");
++                result
+--- a/wgpu-hal-29.0.4/src/vulkan/mod.rs
++++ b/wgpu-hal-29.0.4/src/vulkan/mod.rs
+@@ -1357,0 +1358,8 @@
++        let trace = std::env::var_os("FOAFNAUT_WSI_TRACE").is_some();
++        let wsi_trace = |stage: &str| {
++            if trace {
++                std::eprintln!("native WSI: {stage}");
++            }
++        };
++
++        wsi_trace("HAL swapchain lock: before");
+@@ -1358,0 +1367 @@
++        wsi_trace("HAL swapchain lock: after");
+--- a/wgpu-hal-29.0.4/src/vulkan/swapchain/native.rs
++++ b/wgpu-hal-29.0.4/src/vulkan/swapchain/native.rs
+@@ -533,0 +534,7 @@
++        let trace = std::env::var_os("FOAFNAUT_WSI_TRACE").is_some();
++        let wsi_trace = |stage: &str| {
++            if trace {
++                std::eprintln!("native WSI: {stage}");
++            }
++        };
++
+@@ -538,0 +546 @@
++        wsi_trace("HAL acquire semaphore lock: before");
+@@ -539,0 +548,2 @@
++        wsi_trace("HAL acquire semaphore lock: after");
++        wsi_trace("HAL present semaphore lock: before");
+@@ -540,0 +551 @@
++        wsi_trace("HAL present semaphore lock: after");
+@@ -581 +592,4 @@
+-            unsafe { self.functor.queue_present(queue.raw, &vk_info) }.map_err(|error| {
++            wsi_trace("vkQueuePresentKHR: before");
++            let result = unsafe { self.functor.queue_present(queue.raw, &vk_info) };
++            wsi_trace("vkQueuePresentKHR: after");
++            result.map_err(|error| {
