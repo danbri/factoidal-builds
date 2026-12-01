@@ -21,6 +21,11 @@ WPT = "67903cd58bad06f6eb145dd58c5ff2822b5204b8"
 WEB = "build-bd0d78dd12ff-foafnaut-web"
 WEB_SHA = "f2b121436df58c06fa35e753d16e42e41607257ec95d02d079e696f86037f8e6"
 TOOL_SHA = "f20fca2bb07647e2141ce278db9165bc261ac213f953a081ccdfcf7f79271d32"
+# One read-only preview emitted the ordinary Linux worker from a different workflow.
+LINUX_PREVIEW_RUN = "46556638103"
+LINUX_PREVIEW_CORE = "8b910da7d80ea568e78832c5b91073e04b3a8c42"
+LINUX_PREVIEW_HEAD = "07ce2cadc516d56789222af1e845178863fa18f5"
+LINUX_PREVIEW_JOB = 142333275078
 INPUTS = {
     "full.list": "f9191290dcfd560b6e8e9a6e5379ab47c4efc77faa846ade5d4c974990c51a06",
     "chrome.json": "de760cf668380f21f31071dad25803218069bacff55e53c5ebb1722c31dead42",
@@ -66,10 +71,17 @@ def api(path):
     return json.loads(subprocess.check_output(["gh", "api", path]))
 
 
-def run_record(run_id, workflow):
+def run_record(run_id, workflow, *, candidate_commit=None):
     run = api(f"repos/{BUILDS}/actions/runs/{run_id}")
     require(run["repository"]["full_name"] == BUILDS and run["head_repository"]["full_name"] == BUILDS,
             f"Run {run_id} has an unexpected repository")
+    if workflow == "build.yml" and run_id == LINUX_PREVIEW_RUN:
+        require(candidate_commit == LINUX_PREVIEW_CORE
+                and run["id"] == int(LINUX_PREVIEW_RUN)
+                and run["head_sha"] == LINUX_PREVIEW_HEAD and run["run_attempt"] == 1
+                and run["event"] == "workflow_dispatch",
+                f"Run {run_id} does not match the pinned Linux preview")
+        workflow = "foafnaut-host-tests.yml"
     require(run["path"].split("@")[0] == f".github/workflows/{workflow}", f"Run {run_id} has an unexpected workflow")
     return run
 
@@ -148,9 +160,12 @@ def prepare(a):
                 plan.get("shards_by_platform", {}).get(platform, plan["shards"]) == config["shards"],
                 f"Unexpected baseline plan for {platform}")
 
-        run = run_record(run_id, config["producer"])
+        run = run_record(run_id, config["producer"], candidate_commit=commit)
         jobs = api(f"repos/{BUILDS}/actions/runs/{run_id}/attempts/{run['run_attempt']}/jobs?per_page=100")["jobs"]
-        require(any(job["name"] == config["job"] and job["conclusion"] == "success" for job in jobs),
+        require(any(job["name"] == config["job"] and job["conclusion"] == "success"
+                    and (run_id != LINUX_PREVIEW_RUN
+                         or (job["id"] == LINUX_PREVIEW_JOB and job["head_sha"] == LINUX_PREVIEW_HEAD))
+                    for job in jobs),
                 f"Run {run_id} has no passing expected producer job")
         engine = target / "engine"
         engine.mkdir()
