@@ -90,7 +90,7 @@ def replay(host, log, base, request_order):
     print(f"PASS: live title, untitled fallback, admitted and refused icon pixels: {request_order}")
 
 
-def main():
+def run_fixture(first, check):
     links = command("ip", "-o", "link", "show").decode().splitlines()
     if len(links) != 1 or " lo: " not in links[0]:
         raise RuntimeError("Expected a fresh loopback-only namespace")
@@ -122,11 +122,11 @@ def main():
         env = {**os.environ, "FOAFNAUT_NO_STATE": "1", "FOAFNAUT_NATIVE_PERF": "1",
                "FOAFNAUT_NATIVE_GPU_TRACE": "1", "SDL_VIDEODRIVER": "x11"}
         with log.open("wb") as output, subprocess.Popen(
-            [bundle / "foafnaut", "--browser", base + "/first"],
+            [bundle / "foafnaut", "--browser", base + first],
             env=env, stdout=output, stderr=subprocess.STDOUT,
         ) as host:
             try:
-                replay(host, log, base, requests)
+                check(host, log, base, requests)
             finally:
                 if host.poll() is None:
                     host.terminate()
@@ -138,4 +138,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    run_fixture("/first", replay)
