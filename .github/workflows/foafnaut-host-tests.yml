@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       phase:
-        description: Verify source, the packaged browser, or the follow-up host
+        description: Verify source, the parent package, the follow-up host, or the final package
         type: choice
-        options: [premerge, installed, outcomes]
+        options: [premerge, installed, outcomes, final]
         default: installed
 
 permissions:
@@ -18,6 +18,7 @@ env:
   BASE_SHA: e11d333b3feb6e992c53e091f5062040a5efecb1
   OUTCOMES_SHA: f6609c967b0b1e6b1d58db9610d2da565c8d9434
   WORKER_RUN: '46583105935'
+  OUTCOMES_WORKER_RUN: '46587998043'
 
 jobs:
   premerge:
@@ -44,35 +45,39 @@ jobs:
           bash tools/premerge.sh --changed --base "$BASE_SHA"
 
   installed-downloads:
-    if: inputs.phase == 'installed'
+    if: inputs.phase == 'installed' || inputs.phase == 'final'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           repository: danbri/factoidal-core
-          ref: ${{ env.CORE_SHA }}
+          ref: ${{ inputs.phase == 'final' && env.OUTCOMES_SHA || env.CORE_SHA }}
           path: core
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
           name: foafnaut-linux-native-worker
-          run-id: ${{ env.WORKER_RUN }}
+          run-id: ${{ inputs.phase == 'final' && env.OUTCOMES_WORKER_RUN || env.WORKER_RUN }}
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/native-worker
       - name: Verify the source and install package dependencies
+        env:
+          PACKAGE_SHA: ${{ inputs.phase == 'final' && env.OUTCOMES_SHA || env.CORE_SHA }}
         run: |
           set -euo pipefail
-          git -C core rev-parse HEAD | grep -Fx "$CORE_SHA"
+          git -C core rev-parse HEAD | grep -Fx "$PACKAGE_SHA"
           (
             cd "$RUNNER_TEMP/native-worker"
-            grep -Fx "$CORE_SHA" source-commit.txt
+            grep -Fx "$PACKAGE_SHA" source-commit.txt
             sha256sum -c --strict SHA256SUMS
           )
           sudo apt-get update
           sudo apt-get install -y libsdl2-dev libvulkan1
       - name: Assemble the exact nonpublishing Linux package
         working-directory: core/labs/demos/foafnaut
+        env:
+          PACKAGE_SHA: ${{ inputs.phase == 'final' && env.OUTCOMES_SHA || env.CORE_SHA }}
         run: |
           set -euo pipefail
           set_name=foafnaut-native-linux-x86_64
@@ -84,7 +89,7 @@ jobs:
             cd "$bundle"
             sha256sum host-source-commit.txt engine-source-commit.txt >> SHA256SUMS
             sha256sum -c --strict SHA256SUMS
-            grep -Fx "$CORE_SHA" host-source-commit.txt engine-source-commit.txt
+            grep -Fx "$PACKAGE_SHA" host-source-commit.txt engine-source-commit.txt
           )
           "$bundle/foafnaut-native-desktop" "$bundle/libweb-render.so" --check-render-plan
           tar -czf "$bundle.tar.gz" -C "$RUNNER_TEMP" "$set_name"
