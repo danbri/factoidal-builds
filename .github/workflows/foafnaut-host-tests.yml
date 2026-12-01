@@ -1,4 +1,4 @@
-name: Foafnaut exact external confirmation replay
+name: Foafnaut packaged Lean download replay
 
 on: workflow_dispatch
 
@@ -7,57 +7,80 @@ permissions:
   actions: read
 
 env:
-  CORE_SHA: 0f0826a829670e5795c533709e1f3031fde42bb7
-  FIXTURE_SHA: 1edb2ed3c46283dccf0893ee2c788186599242fb
-  PACKAGE_RUN: '46574516520'
-  ARTIFACT_ID: '15453622184'
-  ARCHIVE_SHA: 482bcd44df4cc6270b2d1227f4b4faf6c493fab4190a54d1648a132b6cf5f71a
+  CORE_SHA: e497972cf42d9a38069c8b215962e74ecefbc4ed
+  WORKER_RUN: '46583105935'
 
 jobs:
-  installed-probe:
+  installed-downloads:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           repository: danbri/factoidal-core
-          ref: ${{ env.FIXTURE_SHA }}
+          ref: ${{ env.CORE_SHA }}
           path: core
-          fetch-depth: 2
           persist-credentials: false
-          sparse-checkout: labs/demos/foafnaut/native-desktop
       - uses: actions/download-artifact@v4
         with:
-          artifact-ids: ${{ env.ARTIFACT_ID }}
-          run-id: ${{ env.PACKAGE_RUN }}
+          name: foafnaut-linux-native-worker
+          run-id: ${{ env.WORKER_RUN }}
           github-token: ${{ github.token }}
-          merge-multiple: true
-          path: ${{ runner.temp }}
-      - name: Verify the retained package and replay its installed probes
+          path: ${{ runner.temp }}/native-worker
+      - name: Verify the source and install package dependencies
+        run: |
+          set -euo pipefail
+          git -C core rev-parse HEAD | grep -Fx "$CORE_SHA"
+          (
+            cd "$RUNNER_TEMP/native-worker"
+            grep -Fx "$CORE_SHA" source-commit.txt
+            sha256sum -c --strict SHA256SUMS
+          )
+          sudo apt-get update
+          sudo apt-get install -y libsdl2-dev libvulkan1
+      - name: Assemble the exact nonpublishing Linux package
+        working-directory: core/labs/demos/foafnaut
+        run: |
+          set -euo pipefail
+          set_name=foafnaut-native-linux-x86_64
+          bundle="$RUNNER_TEMP/$set_name"
+          native-desktop/package.sh "$RUNNER_TEMP/native-worker/libweb-render.so" "$bundle"
+          git rev-parse HEAD > "$bundle/host-source-commit.txt"
+          cp "$RUNNER_TEMP/native-worker/source-commit.txt" "$bundle/engine-source-commit.txt"
+          (
+            cd "$bundle"
+            sha256sum host-source-commit.txt engine-source-commit.txt >> SHA256SUMS
+            sha256sum -c --strict SHA256SUMS
+            grep -Fx "$CORE_SHA" host-source-commit.txt engine-source-commit.txt
+          )
+          "$bundle/foafnaut-native-desktop" "$bundle/libweb-render.so" --check-render-plan
+          tar -czf "$bundle.tar.gz" -C "$RUNNER_TEMP" "$set_name"
+          sha256sum "$bundle.tar.gz" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: foafnaut-native-linux-x86_64
+          path: ${{ runner.temp }}/foafnaut-native-linux-x86_64.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Exercise the installed browser against the matching renderer
         working-directory: core/labs/demos/foafnaut/native-desktop
         run: |
           set -euo pipefail
-          git rev-parse HEAD | grep -Fx "$FIXTURE_SHA"
-          git rev-parse HEAD^ | grep -Fx "$CORE_SHA"
-          package=foafnaut-native-linux-x86_64
-          bundle="$RUNNER_TEMP/$package"
-          (
-            cd "$RUNNER_TEMP"
-            printf '%s  %s\n' "$ARCHIVE_SHA" "$package.tar.gz" | sha256sum -c
-            tar -xzf "$package.tar.gz"
-            cd "$package"
-            sha256sum -c SHA256SUMS
-            grep -Fx "$CORE_SHA" host-source-commit.txt engine-source-commit.txt
-          )
-          lib="$bundle/libweb-render.so"
+          lib="$RUNNER_TEMP/foafnaut-native-linux-x86_64/libweb-render.so"
           export FOAFNAUT_TEST_ENGINE="$lib" FOAFNAUT_TEST_STREAM_ENGINE="$lib"
-          cargo test --locked --release -- --ignored 2>&1 | tee "$RUNNER_TEMP/external-confirmation-replay.log"
-          python3 check-css-import-redirect.py "$bundle/foafnaut-native-desktop" "$lib" \
-            2>&1 | tee -a "$RUNNER_TEMP/external-confirmation-replay.log"
+          log="$RUNNER_TEMP/native-installed-probes.log"
+          cargo test --locked --release -- --ignored 2>&1 | tee "$log"
+          for test in packaged_download_decision_distinguishes_page_attachment_and_error \
+            streamed_download_checks_redirect_then_publishes_only_complete_body \
+            packaged_streamed_download_staging_failure_stays_a_download \
+            packaged_engine_console_words_download_results; do
+            grep -E "${test} \.\.\. ok$" "$log"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: external-confirmation-replay
-          path: ${{ runner.temp }}/external-confirmation-replay.log
+          name: native-installed-probes
+          path: ${{ runner.temp }}/native-installed-probes.log
           if-no-files-found: ignore
           retention-days: 7
