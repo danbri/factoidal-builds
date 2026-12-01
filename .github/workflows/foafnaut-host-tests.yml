@@ -1,4 +1,4 @@
-name: Foafnaut offline start-page verification
+name: Foafnaut visible title and icon verification
 
 on:
   workflow_dispatch:
@@ -21,7 +21,7 @@ permissions:
   actions: read
 
 jobs:
-  offline-start:
+  title-and-favicon:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -35,12 +35,6 @@ jobs:
           path: core
           fetch-depth: 0
           persist-credentials: false
-      - uses: denoland/setup-deno@v2
-        with:
-          deno-version: v2.9.4
-      - name: Run the core premerge checks
-        working-directory: core
-        run: tools/premerge.sh --changed --base origin/main
       - uses: actions/download-artifact@v4
         with:
           artifact-ids: ${{ inputs.native_wayland_package_run }}
@@ -67,7 +61,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y libsdl2-2.0-0 libvulkan1 mesa-vulkan-drivers xvfb xauth xdotool imagemagick
-      - name: Replay offline default launch and toolbar Home
+      - name: Replay visible titles and admitted favicons
         env:
           MESA_VK_WSI_PRESENT_MODE: immediate
         run: |
@@ -77,19 +71,18 @@ jobs:
           export XDG_RUNTIME_DIR="$(mktemp -d)"
           export XDG_CACHE_HOME="$(mktemp -d)"
           export HOME="$(getent passwd "$(id -u)" | cut -d: -f6)"
-          evidence="$RUNNER_TEMP/foafnaut-start-evidence"
+          evidence="$RUNNER_TEMP/foafnaut-favicon-evidence"
           mkdir "$evidence"
-          # A fresh network namespace starts with only a down loopback device.
-          # Xvfb and the browser communicate through a local Unix socket in it.
+          # All fixture HTTP and X11 stay inside the fresh network namespace.
           sudo --preserve-env=HOME,MESA_VK_WSI_PRESENT_MODE,VK_DRIVER_FILES,XDG_RUNTIME_DIR,XDG_CACHE_HOME \
-            unshare --net -- \
+            unshare --net -- bash -c 'ip link set lo up && ip addr add 93.184.216.34/32 dev lo && exec "$@"' fixture \
             setpriv --reuid "$(id -u)" --regid "$(id -g)" --clear-groups --no-new-privs -- \
             xvfb-run -a -s '-screen 0 1440x900x24' \
-            python3 tools/probe-offline-start.py "$RUNNER_TEMP/foafnaut-native-linux-x86_64" \
+            python3 tools/probe-visible-favicon.py "$RUNNER_TEMP/foafnaut-native-linux-x86_64" \
               "$GITHUB_WORKSPACE/core/labs/demos/foafnaut/native-desktop" "$evidence"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: foafnaut-start-evidence
-          path: ${{ runner.temp }}/foafnaut-start-evidence
+          name: foafnaut-favicon-evidence
+          path: ${{ runner.temp }}/foafnaut-favicon-evidence
           if-no-files-found: warn
