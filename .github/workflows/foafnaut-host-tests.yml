@@ -8,7 +8,7 @@ permissions:
 
 env:
   CORE_REPO: danbri/factoidal-core
-  CORE_SHA: 85309bf509a89db19054ef7ffd7b761f27cb345b
+  CORE_SHA: 0eb20528f4f6e335718e950aa1e6c88a14ed09b5
   FIXTURE_SHA: 5e62ee51dd6401fcbe0547b001101df00451f501
 
 jobs:
@@ -98,7 +98,7 @@ jobs:
   native-linux-package:
     needs: foafnaut-linux-native-worker
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 35
     outputs:
       artifact_id: ${{ steps.native-package-artifact.outputs.artifact-id }}
       archive_sha256: ${{ steps.archive.outputs.archive_sha256 }}
@@ -158,8 +158,26 @@ jobs:
           compression-level: 0
           retention-days: 7
 
+      - name: Run packaged Rust integration probes
+        working-directory: core/labs/demos/foafnaut/native-desktop
+        run: |
+          set -euo pipefail
+          lib="$RUNNER_TEMP/foafnaut-native-linux-x86_64/libweb-render.so"
+          export FOAFNAUT_TEST_ENGINE="$lib" FOAFNAUT_TEST_STREAM_ENGINE="$lib"
+          cargo test --locked --release -- --ignored 2>&1 | tee "$RUNNER_TEMP/native-installed-probes.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-installed-probes
+          path: ${{ runner.temp }}/native-installed-probes.log
+          if-no-files-found: ignore
+          retention-days: 7
+
   native-window:
     needs: native-linux-package
+    # The preview remains failed if an installed probe fails. Still run the
+    # independent visible replay of the verified archive when one exists.
+    if: ${{ !cancelled() && needs.native-linux-package.outputs.artifact_id != '' && needs.native-linux-package.outputs.archive_sha256 != '' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
