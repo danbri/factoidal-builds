@@ -1,6 +1,13 @@
 name: Foafnaut packaged Lean download replay
 
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      phase:
+        description: Verify the source or exercise the packaged browser
+        type: choice
+        options: [premerge, installed]
+        default: installed
 
 permissions:
   contents: read
@@ -8,10 +15,35 @@ permissions:
 
 env:
   CORE_SHA: e497972cf42d9a38069c8b215962e74ecefbc4ed
+  BASE_SHA: e11d333b3feb6e992c53e091f5062040a5efecb1
   WORKER_RUN: '46583105935'
 
 jobs:
+  premerge:
+    if: inputs.phase == 'premerge'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: danbri/factoidal-core
+          ref: ${{ env.CORE_SHA }}
+          fetch-depth: 0
+          path: core
+          persist-credentials: false
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.9.4
+      - name: Check the exact proposed merge
+        working-directory: core
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD | grep -Fx "$CORE_SHA"
+          git merge-base --is-ancestor "$BASE_SHA" HEAD
+          bash tools/premerge.sh --changed --base "$BASE_SHA"
+
   installed-downloads:
+    if: inputs.phase == 'installed'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
