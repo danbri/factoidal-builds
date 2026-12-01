@@ -22,10 +22,11 @@ WEB = "build-bd0d78dd12ff-foafnaut-web"
 WEB_SHA = "f2b121436df58c06fa35e753d16e42e41607257ec95d02d079e696f86037f8e6"
 TOOL_SHA = "f20fca2bb07647e2141ce278db9165bc261ac213f953a081ccdfcf7f79271d32"
 # One read-only preview emitted the ordinary Linux worker from a different workflow.
-LINUX_PREVIEW_RUN = "46556638103"
-LINUX_PREVIEW_CORE = "8b910da7d80ea568e78832c5b91073e04b3a8c42"
-LINUX_PREVIEW_HEAD = "07ce2cadc516d56789222af1e845178863fa18f5"
-LINUX_PREVIEW_JOB = 142333275078
+LINUX_PREVIEW_RUN = "46560916621"
+LINUX_PREVIEW_CORE = "c61bec1d324e2f5a08ce5996bfbdbda488c1ae46"
+LINUX_PREVIEW_HEAD = "f2b1e4fd91aa8601e1e922ef52214d4d5ce75b10"
+LINUX_PREVIEW_JOB = 142347867306
+LINUX_PREVIEW_MAC_PAIR = "46560917299"
 INPUTS = {
     "full.list": "f9191290dcfd560b6e8e9a6e5379ab47c4efc77faa846ade5d4c974990c51a06",
     "chrome.json": "de760cf668380f21f31071dad25803218069bacff55e53c5ebb1722c31dead42",
@@ -141,6 +142,8 @@ def prepare(a):
     match = re.fullmatch(r"paired:([0-9a-f]{40}):([1-9][0-9]*):([1-9][0-9]*)", a.selection)
     require(match is not None, "Expected paired:<full core SHA>:<Linux build run>:<Apple Silicon build run>")
     commit, linux, mac = match.groups()
+    if linux == LINUX_PREVIEW_RUN:
+        require(mac == LINUX_PREVIEW_MAC_PAIR, "Wrong Mac producer for the pinned Linux preview")
     source = api(f"repos/{CORE}/commits/{commit}")
     require(source["sha"] == commit, "Candidate commit mismatch")
     tc = api(f"repos/{CORE}/contents/formal/lean4/lean-toolchain?ref={commit}")
