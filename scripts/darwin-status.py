@@ -2,7 +2,7 @@
 """The Mac release of core main: status, landing look-ahead and the decision to build.
 
 Owner rule 2026-11-16: for all tangible progress there is always a Mac build of main done or
-building. A Mac release is the release build-<12 hex>-foafnaut-darwin-arm64 of this repository
+building. A Mac release is the release build-<12 hex>-foafnaut-native-darwin-arm64 of this repository
 (what `foafnaut --latest` installs); build.yml makes it in its main lane (concurrency group
 build-factoidal-main: one running run and the newest pending one; a pending run resolves main's
 head when it starts). mac-release.yml runs this every 15 minutes:
@@ -38,7 +38,7 @@ import time
 
 CORE = os.environ.get("CORE_REPO", "danbri/factoidal-core")
 BUILDS = os.environ.get("BUILDS_REPO") or os.environ.get("GITHUB_REPOSITORY") or "danbri/factoidal-builds"
-TAG_RE = re.compile(r"^build-([0-9a-f]{12})-foafnaut-darwin-arm64$")
+TAG_RE = re.compile(r"^build-([0-9a-f]{12})-foafnaut-native-darwin-arm64$")
 LANE_PREFIX = "core main (Mac release lane"
 WAITING = ("queued", "pending", "waiting", "requested")
 
@@ -68,7 +68,7 @@ def gh(path, raw=False):
 # ---------- pure parts (tested in tests/test_darwin_status.py) ----------
 
 def mac_releases(releases, n=8):
-    """The n most recently published foafnaut-darwin-arm64 releases, newest first, each
+    """The n most recently published foafnaut-native-darwin-arm64 releases, newest first, each
     {tag, sha (40 hex from the notes, or ''), published_at, url}."""
     out = []
     for r in releases:
