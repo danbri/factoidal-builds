@@ -1,0 +1,308 @@
+{
+ "format": "factoidal-ci-metrics-v1",
+ "run_id": 47251392725,
+ "run_url": "https://github.com/danbri/factoidal-builds/actions/runs/47251392725",
+ "event": "workflow_dispatch",
+ "builds_branch": "main",
+ "builds_sha": "e2a6e2cd5afbb89f81d8a9e88f924218882d7f2f",
+ "title": "core main (Mac release lane)",
+ "created_at": "2026-12-04T02:24:56Z",
+ "jobs": [
+  {
+   "name": "resolve",
+   "conclusion": "success",
+   "runner": "ubuntu-latest",
+   "queue_minutes": 0.05,
+   "minutes": 0.28,
+   "start_after_dispatch_minutes": 4.85,
+   "end_after_dispatch_minutes": 5.13,
+   "longest_steps": [
+    {
+     "name": "Run scripts/resolve-core.sh",
+     "minutes": 0.18
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "minutes": 0.03
+    },
+    {
+     "name": "Complete job",
+     "minutes": 0.02
+    },
+    {
+     "name": "Set up job",
+     "minutes": 0.0
+    }
+   ],
+   "caches": []
+  },
+  {
+   "name": "lean-macos (darwin-arm64)",
+   "conclusion": "success",
+   "runner": "self-hosted",
+   "queue_minutes": 0.03,
+   "minutes": 4.03,
+   "start_after_dispatch_minutes": 5.17,
+   "end_after_dispatch_minutes": 9.2,
+   "longest_steps": [
+    {
+     "name": "Cache .lake",
+     "minutes": 1.7
+    },
+    {
+     "name": "Dispatch ABI and CLI smoke",
+     "minutes": 1.22
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "minutes": 0.23
+    },
+    {
+     "name": "lake build (library, proofs,",
+     "minutes": 0.23
+    }
+   ],
+   "caches": [
+    {
+     "action": "cache",
+     "key": "lake-darwin-arm64-3000596d704f59b6df5e67c1632d260077e1b74e1b501dc4471251c10634bb8f-cdf56f6343a41a751c397cedc307cba0965324baf51e33335f27a8e17219842b",
+     "result": "hit",
+     "bytes": 1141669588,
+     "restored_key": "lake-darwin-arm64-3000596d704f59b6df5e67c1632d260077e1b74e1b501dc4471251c10634bb8f-cdf56f6343a41a751c397cedc307cba0965324baf51e33335f27a8e17219842b"
+    }
+   ]
+  },
+  {
+   "name": "foafnaut-linux-native-worker",
+   "conclusion": "success",
+   "runner": "ubuntu-latest",
+   "queue_minutes": 0.05,
+   "minutes": 24.82,
+   "start_after_dispatch_minutes": 5.18,
+   "end_after_dispatch_minutes": 30.0,
+   "longest_steps": [
+    {
+     "name": "Compile and stage the self-contained worker",
+     "minutes": 23.18
+    },
+    {
+     "name": "Install elan and native build dependencies",
+     "minutes": 0.92
+    },
+    {
+     "name": "Restore Linux Lake cache",
+     "minutes": 0.33
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "minutes": 0.17
+    }
+   ],
+   "caches": [
+    {
+     "action": "cache/restore",
+     "key": "lake-linux-x86_64-3000596d704f59b6df5e67c1632d260077e1b74e1b501dc4471251c10634bb8f-cdf56f6343a41a751c397cedc307cba0965324baf51e33335f27a8e17219842b",
+     "result": "partial",
+     "bytes": 1236431442,
+     "restored_key": "lake-linux-x86_64-3000596d704f59b6df5e67c1632d260077e1b74e1b501dc4471251c10634bb8f-bc77a8364668cbba13357c4d0aa610367e8c29d2ec0477961fc6e646b9c20f7e"
+    },
+    {
+     "action": "cache/restore",
+     "key": "leanc-objects-v1-x86_64-3000596d704f59b6df5e67c1632d260077e1b74e1b501dc4471251c10634bb8f-47251392725",
+     "result": "partial",
+     "bytes": 40718193,
+     "restored_key": "leanc-objects-v1-x86_64-3000596d704f59b6df5e67c1632d260077e1b74e1b501dc4471251c10634bb8f-47202575399"
+    }
+   ]
+  },
+  {
+   "name": "foafnaut-engines",
+   "conclusion": "failure",
+   "runner": "ubuntu-latest",
+   "queue_minutes": 0.05,
+   "minutes": 5.25,
+   "start_after_dispatch_minutes": 5.18,
+   "end_after_dispatch_minutes": 10.43,
+   "longest_steps": [
+    {
+     "name": "Build and check the Foafnaut engines",
+     "minutes": 3.68
+    },
+    {
+     "name": "Restore .lake from the lean job's cache",
+     "minutes": 0.67
+    },
+    {
+     "name": "Install Emscripten 6.0.8 and libuv headers",
+     "minutes": 0.22
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "minutes": 0.17
+    }
+   ],
+   "caches": [
+    {
+     "action": "cache",
+     "key": "emsdk-6.0.8-Linux",
+     "result": "hit",
+     "bytes": 480270169,
+     "restored_key": "emsdk-6.0.8-Linux"
+    },
+    {
+     "action": "cache/restore",
+     "key": "lake-linux-x86_64-3000596d704f59b6df5e67c1632d260077e1b74e1b501dc4471251c10634bb8f-cdf56f6343a41a751c397cedc307cba0965324baf51e33335f27a8e17219842b",
+     "result": "partial",
+     "bytes": 1236431442,
+     "restored_key": "lake-linux-x86_64-3000596d704f59b6df5e67c1632d260077e1b74e1b501dc4471251c10634bb8f-bc77a8364668cbba13357c4d0aa610367e8c29d2ec0477961fc6e646b9c20f7e"
+    },
+    {
+     "action": "cache/restore",
+     "key": "ccache-emcc-6.0.8-Linux-3000596d704f59b6df5e67c1632d260077e1b74e1b501dc4471251c10634bb8f-47251392725",
+     "result": "partial",
+     "bytes": 41234388,
+     "restored_key": "ccache-emcc-6.0.8-Linux-3000596d704f59b6df5e67c1632d260077e1b74e1b501dc4471251c10634bb8f-47247738520"
+    },
+    {
+     "action": "cache/save",
+     "key": "ccache-emcc-6.0.8-Linux-3000596d704f59b6df5e67c1632d260077e1b74e1b501dc4471251c10634bb8f-47251392725",
+     "result": "saved",
+     "bytes": null
+    }
+   ],
+   "ccache": {
+    "hits": 51,
+    "lookups": 51
+   }
+  },
+  {
+   "name": "lean (ubuntu-latest, linux-x86_64)",
+   "conclusion": "failure",
+   "runner": "ubuntu-latest",
+   "queue_minutes": 0.05,
+   "minutes": 2.15,
+   "start_after_dispatch_minutes": 5.18,
+   "end_after_dispatch_minutes": 7.33,
+   "longest_steps": [
+    {
+     "name": "Run actions/checkout@v4",
+     "minutes": 0.77
+    },
+    {
+     "name": "Tail-recursion gate (danbri/factoidal issue 746)",
+     "minutes": 0.63
+    },
+    {
+     "name": "lake build (library, proofs,",
+     "minutes": 0.33
+    },
+    {
+     "name": "Cache .lake",
+     "minutes": 0.32
+    }
+   ],
+   "caches": [
+    {
+     "action": "cache",
+     "key": "lake-linux-x86_64-3000596d704f59b6df5e67c1632d260077e1b74e1b501dc4471251c10634bb8f-cdf56f6343a41a751c397cedc307cba0965324baf51e33335f27a8e17219842b",
+     "result": "partial",
+     "bytes": 1236431442,
+     "restored_key": "lake-linux-x86_64-3000596d704f59b6df5e67c1632d260077e1b74e1b501dc4471251c10634bb8f-bc77a8364668cbba13357c4d0aa610367e8c29d2ec0477961fc6e646b9c20f7e"
+    }
+   ]
+  },
+  {
+   "name": "js-fuel-mono",
+   "conclusion": "success",
+   "runner": "ubuntu-latest",
+   "queue_minutes": 0.03,
+   "minutes": 14.2,
+   "start_after_dispatch_minutes": 5.17,
+   "end_after_dispatch_minutes": 19.37,
+   "longest_steps": [
+    {
+     "name": "lake build JSFuelMono (IH_all and the fuel-monotonicity theorems)",
+     "minutes": 13.35
+    },
+    {
+     "name": "Restore .lake from the lean job's cache",
+     "minutes": 0.57
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "minutes": 0.17
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "minutes": 0.03
+    }
+   ],
+   "caches": [
+    {
+     "action": "cache/restore",
+     "key": "lake-linux-x86_64-3000596d704f59b6df5e67c1632d260077e1b74e1b501dc4471251c10634bb8f-cdf56f6343a41a751c397cedc307cba0965324baf51e33335f27a8e17219842b",
+     "result": "partial",
+     "bytes": 1236431442,
+     "restored_key": "lake-linux-x86_64-3000596d704f59b6df5e67c1632d260077e1b74e1b501dc4471251c10634bb8f-bc77a8364668cbba13357c4d0aa610367e8c29d2ec0477961fc6e646b9c20f7e"
+    }
+   ]
+  },
+  {
+   "name": "publish",
+   "conclusion": "failure",
+   "runner": "ubuntu-latest",
+   "queue_minutes": 0.03,
+   "minutes": 0.12,
+   "start_after_dispatch_minutes": 10.48,
+   "end_after_dispatch_minutes": 10.6,
+   "longest_steps": [
+    {
+     "name": "Run actions/checkout@v4",
+     "minutes": 0.05
+    },
+    {
+     "name": "Assemble, pack and publish the Linux-built sets (linux-x86_64, web, foafnaut-web)",
+     "minutes": 0.02
+    },
+    {
+     "name": "Set up job",
+     "minutes": 0.0
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "minutes": 0.0
+    }
+   ],
+   "caches": []
+  },
+  {
+   "name": "publish-macos",
+   "conclusion": "failure",
+   "runner": "ubuntu-latest",
+   "queue_minutes": 0.03,
+   "minutes": 0.58,
+   "start_after_dispatch_minutes": 10.48,
+   "end_after_dispatch_minutes": 11.07,
+   "longest_steps": [
+    {
+     "name": "Assemble, pack and publish the macOS sets (darwin-arm64, foafnaut-darwin-arm64)",
+     "minutes": 0.43
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "minutes": 0.05
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "minutes": 0.03
+    },
+    {
+     "name": "Set up job",
+     "minutes": 0.02
+    }
+   ],
+   "caches": []
+  }
+ ],
+ "wall_minutes": 30.0
+}
