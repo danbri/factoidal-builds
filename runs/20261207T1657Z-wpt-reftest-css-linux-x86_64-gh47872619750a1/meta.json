@@ -1,0 +1,1330 @@
+{
+ "format": "factoidal-wpt-reftests-run-v1",
+ "row": {
+  "run_id": "20261207T1657Z-wpt-reftest-css-linux-x86_64-gh47872619750a1",
+  "started_utc": "2026-12-07T16:57:32Z",
+  "finished_utc": "2026-12-07T17:02:53Z",
+  "trigger": "schedule",
+  "suite": "wpt-reftest-css",
+  "platform": "linux-x86_64",
+  "engine": "native-cpu-raster",
+  "script_engine": "bubblepop",
+  "factoidal_commit": "a9923df5474efe85bc22e86166feaf40b5f7fae2",
+  "commit_utc": "2026-12-07T13:35:17Z",
+  "snapshot_branch": "",
+  "release_tag": "build-a9923df5474e-foafnaut-linux-x86_64",
+  "wpt_commit": "5897dd7e32164f2e6af4527caddafad334c164f1",
+  "names_total": 26103,
+  "names_run": 26103,
+  "passed": 12624,
+  "denominator": 26103,
+  "share_pct": "48.3623",
+  "share_ex_encoding_pct": "",
+  "ok": 12624,
+  "error": 23,
+  "timeout": 139,
+  "skip": 0,
+  "crash": 0,
+  "stall": 0,
+  "no_result": 0,
+  "other": 0,
+  "failed": 13312,
+  "server_failures": 23,
+  "valid": "true",
+  "invalid_reason": "",
+  "kind": "full",
+  "shards": 16,
+  "wall_minutes": 5.3,
+  "repeat_of": "",
+  "runner": "ubuntu-latest x16; core tests/browser-wpt/wpt-reftests.py, CPU raster, Noto Sans",
+  "workflow_run_url": "https://github.com/danbri/factoidal-builds/actions/runs/47872619750",
+  "result_url": "https://raw.githubusercontent.com/danbri/factoidal-builds/wpt-scores/runs/20261207T1657Z-wpt-reftest-css-linux-x86_64-gh47872619750a1/results.tsv.gz",
+  "meta_url": "https://raw.githubusercontent.com/danbri/factoidal-builds/wpt-scores/runs/20261207T1657Z-wpt-reftest-css-linux-x86_64-gh47872619750a1/meta.json"
+ },
+ "rules": "Every reftest item of the WPT manifest at wpt_commit under the suite's directory (print reftests are a separate kind), run by core tests/browser-wpt/wpt-reftests.py by wptrunner's rules: == and != references, reference chains, fuzzy annotations, the test's viewport size (800x600 by default); per pixel the largest channel difference and the count of differing pixels against the fuzzy ranges. Drawn by the release's engine library with its CPU raster (op render, cpu:true), Noto Sans and the Hub's fallback fonts (third_party/fonts), page scripts on BubblePopJS; reftest-wait honoured for up to 6 s of page time (TIMEOUT after). A reftest is one test, PASS or not, as on wpt.fyi.",
+ "validity": {
+  "rules": "every shard present; every test has a status; ERROR (harness) under 0.5% of tests",
+  "valid": true,
+  "reasons": []
+ },
+ "totals": {
+  "tests": 26103,
+  "passed": 12624,
+  "share_pct": 48.3623,
+  "statuses": {
+   "PASS": 12624,
+   "FAIL": 13312,
+   "ERROR": 23,
+   "EXCLUDED": 5,
+   "TIMEOUT": 139
+  },
+  "harness_errors": 23,
+  "chrome_passed": 22858,
+  "firefox_passed": 21162,
+  "safari_passed": 20472,
+  "edge_passed": 22922,
+  "chrome_share_pct": 87.5685,
+  "firefox_share_pct": 81.0711,
+  "safari_share_pct": 78.4278,
+  "edge_share_pct": 87.8137,
+  "passed_where_chrome_passes": 12156,
+  "chrome_passes_we_fail": 10702,
+  "passed_with_skips": 71
+ },
+ "directories": {
+  "css/CSS2/": {
+   "tests": 6262,
+   "passed": 4730,
+   "chrome": 6130,
+   "firefox": 6115,
+   "safari": 5977,
+   "edge": 6125
+  },
+  "css/WOFF2/": {
+   "tests": 298,
+   "passed": 293,
+   "chrome": 292,
+   "firefox": 292,
+   "safari": 293,
+   "edge": 291
+  },
+  "css/compositing/": {
+   "tests": 60,
+   "passed": 5,
+   "chrome": 58,
+   "firefox": 52,
+   "safari": 44,
+   "edge": 56
+  },
+  "css/css-align/": {
+   "tests": 70,
+   "passed": 28,
+   "chrome": 65,
+   "firefox": 51,
+   "safari": 41,
+   "edge": 65
+  },
+  "css/css-anchor-position/": {
+   "tests": 246,
+   "passed": 45,
+   "chrome": 229,
+   "firefox": 191,
+   "safari": 223,
+   "edge": 229
+  },
+  "css/css-animations/": {
+   "tests": 37,
+   "passed": 14,
+   "chrome": 36,
+   "firefox": 32,
+   "safari": 32,
+   "edge": 36
+  },
+  "css/css-backgrounds/": {
+   "tests": 582,
+   "passed": 233,
+   "chrome": 480,
+   "firefox": 529,
+   "safari": 492,
+   "edge": 480
+  },
+  "css/css-borders/": {
+   "tests": 270,
+   "passed": 139,
+   "chrome": 226,
+   "firefox": 174,
+   "safari": 167,
+   "edge": 239
+  },
+  "css/css-box/": {
+   "tests": 42,
+   "passed": 5,
+   "chrome": 42,
+   "firefox": 2,
+   "safari": 31,
+   "edge": 42
+  },
+  "css/css-break/": {
+   "tests": 1151,
+   "passed": 147,
+   "chrome": 990,
+   "firefox": 555,
+   "safari": 620,
+   "edge": 990
+  },
+  "css/css-cascade/": {
+   "tests": 45,
+   "passed": 21,
+   "chrome": 45,
+   "firefox": 41,
+   "safari": 45,
+   "edge": 45
+  },
+  "css/css-color-adjust/": {
+   "tests": 24,
+   "passed": 7,
+   "chrome": 23,
+   "firefox": 22,
+   "safari": 20,
+   "edge": 23
+  },
+  "css/css-color/": {
+   "tests": 321,
+   "passed": 163,
+   "chrome": 297,
+   "firefox": 295,
+   "safari": 283,
+   "edge": 291
+  },
+  "css/css-conditional/": {
+   "tests": 173,
+   "passed": 119,
+   "chrome": 170,
+   "firefox": 161,
+   "safari": 161,
+   "edge": 170
+  },
+  "css/css-contain/": {
+   "tests": 441,
+   "passed": 198,
+   "chrome": 428,
+   "firefox": 430,
+   "safari": 419,
+   "edge": 431
+  },
+  "css/css-content/": {
+   "tests": 66,
+   "passed": 13,
+   "chrome": 62,
+   "firefox": 55,
+   "safari": 47,
+   "edge": 62
+  },
+  "css/css-counter-styles/": {
+   "tests": 260,
+   "passed": 19,
+   "chrome": 247,
+   "firefox": 240,
+   "safari": 216,
+   "edge": 247
+  },
+  "css/css-display/": {
+   "tests": 225,
+   "passed": 91,
+   "chrome": 152,
+   "firefox": 142,
+   "safari": 143,
+   "edge": 152
+  },
+  "css/css-exclusions/": {
+   "tests": 4,
+   "passed": 0,
+   "chrome": 0,
+   "firefox": 0,
+   "safari": 0,
+   "edge": 0
+  },
+  "css/css-flexbox/": {
+   "tests": 1025,
+   "passed": 656,
+   "chrome": 1014,
+   "firefox": 943,
+   "safari": 925,
+   "edge": 1014
+  },
+  "css/css-font-loading/": {
+   "tests": 7,
+   "passed": 3,
+   "chrome": 7,
+   "firefox": 6,
+   "safari": 5,
+   "edge": 7
+  },
+  "css/css-fonts/": {
+   "tests": 388,
+   "passed": 167,
+   "chrome": 328,
+   "firefox": 337,
+   "safari": 313,
+   "edge": 330
+  },
+  "css/css-forms/": {
+   "tests": 16,
+   "passed": 2,
+   "chrome": 2,
+   "firefox": 2,
+   "safari": 2,
+   "edge": 2
+  },
+  "css/css-gaps/": {
+   "tests": 578,
+   "passed": 34,
+   "chrome": 358,
+   "firefox": 47,
+   "safari": 37,
+   "edge": 358
+  },
+  "css/css-grid/": {
+   "tests": 1824,
+   "passed": 602,
+   "chrome": 967,
+   "firefox": 941,
+   "safari": 1247,
+   "edge": 967
+  },
+  "css/css-highlight-api/": {
+   "tests": 114,
+   "passed": 15,
+   "chrome": 113,
+   "firefox": 104,
+   "safari": 65,
+   "edge": 113
+  },
+  "css/css-image-animation/": {
+   "tests": 22,
+   "passed": 14,
+   "chrome": 3,
+   "firefox": 3,
+   "safari": 4,
+   "edge": 3
+  },
+  "css/css-images/": {
+   "tests": 495,
+   "passed": 301,
+   "chrome": 395,
+   "firefox": 427,
+   "safari": 332,
+   "edge": 394
+  },
+  "css/css-inline/": {
+   "tests": 192,
+   "passed": 27,
+   "chrome": 163,
+   "firefox": 110,
+   "safari": 80,
+   "edge": 163
+  },
+  "css/css-layout-api/": {
+   "tests": 135,
+   "passed": 8,
+   "chrome": 9,
+   "firefox": 9,
+   "safari": 9,
+   "edge": 9
+  },
+  "css/css-lists/": {
+   "tests": 205,
+   "passed": 123,
+   "chrome": 121,
+   "firefox": 201,
+   "safari": 105,
+   "edge": 121
+  },
+  "css/css-logical/": {
+   "tests": 6,
+   "passed": 4,
+   "chrome": 6,
+   "firefox": 6,
+   "safari": 6,
+   "edge": 6
+  },
+  "css/css-masking/": {
+   "tests": 517,
+   "passed": 148,
+   "chrome": 477,
+   "firefox": 474,
+   "safari": 433,
+   "edge": 504
+  },
+  "css/css-multicol/": {
+   "tests": 464,
+   "passed": 145,
+   "chrome": 458,
+   "firefox": 382,
+   "safari": 297,
+   "edge": 458
+  },
+  "css/css-namespaces/": {
+   "tests": 23,
+   "passed": 6,
+   "chrome": 23,
+   "firefox": 23,
+   "safari": 23,
+   "edge": 23
+  },
+  "css/css-navigation/": {
+   "tests": 3,
+   "passed": 0,
+   "chrome": 0,
+   "firefox": 0,
+   "safari": 0,
+   "edge": 0
+  },
+  "css/css-nesting/": {
+   "tests": 17,
+   "passed": 12,
+   "chrome": 17,
+   "firefox": 17,
+   "safari": 17,
+   "edge": 17
+  },
+  "css/css-overflow/": {
+   "tests": 748,
+   "passed": 185,
+   "chrome": 424,
+   "firefox": 308,
+   "safari": 237,
+   "edge": 427
+  },
+  "css/css-paint-api/": {
+   "tests": 116,
+   "passed": 105,
+   "chrome": 108,
+   "firefox": 1,
+   "safari": 1,
+   "edge": 110
+  },
+  "css/css-painting/": {
+   "tests": 1,
+   "passed": 0,
+   "chrome": 1,
+   "firefox": 1,
+   "safari": 1,
+   "edge": 1
+  },
+  "css/css-position/": {
+   "tests": 255,
+   "passed": 94,
+   "chrome": 254,
+   "firefox": 202,
+   "safari": 191,
+   "edge": 254
+  },
+  "css/css-properties-values-api/": {
+   "tests": 7,
+   "passed": 1,
+   "chrome": 7,
+   "firefox": 7,
+   "safari": 7,
+   "edge": 7
+  },
+  "css/css-pseudo/": {
+   "tests": 280,
+   "passed": 113,
+   "chrome": 252,
+   "firefox": 196,
+   "safari": 151,
+   "edge": 254
+  },
+  "css/css-rhythm/": {
+   "tests": 18,
+   "passed": 3,
+   "chrome": 3,
+   "firefox": 3,
+   "safari": 3,
+   "edge": 3
+  },
+  "css/css-ruby/": {
+   "tests": 143,
+   "passed": 39,
+   "chrome": 99,
+   "firefox": 97,
+   "safari": 49,
+   "edge": 99
+  },
+  "css/css-scroll-anchoring/": {
+   "tests": 4,
+   "passed": 0,
+   "chrome": 4,
+   "firefox": 4,
+   "safari": 4,
+   "edge": 4
+  },
+  "css/css-scroll-snap/": {
+   "tests": 26,
+   "passed": 2,
+   "chrome": 24,
+   "firefox": 25,
+   "safari": 23,
+   "edge": 24
+  },
+  "css/css-scrollbars/": {
+   "tests": 31,
+   "passed": 31,
+   "chrome": 31,
+   "firefox": 31,
+   "safari": 27,
+   "edge": 31
+  },
+  "css/css-shadow/": {
+   "tests": 114,
+   "passed": 65,
+   "chrome": 95,
+   "firefox": 95,
+   "safari": 95,
+   "edge": 95
+  },
+  "css/css-shapes/": {
+   "tests": 245,
+   "passed": 32,
+   "chrome": 239,
+   "firefox": 222,
+   "safari": 215,
+   "edge": 240
+  },
+  "css/css-sizing/": {
+   "tests": 615,
+   "passed": 286,
+   "chrome": 550,
+   "firefox": 485,
+   "safari": 515,
+   "edge": 550
+  },
+  "css/css-style-attr/": {
+   "tests": 16,
+   "passed": 15,
+   "chrome": 16,
+   "firefox": 16,
+   "safari": 16,
+   "edge": 16
+  },
+  "css/css-syntax/": {
+   "tests": 1,
+   "passed": 1,
+   "chrome": 1,
+   "firefox": 1,
+   "safari": 1,
+   "edge": 1
+  },
+  "css/css-tables/": {
+   "tests": 172,
+   "passed": 93,
+   "chrome": 163,
+   "firefox": 150,
+   "safari": 139,
+   "edge": 163
+  },
+  "css/css-text-decor/": {
+   "tests": 339,
+   "passed": 115,
+   "chrome": 258,
+   "firefox": 290,
+   "safari": 150,
+   "edge": 271
+  },
+  "css/css-text/": {
+   "tests": 1579,
+   "passed": 617,
+   "chrome": 1267,
+   "firefox": 1191,
+   "safari": 1207,
+   "edge": 1281
+  },
+  "css/css-transforms/": {
+   "tests": 797,
+   "passed": 402,
+   "chrome": 791,
+   "firefox": 789,
+   "safari": 772,
+   "edge": 792
+  },
+  "css/css-transitions/": {
+   "tests": 6,
+   "passed": 5,
+   "chrome": 6,
+   "firefox": 6,
+   "safari": 6,
+   "edge": 6
+  },
+  "css/css-typed-om/": {
+   "tests": 5,
+   "passed": 5,
+   "chrome": 5,
+   "firefox": 5,
+   "safari": 4,
+   "edge": 5
+  },
+  "css/css-ui/": {
+   "tests": 965,
+   "passed": 885,
+   "chrome": 947,
+   "firefox": 925,
+   "safari": 915,
+   "edge": 947
+  },
+  "css/css-values/": {
+   "tests": 229,
+   "passed": 89,
+   "chrome": 221,
+   "firefox": 157,
+   "safari": 160,
+   "edge": 221
+  },
+  "css/css-variables/": {
+   "tests": 183,
+   "passed": 139,
+   "chrome": 179,
+   "firefox": 181,
+   "safari": 180,
+   "edge": 178
+  },
+  "css/css-view-transitions/": {
+   "tests": 335,
+   "passed": 23,
+   "chrome": 324,
+   "firefox": 245,
+   "safari": 259,
+   "edge": 319
+  },
+  "css/css-viewport/": {
+   "tests": 113,
+   "passed": 18,
+   "chrome": 111,
+   "firefox": 81,
+   "safari": 88,
+   "edge": 111
+  },
+  "css/css-will-change/": {
+   "tests": 47,
+   "passed": 11,
+   "chrome": 47,
+   "firefox": 47,
+   "safari": 44,
+   "edge": 47
+  },
+  "css/css-writing-modes/": {
+   "tests": 1174,
+   "passed": 202,
+   "chrome": 1131,
+   "firefox": 1143,
+   "safari": 1086,
+   "edge": 1132
+  },
+  "css/cssom-view/": {
+   "tests": 11,
+   "passed": 7,
+   "chrome": 11,
+   "firefox": 11,
+   "safari": 8,
+   "edge": 11
+  },
+  "css/cssom/": {
+   "tests": 12,
+   "passed": 5,
+   "chrome": 9,
+   "firefox": 9,
+   "safari": 9,
+   "edge": 9
+  },
+  "css/fill-stroke/": {
+   "tests": 1,
+   "passed": 1,
+   "chrome": 1,
+   "firefox": 0,
+   "safari": 1,
+   "edge": 1
+  },
+  "css/filter-effects/": {
+   "tests": 394,
+   "passed": 151,
+   "chrome": 363,
+   "firefox": 326,
+   "safari": 272,
+   "edge": 365
+  },
+  "css/mediaqueries/": {
+   "tests": 58,
+   "passed": 45,
+   "chrome": 56,
+   "firefox": 56,
+   "safari": 54,
+   "edge": 56
+  },
+  "css/motion/": {
+   "tests": 107,
+   "passed": 6,
+   "chrome": 100,
+   "firefox": 104,
+   "safari": 89,
+   "edge": 100
+  },
+  "css/printing/": {
+   "tests": 1,
+   "passed": 1,
+   "chrome": 1,
+   "firefox": 1,
+   "safari": 1,
+   "edge": 1
+  },
+  "css/reference/": {
+   "tests": 3,
+   "passed": 1,
+   "chrome": 3,
+   "firefox": 3,
+   "safari": 3,
+   "edge": 3
+  },
+  "css/selectors/": {
+   "tests": 344,
+   "passed": 294,
+   "chrome": 323,
+   "firefox": 337,
+   "safari": 335,
+   "edge": 324
+  }
+ },
+ "rivals": [
+  {
+   "recorded_utc": "2026-12-07T17:03:32Z",
+   "suite": "wpt-reftest-css",
+   "wpt_commit": "5897dd7e32164f2e6af4527caddafad334c164f1",
+   "browser": "chrome",
+   "version": "158.0.8127.107",
+   "wptfyi_run_id": 4924632269062144,
+   "passed": 22858,
+   "denominator": 26103,
+   "share_pct": "87.5685",
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "recorded_utc": "2026-12-07T17:03:32Z",
+   "suite": "wpt-reftest-css",
+   "wpt_commit": "5897dd7e32164f2e6af4527caddafad334c164f1",
+   "browser": "firefox",
+   "version": "161.0.1",
+   "wptfyi_run_id": 4658937975275520,
+   "passed": 21162,
+   "denominator": 26103,
+   "share_pct": "81.0711",
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "recorded_utc": "2026-12-07T17:03:32Z",
+   "suite": "wpt-reftest-css",
+   "wpt_commit": "5897dd7e32164f2e6af4527caddafad334c164f1",
+   "browser": "safari",
+   "version": "27.2 (22625.2.8.11.9)",
+   "wptfyi_run_id": 6292199114014720,
+   "passed": 20472,
+   "denominator": 26103,
+   "share_pct": "78.4278",
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "recorded_utc": "2026-12-07T17:03:32Z",
+   "suite": "wpt-reftest-css",
+   "wpt_commit": "5897dd7e32164f2e6af4527caddafad334c164f1",
+   "browser": "edge",
+   "version": "158.0.4370.61",
+   "wptfyi_run_id": 5181491144032256,
+   "passed": 22922,
+   "denominator": 26103,
+   "share_pct": "87.8137",
+   "status": "ok",
+   "reason": ""
+  }
+ ],
+ "since_previous": {
+  "previous_run": "20261206T1423Z-wpt-reftest-css-linux-x86_64-gh47660493448a1",
+  "previous_commit": "73ff37dea4a803b937bdfbfb84ea6f49ad49c8d3",
+  "previous_wpt_commit": "7901dcf61875fb2ace4a3cd4e3729c66fc9df06f",
+  "previous_passed": 12413,
+  "passed_delta": 211,
+  "newly_passing": [
+   "/css/CSS2/backgrounds/background-bg-pos-208.xht",
+   "/css/CSS2/backgrounds/background-position-004.xht",
+   "/css/CSS2/backgrounds/background-position-005.xht",
+   "/css/CSS2/backgrounds/background-position-006.xht",
+   "/css/CSS2/backgrounds/background-position-007.xht",
+   "/css/CSS2/backgrounds/background-position-008.xht",
+   "/css/CSS2/backgrounds/background-position-016.xht",
+   "/css/CSS2/backgrounds/background-position-017.xht",
+   "/css/CSS2/backgrounds/background-position-018.xht",
+   "/css/CSS2/backgrounds/background-position-028.xht",
+   "/css/CSS2/backgrounds/background-position-029.xht",
+   "/css/CSS2/backgrounds/background-position-030.xht",
+   "/css/CSS2/backgrounds/background-position-040.xht",
+   "/css/CSS2/backgrounds/background-position-041.xht",
+   "/css/CSS2/backgrounds/background-position-042.xht",
+   "/css/CSS2/backgrounds/background-position-052.xht",
+   "/css/CSS2/backgrounds/background-position-053.xht",
+   "/css/CSS2/backgrounds/background-position-054.xht",
+   "/css/CSS2/backgrounds/background-position-064.xht",
+   "/css/CSS2/backgrounds/background-position-065.xht",
+   "/css/CSS2/backgrounds/background-position-066.xht",
+   "/css/CSS2/backgrounds/background-position-076.xht",
+   "/css/CSS2/backgrounds/background-position-077.xht",
+   "/css/CSS2/backgrounds/background-position-078.xht",
+   "/css/CSS2/backgrounds/background-position-088.xht",
+   "/css/CSS2/backgrounds/background-position-089.xht",
+   "/css/CSS2/backgrounds/background-position-090.xht",
+   "/css/CSS2/backgrounds/background-position-100.xht",
+   "/css/CSS2/backgrounds/background-position-101.xht",
+   "/css/CSS2/backgrounds/background-position-102.xht",
+   "/css/CSS2/backgrounds/background-position-109.xht",
+   "/css/CSS2/backgrounds/background-position-110.xht",
+   "/css/CSS2/backgrounds/background-position-111.xht",
+   "/css/CSS2/backgrounds/background-position-112.xht",
+   "/css/CSS2/backgrounds/background-position-113.xht",
+   "/css/CSS2/backgrounds/background-position-114.xht",
+   "/css/CSS2/backgrounds/background-position-115.xht",
+   "/css/CSS2/backgrounds/background-position-116.xht",
+   "/css/CSS2/backgrounds/background-position-117.xht",
+   "/css/CSS2/backgrounds/background-position-118.xht",
+   "/css/CSS2/backgrounds/background-position-119.xht",
+   "/css/CSS2/backgrounds/background-position-120.xht",
+   "/css/CSS2/backgrounds/background-position-121.xht",
+   "/css/CSS2/backgrounds/background-position-122.xht",
+   "/css/CSS2/backgrounds/background-position-123.xht",
+   "/css/CSS2/backgrounds/background-position-124.xht",
+   "/css/CSS2/backgrounds/background-position-125.xht",
+   "/css/CSS2/backgrounds/background-position-126.xht",
+   "/css/CSS2/backgrounds/background-position-127.xht",
+   "/css/CSS2/backgrounds/background-position-128.xht",
+   "/css/CSS2/backgrounds/background-position-129.xht",
+   "/css/CSS2/backgrounds/background-position-130.xht",
+   "/css/CSS2/backgrounds/background-position-131.xht",
+   "/css/CSS2/backgrounds/background-position-132.xht",
+   "/css/CSS2/backgrounds/background-position-133.xht",
+   "/css/CSS2/backgrounds/background-position-134.xht",
+   "/css/CSS2/backgrounds/background-position-135.xht",
+   "/css/CSS2/backgrounds/background-position-136.xht",
+   "/css/CSS2/backgrounds/background-position-137.xht",
+   "/css/CSS2/backgrounds/background-position-138.xht",
+   "/css/CSS2/backgrounds/background-position-139.xht",
+   "/css/CSS2/backgrounds/background-position-140.xht",
+   "/css/CSS2/backgrounds/background-position-141.xht",
+   "/css/CSS2/backgrounds/background-position-142.xht",
+   "/css/CSS2/backgrounds/background-position-143.xht",
+   "/css/CSS2/backgrounds/background-position-144.xht",
+   "/css/CSS2/backgrounds/background-position-145.xht",
+   "/css/CSS2/backgrounds/background-position-146.xht",
+   "/css/CSS2/backgrounds/background-position-147.xht",
+   "/css/CSS2/backgrounds/background-position-148.xht",
+   "/css/CSS2/backgrounds/background-position-149.xht",
+   "/css/CSS2/backgrounds/background-position-150.xht",
+   "/css/CSS2/backgrounds/background-position-151.xht",
+   "/css/CSS2/bidi-text/bidi-010b.xht",
+   "/css/CSS2/css1/c412-blockw-000.xht",
+   "/css/CSS2/css1/c414-flt-fit-000.xht",
+   "/css/CSS2/css1/c414-flt-fit-002.xht",
+   "/css/CSS2/css1/c414-flt-fit-003.xht",
+   "/css/CSS2/css1/c414-flt-fit-004.xht",
+   "/css/CSS2/css1/c414-flt-fit-005.xht",
+   "/css/CSS2/css1/c414-flt-fit-006.xht",
+   "/css/CSS2/css1/c534-bgreps-000.xht",
+   "/css/CSS2/css1/c534-bgreps-001.xht",
+   "/css/CSS2/css1/c534-bgreps-002.xht",
+   "/css/CSS2/css1/c534-bgreps-003.xht",
+   "/css/CSS2/css1/c534-bgreps-004.xht",
+   "/css/CSS2/css1/c534-bgreps-005.xht",
+   "/css/CSS2/css1/c548-ln-ht-001.xht",
+   "/css/CSS2/css1/c548-ln-ht-003.xht",
+   "/css/CSS2/css1/c548-ln-ht-004.xht",
+   "/css/CSS2/css1/c5512-brdr-rw-001.xht",
+   "/css/CSS2/css1/c5514-brdr-lw-001.xht",
+   "/css/CSS2/css1/c5525-fltinln-000.xht",
+   "/css/CSS2/css1/c5525-fltmult-000.xht",
+   "/css/CSS2/css1/c562-white-sp-000.xht",
+   "/css/CSS2/css1/c62-percent-000.xht",
+   "/css/CSS2/floats-clear/clear-applies-to-000.xht",
+   "/css/CSS2/floats-clear/clear-float-001.xht",
+   "/css/CSS2/floats-clear/float-non-replaced-width-008.xht",
+   "/css/CSS2/floats-clear/float-non-replaced-width-009.xht",
+   "/css/CSS2/floats-clear/float-non-replaced-width-010.xht",
+   "/css/CSS2/floats-clear/float-non-replaced-width-011.xht",
+   "/css/CSS2/floats-clear/float-non-replaced-width-012.xht",
+   "/css/CSS2/floats-clear/float-replaced-width-009.xht",
+   "/css/CSS2/floats-clear/floats-005.xht",
+   "/css/CSS2/floats-clear/floats-007.xht",
+   "/css/CSS2/floats-clear/floats-014.xht",
+   "/css/CSS2/floats-clear/floats-015.xht",
+   "/css/CSS2/floats-clear/floats-026.xht",
+   "/css/CSS2/floats-clear/floats-027.xht",
+   "/css/CSS2/floats-clear/floats-038.xht",
+   "/css/CSS2/floats-clear/floats-039.xht",
+   "/css/CSS2/floats-clear/floats-040.xht",
+   "/css/CSS2/floats-clear/floats-101.xht",
+   "/css/CSS2/floats-clear/floats-114.xht",
+   "/css/CSS2/floats-clear/floats-138.xht",
+   "/css/CSS2/floats-clear/floats-144.xht",
+   "/css/CSS2/floats-clear/floats-146.xht",
+   "/css/CSS2/floats-clear/margin-collapse-018.xht",
+   "/css/CSS2/floats-clear/margin-collapse-024.xht",
+   "/css/CSS2/floats-clear/margin-collapse-027.xht",
+   "/css/CSS2/floats-clear/no-clearance-adjoining-opposite-float.html",
+   "/css/CSS2/floats-clear/no-clearance-due-to-large-margin-after-left-right.html",
+   "/css/CSS2/floats-clear/no-clearance-due-to-large-margin.html",
+   "/css/CSS2/fonts/font-011.xht",
+   "/css/CSS2/fonts/font-012.xht",
+   "/css/CSS2/fonts/font-013.xht",
+   "/css/CSS2/fonts/font-014.xht",
+   "/css/CSS2/fonts/font-015.xht",
+   "/css/CSS2/fonts/font-016.xht",
+   "/css/CSS2/fonts/font-029.xht",
+   "/css/CSS2/fonts/font-030.xht",
+   "/css/CSS2/fonts/font-031.xht",
+   "/css/CSS2/fonts/font-032.xht",
+   "/css/CSS2/fonts/font-042.xht",
+   "/css/CSS2/fonts/font-043.xht",
+   "/css/CSS2/fonts/font-applies-to-017.xht",
+   "/css/CSS2/fonts/font-family-013.xht",
+   "/css/CSS2/fonts/font-family-applies-to-002.xht",
+   "/css/CSS2/fonts/font-family-applies-to-005.xht",
+   "/css/CSS2/fonts/font-family-applies-to-006.xht",
+   "/css/CSS2/fonts/font-family-applies-to-007.xht",
+   "/css/CSS2/fonts/font-family-applies-to-008.xht",
+   "/css/CSS2/fonts/font-family-applies-to-009.xht",
+   "/css/CSS2/fonts/font-family-applies-to-010.xht",
+   "/css/CSS2/fonts/font-family-applies-to-011.xht",
+   "/css/CSS2/fonts/font-family-applies-to-014.xht",
+   "/css/CSS2/fonts/font-family-applies-to-015.xht",
+   "/css/CSS2/fonts/font-size-122.xht",
+   "/css/CSS2/fonts/fonts-013.xht",
+   "/css/CSS2/linebox/inline-formatting-context-022.xht",
+   "/css/CSS2/margin-padding-clear/margin-collapse-002.xht",
+   "/css/CSS2/margin-padding-clear/margin-collapse-005.xht",
+   "/css/CSS2/margin-padding-clear/margin-collapse-006.xht",
+   "/css/CSS2/margin-padding-clear/margin-collapse-007.xht",
+   "/css/CSS2/margin-padding-clear/margin-collapse-008.xht",
+   "/css/CSS2/margin-padding-clear/margin-collapse-012.xht",
+   "/css/CSS2/margin-padding-clear/margin-collapse-013.xht",
+   "/css/CSS2/margin-padding-clear/margin-collapse-014.xht",
+   "/css/CSS2/margin-padding-clear/margin-collapse-015.xht",
+   "/css/CSS2/margin-padding-clear/margin-collapse-015a.xht",
+   "/css/CSS2/margin-padding-clear/margin-collapse-022.xht",
+   "/css/CSS2/margin-padding-clear/margin-collapse-028.xht",
+   "/css/CSS2/margin-padding-clear/margin-em-inherit-001.xht",
+   "/css/CSS2/margin-padding-clear/margin-shorthand-001.xht",
+   "/css/CSS2/margin-padding-clear/margin-shorthand-002.xht",
+   "/css/CSS2/margin-padding-clear/margin-shorthand-003.xht",
+   "/css/CSS2/margin-padding-clear/margin-shorthand-004.xht",
+   "/css/CSS2/margin-padding-clear/padding-em-inherit-001.xht",
+   "/css/CSS2/margin-padding-clear/padding-shorthand-001.xht",
+   "/css/CSS2/margin-padding-clear/padding-shorthand-002.xht",
+   "/css/CSS2/margin-padding-clear/padding-shorthand-003.xht",
+   "/css/CSS2/margin-padding-clear/padding-shorthand-004.xht",
+   "/css/CSS2/normal-flow/block-formatting-contexts-004.xht",
+   "/css/CSS2/normal-flow/block-formatting-contexts-011.xht",
+   "/css/CSS2/positioning/absolute-non-replaced-width-019.xht",
+   "/css/CSS2/positioning/absolute-non-replaced-width-020.xht",
+   "/css/CSS2/positioning/positioning-float-001.xht",
+   "/css/CSS2/selectors/first-letter-punctuation-113.xht",
+   "/css/CSS2/syntax/case-sensitive-004.xht",
+   "/css/CSS2/text/white-space-processing-002.xht",
+   "/css/CSS2/text/white-space-processing-003.xht",
+   "/css/CSS2/text/white-space-processing-004.xht",
+   "/css/CSS2/text/white-space-processing-008.xht",
+   "/css/CSS2/text/white-space-processing-009.xht",
+   "/css/CSS2/text/white-space-processing-010.xht",
+   "/css/CSS2/values/numbers-units-007.xht",
+   "/css/CSS2/values/numbers-units-009.xht",
+   "/css/CSS2/values/numbers-units-010.xht",
+   "/css/CSS2/values/numbers-units-021.xht",
+   "/css/css-anchor-position/grid-position-area-basic.html",
+   "/css/css-backgrounds/background-position-calc-minmax-001.html",
+   "/css/css-backgrounds/background-size-026.html",
+   "/css/css-borders/css3-border-image-repeat-stretch.html",
+   "/css/css-flexbox/auto-height-with-flex.html",
+   "/css/css-flexbox/flex-align-content-center.html",
+   "/css/css-flexbox/flex-align-content-end.html",
+   "/css/css-flexbox/flex-align-content-space-around.html",
+   "/css/css-flexbox/flex-align-content-space-between.html",
+   "/css/css-flexbox/flex-align-content-start.html",
+   "/css/css-flexbox/flex-box-wrap.html",
+   "/css/css-flexbox/flex-direction-column-reverse.html",
+   "/css/css-flexbox/flex-direction-column.html",
+   "/css/css-flexbox/flex-flow-001.html",
+   "/css/css-flexbox/flex-flow-004.html",
+   "/css/css-flexbox/flexbox-align-self-baseline-horiz-004.xhtml",
+   "/css/css-flexbox/flexbox-align-self-stretch-vert-001.html",
+   "/css/css-flexbox/flexbox-flex-basis-content-003a.html",
+   "/css/css-flexbox/flexbox-flex-basis-content-003b.html",
+   "/css/css-flexbox/flexbox_align-items-flexend-2.html",
+   "/css/css-flexbox/flexbox_align-items-flexend.html",
+   "/css/css-flexbox/flexbox_align-self-auto.html",
+   "/css/css-flexbox/flexbox_align-self-flexend.html",
+   "/css/css-flexbox/flexbox_align-self-flexstart.html",
+   "/css/css-flexbox/flexbox_direction-column-reverse.html",
+   "/css/css-flexbox/flexbox_direction-column.html",
+   "/css/css-flexbox/flexbox_flow-column-wrap-reverse.html",
+   "/css/css-flexbox/flexbox_flow-column-wrap.html",
+   "/css/css-flexbox/flexbox_flow-row-wrap-reverse.html",
+   "/css/css-flexbox/flexbox_flow-row-wrap.html",
+   "/css/css-flexbox/flexbox_rtl-flow-reverse.html",
+   "/css/css-flexbox/flexbox_rtl-flow.html",
+   "/css/css-flexbox/flexbox_wrap-reverse.html",
+   "/css/css-flexbox/flexbox_wrap.html",
+   "/css/css-flexbox/order/order-with-column-reverse.html",
+   "/css/css-flexbox/order/order-with-row-reverse.html",
+   "/css/css-flexbox/position-fixed-001.html",
+   "/css/css-grid/abspos/grid-paint-positioned-children-001.html",
+   "/css/css-grid/abspos/orthogonal-positioned-grid-items-006.html",
+   "/css/css-grid/abspos/orthogonal-positioned-grid-items-015.html",
+   "/css/css-grid/abspos/positioned-grid-items-006.html",
+   "/css/css-grid/abspos/positioned-grid-items-015.html",
+   "/css/css-grid/grid-definition/grid-layout-auto-tracks.html",
+   "/css/css-grid/grid-lanes/intrinsic-sizing/grid-lanes-contain-intrinsic-size-015.html",
+   "/css/css-grid/grid-model/grid-floats-no-intrude-002.html",
+   "/css/css-grid/grid-model/grid-margins-no-collapse-002.html",
+   "/css/css-grid/grid-with-aspect-ratio-uses-content-box-height-for-track-sizing.html",
+   "/css/css-grid/layout-algorithm/grid-flex-and-auto-columns-fill-available-width-001.html",
+   "/css/css-masking/clip-path-svg-content/clip-path-inset-stroke-001.svg",
+   "/css/css-masking/clip-path-svg-content/clip-path-inset-stroke-002.svg",
+   "/css/css-position/sticky/position-sticky-stacking-context.html",
+   "/css/css-pseudo/first-letter-list-item-dynamic-001.html",
+   "/css/css-shapes/shape-outside/shape-image/shape-image-001.html",
+   "/css/css-transforms/rotate_x_45deg.html",
+   "/css/css-writing-modes/direction-vlr-005.xht",
+   "/css/css-writing-modes/margin-collapse-vrl-034.xht",
+   "/css/css-writing-modes/text-align-vlr-003.xht",
+   "/css/css-writing-modes/text-align-vlr-005.xht",
+   "/css/css-writing-modes/text-align-vlr-007.xht",
+   "/css/fill-stroke/paint-order-001.html"
+  ],
+  "newly_failing": [
+   {
+    "test": "/css/CSS2/margin-padding-clear/margin-collapse-clear-001.xht",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-flexbox/flex-direction-row-vertical.html",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-flexbox/flex-flow-007.html",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-flexbox/flex-inline.html",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-flexbox/flexbox-align-self-baseline-horiz-002.xhtml",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-fonts/system-ui-ja-vs-zh.html",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-grid/abspos/orthogonal-positioned-grid-items-001.html",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-grid/abspos/orthogonal-positioned-grid-items-002.html",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-grid/abspos/orthogonal-positioned-grid-items-003.html",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-grid/abspos/orthogonal-positioned-grid-items-004.html",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-grid/abspos/orthogonal-positioned-grid-items-007.html",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-grid/abspos/orthogonal-positioned-grid-items-008.html",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-grid/abspos/orthogonal-positioned-grid-items-009.html",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-grid/abspos/orthogonal-positioned-grid-items-010.html",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-grid/abspos/orthogonal-positioned-grid-items-011.html",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-grid/abspos/orthogonal-positioned-grid-items-013.html",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-grid/abspos/positioned-grid-items-001.html",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-grid/abspos/positioned-grid-items-002.html",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-grid/abspos/positioned-grid-items-003.html",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-grid/abspos/positioned-grid-items-004.html",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-grid/abspos/positioned-grid-items-007.html",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-grid/abspos/positioned-grid-items-008.html",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-grid/abspos/positioned-grid-items-009.html",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-grid/abspos/positioned-grid-items-010.html",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-grid/abspos/positioned-grid-items-011.html",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-grid/abspos/positioned-grid-items-013.html",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-grid/abspos/positioned-grid-items-negative-indices-001.html",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-masking/clip-path-svg-content/clip-path-shape-circle-001.svg",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-masking/clip-path-svg-content/clip-path-shape-circle-002.svg",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-masking/clip-path-svg-content/clip-path-shape-circle-003.svg",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-masking/clip-path-svg-content/clip-path-shape-circle-004.svg",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-masking/clip-path-svg-content/clip-path-shape-circle-005.svg",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-masking/clip-path-svg-content/clip-path-shape-ellipse-001.svg",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-masking/clip-path-svg-content/clip-path-shape-ellipse-002.svg",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-masking/clip-path-svg-content/clip-path-shape-inset-001.svg",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-masking/clip-path-svg-content/clip-path-shape-inset-002.svg",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-text/text-transform/text-transform-upperlower-106.html",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-transforms/transform-translate-002.html",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-transforms/transform-translatex-002.html",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-transforms/transform-translatey-002.html",
+    "status": "FAIL"
+   }
+  ],
+  "drop": true,
+  "same_wpt_commit": false
+ },
+ "incidents": [],
+ "shards": [
+  {
+   "shard": [
+    13,
+    16
+   ],
+   "tests": 1631,
+   "wallSeconds": 168.6,
+   "pagesDrawn": 2840,
+   "engineSha256": "a0d3f05ceb433a3328d344c575e3b749c9c1cb31aab3a95509e09907da8da8ad"
+  },
+  {
+   "shard": [
+    8,
+    16
+   ],
+   "tests": 1631,
+   "wallSeconds": 241.2,
+   "pagesDrawn": 2820,
+   "engineSha256": "a0d3f05ceb433a3328d344c575e3b749c9c1cb31aab3a95509e09907da8da8ad"
+  },
+  {
+   "shard": [
+    12,
+    16
+   ],
+   "tests": 1631,
+   "wallSeconds": 306.7,
+   "pagesDrawn": 2846,
+   "engineSha256": "a0d3f05ceb433a3328d344c575e3b749c9c1cb31aab3a95509e09907da8da8ad"
+  },
+  {
+   "shard": [
+    9,
+    16
+   ],
+   "tests": 1631,
+   "wallSeconds": 190.6,
+   "pagesDrawn": 2827,
+   "engineSha256": "a0d3f05ceb433a3328d344c575e3b749c9c1cb31aab3a95509e09907da8da8ad"
+  },
+  {
+   "shard": [
+    1,
+    16
+   ],
+   "tests": 1632,
+   "wallSeconds": 238.5,
+   "pagesDrawn": 2847,
+   "engineSha256": "a0d3f05ceb433a3328d344c575e3b749c9c1cb31aab3a95509e09907da8da8ad"
+  },
+  {
+   "shard": [
+    11,
+    16
+   ],
+   "tests": 1631,
+   "wallSeconds": 314.4,
+   "pagesDrawn": 2834,
+   "engineSha256": "a0d3f05ceb433a3328d344c575e3b749c9c1cb31aab3a95509e09907da8da8ad"
+  },
+  {
+   "shard": [
+    15,
+    16
+   ],
+   "tests": 1631,
+   "wallSeconds": 172.1,
+   "pagesDrawn": 2851,
+   "engineSha256": "a0d3f05ceb433a3328d344c575e3b749c9c1cb31aab3a95509e09907da8da8ad"
+  },
+  {
+   "shard": [
+    7,
+    16
+   ],
+   "tests": 1631,
+   "wallSeconds": 240.8,
+   "pagesDrawn": 2839,
+   "engineSha256": "a0d3f05ceb433a3328d344c575e3b749c9c1cb31aab3a95509e09907da8da8ad"
+  },
+  {
+   "shard": [
+    14,
+    16
+   ],
+   "tests": 1631,
+   "wallSeconds": 160.2,
+   "pagesDrawn": 2840,
+   "engineSha256": "a0d3f05ceb433a3328d344c575e3b749c9c1cb31aab3a95509e09907da8da8ad"
+  },
+  {
+   "shard": [
+    6,
+    16
+   ],
+   "tests": 1632,
+   "wallSeconds": 191.3,
+   "pagesDrawn": 2830,
+   "engineSha256": "a0d3f05ceb433a3328d344c575e3b749c9c1cb31aab3a95509e09907da8da8ad"
+  },
+  {
+   "shard": [
+    4,
+    16
+   ],
+   "tests": 1632,
+   "wallSeconds": 189.8,
+   "pagesDrawn": 2827,
+   "engineSha256": "a0d3f05ceb433a3328d344c575e3b749c9c1cb31aab3a95509e09907da8da8ad"
+  },
+  {
+   "shard": [
+    3,
+    16
+   ],
+   "tests": 1632,
+   "wallSeconds": 236.2,
+   "pagesDrawn": 2818,
+   "engineSha256": "a0d3f05ceb433a3328d344c575e3b749c9c1cb31aab3a95509e09907da8da8ad"
+  },
+  {
+   "shard": [
+    10,
+    16
+   ],
+   "tests": 1631,
+   "wallSeconds": 249.6,
+   "pagesDrawn": 2830,
+   "engineSha256": "a0d3f05ceb433a3328d344c575e3b749c9c1cb31aab3a95509e09907da8da8ad"
+  },
+  {
+   "shard": [
+    5,
+    16
+   ],
+   "tests": 1632,
+   "wallSeconds": 171.2,
+   "pagesDrawn": 2837,
+   "engineSha256": "a0d3f05ceb433a3328d344c575e3b749c9c1cb31aab3a95509e09907da8da8ad"
+  },
+  {
+   "shard": [
+    2,
+    16
+   ],
+   "tests": 1632,
+   "wallSeconds": 182.4,
+   "pagesDrawn": 2834,
+   "engineSha256": "a0d3f05ceb433a3328d344c575e3b749c9c1cb31aab3a95509e09907da8da8ad"
+  },
+  {
+   "shard": [
+    0,
+    16
+   ],
+   "tests": 1632,
+   "wallSeconds": 252.4,
+   "pagesDrawn": 2869,
+   "engineSha256": "a0d3f05ceb433a3328d344c575e3b749c9c1cb31aab3a95509e09907da8da8ad"
+  }
+ ],
+ "completeness": "complete",
+ "shards_missing_reasons": {},
+ "plan": {
+  "release_tag": "build-a9923df5474e-foafnaut-linux-x86_64",
+  "core_commit": "a9923df5474efe85bc22e86166feaf40b5f7fae2",
+  "commit_utc": "2026-12-07T13:35:17Z",
+  "web_tag": "build-a9923df5474e-foafnaut-web",
+  "wpt_commit": "5897dd7e32164f2e6af4527caddafad334c164f1",
+  "suites": [
+   "css"
+  ],
+  "trigger": "schedule",
+  "planned_utc": "2026-12-07T16:56:49Z"
+ }
+}

@@ -1,0 +1,301 @@
+### Since 20261206T1423Z-wpt-reftest-css-linux-x86_64-gh47660493448a1 (core 73ff37dea4a8, other WPT commit 7901dcf618)
+
+Tests passed 12,413 -> 12,624 (+211) DROP
+
+Newly passing: 250. Newly not passing: 40.
+
+Newly not passing:
+
+- `/css/CSS2/margin-padding-clear/margin-collapse-clear-001.xht`: FAIL
+- `/css/css-flexbox/flex-direction-row-vertical.html`: FAIL
+- `/css/css-flexbox/flex-flow-007.html`: FAIL
+- `/css/css-flexbox/flex-inline.html`: FAIL
+- `/css/css-flexbox/flexbox-align-self-baseline-horiz-002.xhtml`: FAIL
+- `/css/css-fonts/system-ui-ja-vs-zh.html`: FAIL
+- `/css/css-grid/abspos/orthogonal-positioned-grid-items-001.html`: FAIL
+- `/css/css-grid/abspos/orthogonal-positioned-grid-items-002.html`: FAIL
+- `/css/css-grid/abspos/orthogonal-positioned-grid-items-003.html`: FAIL
+- `/css/css-grid/abspos/orthogonal-positioned-grid-items-004.html`: FAIL
+- `/css/css-grid/abspos/orthogonal-positioned-grid-items-007.html`: FAIL
+- `/css/css-grid/abspos/orthogonal-positioned-grid-items-008.html`: FAIL
+- `/css/css-grid/abspos/orthogonal-positioned-grid-items-009.html`: FAIL
+- `/css/css-grid/abspos/orthogonal-positioned-grid-items-010.html`: FAIL
+- `/css/css-grid/abspos/orthogonal-positioned-grid-items-011.html`: FAIL
+- `/css/css-grid/abspos/orthogonal-positioned-grid-items-013.html`: FAIL
+- `/css/css-grid/abspos/positioned-grid-items-001.html`: FAIL
+- `/css/css-grid/abspos/positioned-grid-items-002.html`: FAIL
+- `/css/css-grid/abspos/positioned-grid-items-003.html`: FAIL
+- `/css/css-grid/abspos/positioned-grid-items-004.html`: FAIL
+- `/css/css-grid/abspos/positioned-grid-items-007.html`: FAIL
+- `/css/css-grid/abspos/positioned-grid-items-008.html`: FAIL
+- `/css/css-grid/abspos/positioned-grid-items-009.html`: FAIL
+- `/css/css-grid/abspos/positioned-grid-items-010.html`: FAIL
+- `/css/css-grid/abspos/positioned-grid-items-011.html`: FAIL
+- `/css/css-grid/abspos/positioned-grid-items-013.html`: FAIL
+- `/css/css-grid/abspos/positioned-grid-items-negative-indices-001.html`: FAIL
+- `/css/css-masking/clip-path-svg-content/clip-path-shape-circle-001.svg`: FAIL
+- `/css/css-masking/clip-path-svg-content/clip-path-shape-circle-002.svg`: FAIL
+- `/css/css-masking/clip-path-svg-content/clip-path-shape-circle-003.svg`: FAIL
+- `/css/css-masking/clip-path-svg-content/clip-path-shape-circle-004.svg`: FAIL
+- `/css/css-masking/clip-path-svg-content/clip-path-shape-circle-005.svg`: FAIL
+- `/css/css-masking/clip-path-svg-content/clip-path-shape-ellipse-001.svg`: FAIL
+- `/css/css-masking/clip-path-svg-content/clip-path-shape-ellipse-002.svg`: FAIL
+- `/css/css-masking/clip-path-svg-content/clip-path-shape-inset-001.svg`: FAIL
+- `/css/css-masking/clip-path-svg-content/clip-path-shape-inset-002.svg`: FAIL
+- `/css/css-text/text-transform/text-transform-upperlower-106.html`: FAIL
+- `/css/css-transforms/transform-translate-002.html`: FAIL
+- `/css/css-transforms/transform-translatex-002.html`: FAIL
+- `/css/css-transforms/transform-translatey-002.html`: FAIL
+
+Newly passing:
+
+- `/css/CSS2/backgrounds/background-bg-pos-208.xht`
+- `/css/CSS2/backgrounds/background-position-004.xht`
+- `/css/CSS2/backgrounds/background-position-005.xht`
+- `/css/CSS2/backgrounds/background-position-006.xht`
+- `/css/CSS2/backgrounds/background-position-007.xht`
+- `/css/CSS2/backgrounds/background-position-008.xht`
+- `/css/CSS2/backgrounds/background-position-016.xht`
+- `/css/CSS2/backgrounds/background-position-017.xht`
+- `/css/CSS2/backgrounds/background-position-018.xht`
+- `/css/CSS2/backgrounds/background-position-028.xht`
+- `/css/CSS2/backgrounds/background-position-029.xht`
+- `/css/CSS2/backgrounds/background-position-030.xht`
+- `/css/CSS2/backgrounds/background-position-040.xht`
+- `/css/CSS2/backgrounds/background-position-041.xht`
+- `/css/CSS2/backgrounds/background-position-042.xht`
+- `/css/CSS2/backgrounds/background-position-052.xht`
+- `/css/CSS2/backgrounds/background-position-053.xht`
+- `/css/CSS2/backgrounds/background-position-054.xht`
+- `/css/CSS2/backgrounds/background-position-064.xht`
+- `/css/CSS2/backgrounds/background-position-065.xht`
+- `/css/CSS2/backgrounds/background-position-066.xht`
+- `/css/CSS2/backgrounds/background-position-076.xht`
+- `/css/CSS2/backgrounds/background-position-077.xht`
+- `/css/CSS2/backgrounds/background-position-078.xht`
+- `/css/CSS2/backgrounds/background-position-088.xht`
+- `/css/CSS2/backgrounds/background-position-089.xht`
+- `/css/CSS2/backgrounds/background-position-090.xht`
+- `/css/CSS2/backgrounds/background-position-100.xht`
+- `/css/CSS2/backgrounds/background-position-101.xht`
+- `/css/CSS2/backgrounds/background-position-102.xht`
+- `/css/CSS2/backgrounds/background-position-109.xht`
+- `/css/CSS2/backgrounds/background-position-110.xht`
+- `/css/CSS2/backgrounds/background-position-111.xht`
+- `/css/CSS2/backgrounds/background-position-112.xht`
+- `/css/CSS2/backgrounds/background-position-113.xht`
+- `/css/CSS2/backgrounds/background-position-114.xht`
+- `/css/CSS2/backgrounds/background-position-115.xht`
+- `/css/CSS2/backgrounds/background-position-116.xht`
+- `/css/CSS2/backgrounds/background-position-117.xht`
+- `/css/CSS2/backgrounds/background-position-118.xht`
+- `/css/CSS2/backgrounds/background-position-119.xht`
+- `/css/CSS2/backgrounds/background-position-120.xht`
+- `/css/CSS2/backgrounds/background-position-121.xht`
+- `/css/CSS2/backgrounds/background-position-122.xht`
+- `/css/CSS2/backgrounds/background-position-123.xht`
+- `/css/CSS2/backgrounds/background-position-124.xht`
+- `/css/CSS2/backgrounds/background-position-125.xht`
+- `/css/CSS2/backgrounds/background-position-126.xht`
+- `/css/CSS2/backgrounds/background-position-127.xht`
+- `/css/CSS2/backgrounds/background-position-128.xht`
+- `/css/CSS2/backgrounds/background-position-129.xht`
+- `/css/CSS2/backgrounds/background-position-130.xht`
+- `/css/CSS2/backgrounds/background-position-131.xht`
+- `/css/CSS2/backgrounds/background-position-132.xht`
+- `/css/CSS2/backgrounds/background-position-133.xht`
+- `/css/CSS2/backgrounds/background-position-134.xht`
+- `/css/CSS2/backgrounds/background-position-135.xht`
+- `/css/CSS2/backgrounds/background-position-136.xht`
+- `/css/CSS2/backgrounds/background-position-137.xht`
+- `/css/CSS2/backgrounds/background-position-138.xht`
+- `/css/CSS2/backgrounds/background-position-139.xht`
+- `/css/CSS2/backgrounds/background-position-140.xht`
+- `/css/CSS2/backgrounds/background-position-141.xht`
+- `/css/CSS2/backgrounds/background-position-142.xht`
+- `/css/CSS2/backgrounds/background-position-143.xht`
+- `/css/CSS2/backgrounds/background-position-144.xht`
+- `/css/CSS2/backgrounds/background-position-145.xht`
+- `/css/CSS2/backgrounds/background-position-146.xht`
+- `/css/CSS2/backgrounds/background-position-147.xht`
+- `/css/CSS2/backgrounds/background-position-148.xht`
+- `/css/CSS2/backgrounds/background-position-149.xht`
+- `/css/CSS2/backgrounds/background-position-150.xht`
+- `/css/CSS2/backgrounds/background-position-151.xht`
+- `/css/CSS2/bidi-text/bidi-010b.xht`
+- `/css/CSS2/css1/c412-blockw-000.xht`
+- `/css/CSS2/css1/c414-flt-fit-000.xht`
+- `/css/CSS2/css1/c414-flt-fit-002.xht`
+- `/css/CSS2/css1/c414-flt-fit-003.xht`
+- `/css/CSS2/css1/c414-flt-fit-004.xht`
+- `/css/CSS2/css1/c414-flt-fit-005.xht`
+- `/css/CSS2/css1/c414-flt-fit-006.xht`
+- `/css/CSS2/css1/c534-bgreps-000.xht`
+- `/css/CSS2/css1/c534-bgreps-001.xht`
+- `/css/CSS2/css1/c534-bgreps-002.xht`
+- `/css/CSS2/css1/c534-bgreps-003.xht`
+- `/css/CSS2/css1/c534-bgreps-004.xht`
+- `/css/CSS2/css1/c534-bgreps-005.xht`
+- `/css/CSS2/css1/c548-ln-ht-001.xht`
+- `/css/CSS2/css1/c548-ln-ht-003.xht`
+- `/css/CSS2/css1/c548-ln-ht-004.xht`
+- `/css/CSS2/css1/c5512-brdr-rw-001.xht`
+- `/css/CSS2/css1/c5514-brdr-lw-001.xht`
+- `/css/CSS2/css1/c5525-fltinln-000.xht`
+- `/css/CSS2/css1/c5525-fltmult-000.xht`
+- `/css/CSS2/css1/c562-white-sp-000.xht`
+- `/css/CSS2/css1/c62-percent-000.xht`
+- `/css/CSS2/floats-clear/clear-applies-to-000.xht`
+- `/css/CSS2/floats-clear/clear-float-001.xht`
+- `/css/CSS2/floats-clear/float-non-replaced-width-008.xht`
+- `/css/CSS2/floats-clear/float-non-replaced-width-009.xht`
+- `/css/CSS2/floats-clear/float-non-replaced-width-010.xht`
+- `/css/CSS2/floats-clear/float-non-replaced-width-011.xht`
+- `/css/CSS2/floats-clear/float-non-replaced-width-012.xht`
+- `/css/CSS2/floats-clear/float-replaced-width-009.xht`
+- `/css/CSS2/floats-clear/floats-005.xht`
+- `/css/CSS2/floats-clear/floats-007.xht`
+- `/css/CSS2/floats-clear/floats-014.xht`
+- `/css/CSS2/floats-clear/floats-015.xht`
+- `/css/CSS2/floats-clear/floats-026.xht`
+- `/css/CSS2/floats-clear/floats-027.xht`
+- `/css/CSS2/floats-clear/floats-038.xht`
+- `/css/CSS2/floats-clear/floats-039.xht`
+- `/css/CSS2/floats-clear/floats-040.xht`
+- `/css/CSS2/floats-clear/floats-101.xht`
+- `/css/CSS2/floats-clear/floats-114.xht`
+- `/css/CSS2/floats-clear/floats-138.xht`
+- `/css/CSS2/floats-clear/floats-144.xht`
+- `/css/CSS2/floats-clear/floats-146.xht`
+- `/css/CSS2/floats-clear/margin-collapse-018.xht`
+- `/css/CSS2/floats-clear/margin-collapse-024.xht`
+- `/css/CSS2/floats-clear/margin-collapse-027.xht`
+- `/css/CSS2/floats-clear/no-clearance-adjoining-opposite-float.html`
+- `/css/CSS2/floats-clear/no-clearance-due-to-large-margin-after-left-right.html`
+- `/css/CSS2/floats-clear/no-clearance-due-to-large-margin.html`
+- `/css/CSS2/fonts/font-011.xht`
+- `/css/CSS2/fonts/font-012.xht`
+- `/css/CSS2/fonts/font-013.xht`
+- `/css/CSS2/fonts/font-014.xht`
+- `/css/CSS2/fonts/font-015.xht`
+- `/css/CSS2/fonts/font-016.xht`
+- `/css/CSS2/fonts/font-029.xht`
+- `/css/CSS2/fonts/font-030.xht`
+- `/css/CSS2/fonts/font-031.xht`
+- `/css/CSS2/fonts/font-032.xht`
+- `/css/CSS2/fonts/font-042.xht`
+- `/css/CSS2/fonts/font-043.xht`
+- `/css/CSS2/fonts/font-applies-to-017.xht`
+- `/css/CSS2/fonts/font-family-013.xht`
+- `/css/CSS2/fonts/font-family-applies-to-002.xht`
+- `/css/CSS2/fonts/font-family-applies-to-005.xht`
+- `/css/CSS2/fonts/font-family-applies-to-006.xht`
+- `/css/CSS2/fonts/font-family-applies-to-007.xht`
+- `/css/CSS2/fonts/font-family-applies-to-008.xht`
+- `/css/CSS2/fonts/font-family-applies-to-009.xht`
+- `/css/CSS2/fonts/font-family-applies-to-010.xht`
+- `/css/CSS2/fonts/font-family-applies-to-011.xht`
+- `/css/CSS2/fonts/font-family-applies-to-014.xht`
+- `/css/CSS2/fonts/font-family-applies-to-015.xht`
+- `/css/CSS2/fonts/font-size-122.xht`
+- `/css/CSS2/fonts/fonts-013.xht`
+- `/css/CSS2/linebox/inline-formatting-context-022.xht`
+- `/css/CSS2/margin-padding-clear/margin-collapse-002.xht`
+- `/css/CSS2/margin-padding-clear/margin-collapse-005.xht`
+- `/css/CSS2/margin-padding-clear/margin-collapse-006.xht`
+- `/css/CSS2/margin-padding-clear/margin-collapse-007.xht`
+- `/css/CSS2/margin-padding-clear/margin-collapse-008.xht`
+- `/css/CSS2/margin-padding-clear/margin-collapse-012.xht`
+- `/css/CSS2/margin-padding-clear/margin-collapse-013.xht`
+- `/css/CSS2/margin-padding-clear/margin-collapse-014.xht`
+- `/css/CSS2/margin-padding-clear/margin-collapse-015.xht`
+- `/css/CSS2/margin-padding-clear/margin-collapse-015a.xht`
+- `/css/CSS2/margin-padding-clear/margin-collapse-022.xht`
+- `/css/CSS2/margin-padding-clear/margin-collapse-028.xht`
+- `/css/CSS2/margin-padding-clear/margin-em-inherit-001.xht`
+- `/css/CSS2/margin-padding-clear/margin-shorthand-001.xht`
+- `/css/CSS2/margin-padding-clear/margin-shorthand-002.xht`
+- `/css/CSS2/margin-padding-clear/margin-shorthand-003.xht`
+- `/css/CSS2/margin-padding-clear/margin-shorthand-004.xht`
+- `/css/CSS2/margin-padding-clear/padding-em-inherit-001.xht`
+- `/css/CSS2/margin-padding-clear/padding-shorthand-001.xht`
+- `/css/CSS2/margin-padding-clear/padding-shorthand-002.xht`
+- `/css/CSS2/margin-padding-clear/padding-shorthand-003.xht`
+- `/css/CSS2/margin-padding-clear/padding-shorthand-004.xht`
+- `/css/CSS2/normal-flow/block-formatting-contexts-004.xht`
+- `/css/CSS2/normal-flow/block-formatting-contexts-011.xht`
+- `/css/CSS2/positioning/absolute-non-replaced-width-019.xht`
+- `/css/CSS2/positioning/absolute-non-replaced-width-020.xht`
+- `/css/CSS2/positioning/positioning-float-001.xht`
+- `/css/CSS2/selectors/first-letter-punctuation-113.xht`
+- `/css/CSS2/syntax/case-sensitive-004.xht`
+- `/css/CSS2/text/white-space-processing-002.xht`
+- `/css/CSS2/text/white-space-processing-003.xht`
+- `/css/CSS2/text/white-space-processing-004.xht`
+- `/css/CSS2/text/white-space-processing-008.xht`
+- `/css/CSS2/text/white-space-processing-009.xht`
+- `/css/CSS2/text/white-space-processing-010.xht`
+- `/css/CSS2/values/numbers-units-007.xht`
+- `/css/CSS2/values/numbers-units-009.xht`
+- `/css/CSS2/values/numbers-units-010.xht`
+- `/css/CSS2/values/numbers-units-021.xht`
+- `/css/css-anchor-position/grid-position-area-basic.html`
+- `/css/css-backgrounds/background-position-calc-minmax-001.html`
+- `/css/css-backgrounds/background-size-026.html`
+- `/css/css-borders/css3-border-image-repeat-stretch.html`
+- `/css/css-flexbox/auto-height-with-flex.html`
+- `/css/css-flexbox/flex-align-content-center.html`
+- `/css/css-flexbox/flex-align-content-end.html`
+- `/css/css-flexbox/flex-align-content-space-around.html`
+- `/css/css-flexbox/flex-align-content-space-between.html`
+- `/css/css-flexbox/flex-align-content-start.html`
+- `/css/css-flexbox/flex-box-wrap.html`
+- `/css/css-flexbox/flex-direction-column-reverse.html`
+- `/css/css-flexbox/flex-direction-column.html`
+- `/css/css-flexbox/flex-flow-001.html`
+- `/css/css-flexbox/flex-flow-004.html`
+- `/css/css-flexbox/flexbox-align-self-baseline-horiz-004.xhtml`
+- `/css/css-flexbox/flexbox-align-self-stretch-vert-001.html`
+- `/css/css-flexbox/flexbox-flex-basis-content-003a.html`
+- `/css/css-flexbox/flexbox-flex-basis-content-003b.html`
+- `/css/css-flexbox/flexbox_align-items-flexend-2.html`
+- `/css/css-flexbox/flexbox_align-items-flexend.html`
+- `/css/css-flexbox/flexbox_align-self-auto.html`
+- `/css/css-flexbox/flexbox_align-self-flexend.html`
+- `/css/css-flexbox/flexbox_align-self-flexstart.html`
+- `/css/css-flexbox/flexbox_direction-column-reverse.html`
+- `/css/css-flexbox/flexbox_direction-column.html`
+- `/css/css-flexbox/flexbox_flow-column-wrap-reverse.html`
+- `/css/css-flexbox/flexbox_flow-column-wrap.html`
+- `/css/css-flexbox/flexbox_flow-row-wrap-reverse.html`
+- `/css/css-flexbox/flexbox_flow-row-wrap.html`
+- `/css/css-flexbox/flexbox_rtl-flow-reverse.html`
+- `/css/css-flexbox/flexbox_rtl-flow.html`
+- `/css/css-flexbox/flexbox_wrap-reverse.html`
+- `/css/css-flexbox/flexbox_wrap.html`
+- `/css/css-flexbox/order/order-with-column-reverse.html`
+- `/css/css-flexbox/order/order-with-row-reverse.html`
+- `/css/css-flexbox/position-fixed-001.html`
+- `/css/css-grid/abspos/grid-paint-positioned-children-001.html`
+- `/css/css-grid/abspos/orthogonal-positioned-grid-items-006.html`
+- `/css/css-grid/abspos/orthogonal-positioned-grid-items-015.html`
+- `/css/css-grid/abspos/positioned-grid-items-006.html`
+- `/css/css-grid/abspos/positioned-grid-items-015.html`
+- `/css/css-grid/grid-definition/grid-layout-auto-tracks.html`
+- `/css/css-grid/grid-lanes/intrinsic-sizing/grid-lanes-contain-intrinsic-size-015.html`
+- `/css/css-grid/grid-model/grid-floats-no-intrude-002.html`
+- `/css/css-grid/grid-model/grid-margins-no-collapse-002.html`
+- `/css/css-grid/grid-with-aspect-ratio-uses-content-box-height-for-track-sizing.html`
+- `/css/css-grid/layout-algorithm/grid-flex-and-auto-columns-fill-available-width-001.html`
+- `/css/css-masking/clip-path-svg-content/clip-path-inset-stroke-001.svg`
+- `/css/css-masking/clip-path-svg-content/clip-path-inset-stroke-002.svg`
+- `/css/css-position/sticky/position-sticky-stacking-context.html`
+- `/css/css-pseudo/first-letter-list-item-dynamic-001.html`
+- `/css/css-shapes/shape-outside/shape-image/shape-image-001.html`
+- `/css/css-transforms/rotate_x_45deg.html`
+- `/css/css-writing-modes/direction-vlr-005.xht`
+- `/css/css-writing-modes/margin-collapse-vrl-034.xht`
+- `/css/css-writing-modes/text-align-vlr-003.xht`
+- `/css/css-writing-modes/text-align-vlr-005.xht`
+- `/css/css-writing-modes/text-align-vlr-007.xht`
+- `/css/fill-stroke/paint-order-001.html`
