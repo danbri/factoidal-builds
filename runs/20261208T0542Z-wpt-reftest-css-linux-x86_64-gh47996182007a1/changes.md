@@ -1,0 +1,135 @@
+### Since 20261207T1657Z-wpt-reftest-css-linux-x86_64-gh47872619750a1 (core a9923df5474e)
+
+Tests passed 12,624 -> 12,532 (-92) DROP
+
+Newly passing: 16. Newly not passing: 108.
+
+Newly not passing:
+
+- `/css/css-contain/content-visibility/content-visibility-canvas.html`: FAIL
+- `/css/css-images/object-view-box-fit-cover-canvas.html`: FAIL
+- `/css/css-overflow/overflow-canvas.html`: FAIL
+- `/css/css-paint-api/background-image-alpha.https.html`: FAIL
+- `/css/css-paint-api/background-image-multiple.https.html`: FAIL
+- `/css/css-paint-api/background-image-tiled.https.html`: FAIL
+- `/css/css-paint-api/background-repeat-x.https.html`: FAIL
+- `/css/css-paint-api/color-custom-property-animation.https.html`: TIMEOUT
+- `/css/css-paint-api/dynamic-import.https.html`: FAIL
+- `/css/css-paint-api/geometry-background-image-001.https.html`: FAIL
+- `/css/css-paint-api/geometry-background-image-002.https.html`: FAIL
+- `/css/css-paint-api/geometry-background-image-tiled-001.https.html`: FAIL
+- `/css/css-paint-api/geometry-background-image-tiled-002.https.html`: FAIL
+- `/css/css-paint-api/geometry-background-image-tiled-003.https.html`: FAIL
+- `/css/css-paint-api/geometry-border-image-002.https.html`: FAIL
+- `/css/css-paint-api/geometry-border-image-003.https.html`: FAIL
+- `/css/css-paint-api/geometry-with-float-size.https.html`: FAIL
+- `/css/css-paint-api/hidpi/canvas-reset.https.html`: FAIL
+- `/css/css-paint-api/hidpi/canvas-transform.https.html`: FAIL
+- `/css/css-paint-api/hidpi/device-pixel-ratio.https.html`: FAIL
+- `/css/css-paint-api/invalid-image-constructor-error.https.html`: FAIL
+- `/css/css-paint-api/invalid-image-paint-error.https.html`: FAIL
+- `/css/css-paint-api/invalid-image-pending-script.https.html`: FAIL
+- `/css/css-paint-api/non-registered-property-value.https.html`: FAIL
+- `/css/css-paint-api/one-custom-property-animation-half-opaque.https.html`: TIMEOUT
+- `/css/css-paint-api/paint-arguments.https.html`: FAIL
+- `/css/css-paint-api/paint-function-arguments-var.https.html`: FAIL
+- `/css/css-paint-api/paint-function-arguments.https.html`: FAIL
+- `/css/css-paint-api/paint-function-this-value.https.html`: FAIL
+- `/css/css-paint-api/paint2d-composite.https.html`: FAIL
+- `/css/css-paint-api/paint2d-conicGradient.https.html`: FAIL
+- `/css/css-paint-api/paint2d-filter.https.html`: FAIL
+- `/css/css-paint-api/paint2d-gradient.https.html`: FAIL
+- `/css/css-paint-api/paint2d-imageSmoothingQuality.high.https.html`: FAIL
+- `/css/css-paint-api/paint2d-imageSmoothingQuality.low.https.html`: FAIL
+- `/css/css-paint-api/paint2d-imageSmoothingQuality.med.https.html`: FAIL
+- `/css/css-paint-api/paint2d-paths.https.html`: FAIL
+- `/css/css-paint-api/paint2d-rects.https.html`: FAIL
+- `/css/css-paint-api/paint2d-reset.https.html`: FAIL
+- `/css/css-paint-api/paint2d-roundRect.https.html`: FAIL
+- `/css/css-paint-api/paint2d-shadows.https.html`: FAIL
+- `/css/css-paint-api/paint2d-transform.https.html`: FAIL
+- `/css/css-paint-api/parse-input-arguments-001.https.html`: FAIL
+- `/css/css-paint-api/parse-input-arguments-002.https.html`: FAIL
+- `/css/css-paint-api/parse-input-arguments-003.https.html`: FAIL
+- `/css/css-paint-api/parse-input-arguments-004.https.html`: FAIL
+- `/css/css-paint-api/parse-input-arguments-005.https.html`: FAIL
+- `/css/css-paint-api/parse-input-arguments-006.https.html`: FAIL
+- `/css/css-paint-api/parse-input-arguments-007.https.html`: FAIL
+- `/css/css-paint-api/parse-input-arguments-008.https.html`: FAIL
+- `/css/css-paint-api/parse-input-arguments-009.https.html`: FAIL
+- `/css/css-paint-api/parse-input-arguments-010.https.html`: FAIL
+- `/css/css-paint-api/parse-input-arguments-011.https.html`: FAIL
+- `/css/css-paint-api/parse-input-arguments-012.https.html`: FAIL
+- `/css/css-paint-api/parse-input-arguments-013.https.html`: FAIL
+- `/css/css-paint-api/parse-input-arguments-014.https.html`: FAIL
+- `/css/css-paint-api/parse-input-arguments-015.https.html`: FAIL
+- `/css/css-paint-api/parse-input-arguments-016.https.html`: FAIL
+- `/css/css-paint-api/parse-input-arguments-017.https.html`: FAIL
+- `/css/css-paint-api/parse-input-arguments-018.https.html`: FAIL
+- `/css/css-paint-api/parse-input-arguments-019.https.html`: FAIL
+- `/css/css-paint-api/parse-input-arguments-020.https.html`: FAIL
+- `/css/css-paint-api/parse-input-arguments-021.https.html`: FAIL
+- `/css/css-paint-api/parse-input-arguments-022.https.html`: FAIL
+- `/css/css-paint-api/registered-property-interpolation-001.https.html`: FAIL
+- `/css/css-paint-api/registered-property-interpolation-002.https.html`: FAIL
+- `/css/css-paint-api/registered-property-interpolation-003.https.html`: FAIL
+- `/css/css-paint-api/registered-property-interpolation-004.https.html`: FAIL
+- `/css/css-paint-api/registered-property-interpolation-005.https.html`: FAIL
+- `/css/css-paint-api/registered-property-interpolation-006.https.html`: FAIL
+- `/css/css-paint-api/registered-property-interpolation-007.https.html`: FAIL
+- `/css/css-paint-api/registered-property-interpolation-008.https.html`: FAIL
+- `/css/css-paint-api/registered-property-interpolation-009.https.html`: FAIL
+- `/css/css-paint-api/registered-property-interpolation-010.https.html`: FAIL
+- `/css/css-paint-api/registered-property-invalidation-001.https.html`: TIMEOUT
+- `/css/css-paint-api/registered-property-invalidation-002.https.html`: TIMEOUT
+- `/css/css-paint-api/registered-property-stylemap.https.html`: FAIL
+- `/css/css-paint-api/registered-property-utf8-animation.https.html`: FAIL
+- `/css/css-paint-api/registered-property-value-001.https.html`: FAIL
+- `/css/css-paint-api/registered-property-value-002.https.html`: FAIL
+- `/css/css-paint-api/registered-property-value-003.https.html`: FAIL
+- `/css/css-paint-api/registered-property-value-004.https.html`: FAIL
+- `/css/css-paint-api/registered-property-value-005.https.html`: FAIL
+- `/css/css-paint-api/registered-property-value-006.https.html`: FAIL
+- `/css/css-paint-api/registered-property-value-007.https.html`: FAIL
+- `/css/css-paint-api/registered-property-value-008.https.html`: FAIL
+- `/css/css-paint-api/registered-property-value-009.https.html`: FAIL
+- `/css/css-paint-api/registered-property-value-010.https.html`: FAIL
+- `/css/css-paint-api/registered-property-value-011.https.html`: FAIL
+- `/css/css-paint-api/registered-property-value-012.https.html`: FAIL
+- `/css/css-paint-api/registered-property-value-013.https.html`: FAIL
+- `/css/css-paint-api/registered-property-value-014.https.html`: FAIL
+- `/css/css-paint-api/registered-property-value-015.https.html`: FAIL
+- `/css/css-paint-api/registered-property-value-016.https.html`: FAIL
+- `/css/css-paint-api/registered-property-value-017.https.html`: FAIL
+- `/css/css-paint-api/registered-property-value-018.https.html`: FAIL
+- `/css/css-paint-api/roundrect.https.html`: FAIL
+- `/css/css-paint-api/setTransform-001.https.html`: FAIL
+- `/css/css-paint-api/setTransform-002.https.html`: FAIL
+- `/css/css-paint-api/setTransform-003.https.html`: FAIL
+- `/css/css-paint-api/setTransform-004.https.html`: FAIL
+- `/css/css-paint-api/style-background-image.https.html`: FAIL
+- `/css/css-paint-api/style-before-pseudo.https.html`: FAIL
+- `/css/css-paint-api/style-first-letter-pseudo.https.html`: FAIL
+- `/css/css-paint-api/top-level-await.https.html`: FAIL
+- `/css/css-paint-api/two-element-custom-property-animation.https.html`: TIMEOUT
+- `/css/css-paint-api/two-element-one-custom-property-animation.https.html`: TIMEOUT
+- `/css/css-viewport/zoom/canvas.html`: FAIL
+
+Newly passing:
+
+- `/css/css-backgrounds/animations/background-color-animation-fallback-missing-0-percent.html`
+- `/css/css-backgrounds/animations/background-color-animation-fallback-missing-100-percent.html`
+- `/css/css-backgrounds/animations/background-color-animation-fallback-replace.html`
+- `/css/css-backgrounds/animations/background-color-animation-single-keyframe.html`
+- `/css/css-backgrounds/animations/background-color-animation-three-keyframes1.html`
+- `/css/css-backgrounds/animations/background-color-animation-three-keyframes2.html`
+- `/css/css-backgrounds/animations/background-color-animation-three-keyframes3.html`
+- `/css/css-backgrounds/animations/background-color-animation-with-zero-playbackRate.html`
+- `/css/css-backgrounds/animations/background-color-animation.html`
+- `/css/css-backgrounds/animations/two-background-color-animation-diff-length2.html`
+- `/css/css-backgrounds/bg-color-with-gradient.html`
+- `/css/css-borders/border-shape/border-shape-overflow-replaced-canvas.html`
+- `/css/css-color/canvas-change-opacity.html`
+- `/css/css-images/object-view-box-writing-mode-canvas.html`
+- `/css/css-sizing/aspect-ratio/replaced-element-017.html`
+- `/css/css-sizing/aspect-ratio/replaced-element-023.html`
