@@ -1,0 +1,943 @@
+{
+ "format": "factoidal-wpt-reftests-run-v1",
+ "row": {
+  "run_id": "20261209T1856Z-wpt-reftest-css-linux-x86_64-gh48379721719a1",
+  "started_utc": "2026-12-09T18:56:43Z",
+  "finished_utc": "2026-12-09T19:02:08Z",
+  "trigger": "schedule",
+  "suite": "wpt-reftest-css",
+  "platform": "linux-x86_64",
+  "engine": "native-cpu-raster",
+  "script_engine": "bubblepop",
+  "factoidal_commit": "25078f3dfd21d1add23a5403937f306f960e39f3",
+  "commit_utc": "2026-12-09T16:42:21Z",
+  "snapshot_branch": "",
+  "release_tag": "build-25078f3dfd21-foafnaut-linux-x86_64",
+  "wpt_commit": "4b24294e9202ccf1fdd78ba06206b87e67c013ce",
+  "names_total": 26149,
+  "names_run": 26149,
+  "passed": 12544,
+  "denominator": 26149,
+  "share_pct": "47.9712",
+  "share_ex_encoding_pct": "",
+  "ok": 12544,
+  "error": 23,
+  "timeout": 132,
+  "skip": 0,
+  "crash": 0,
+  "stall": 0,
+  "no_result": 0,
+  "other": 0,
+  "failed": 13445,
+  "server_failures": 23,
+  "valid": "true",
+  "invalid_reason": "",
+  "kind": "full",
+  "shards": 16,
+  "wall_minutes": 5.4,
+  "repeat_of": "",
+  "runner": "ubuntu-latest x16; core tests/browser-wpt/wpt-reftests.py, CPU raster, Noto Sans",
+  "workflow_run_url": "https://github.com/danbri/factoidal-builds/actions/runs/48379721719",
+  "result_url": "https://raw.githubusercontent.com/danbri/factoidal-builds/wpt-scores/runs/20261209T1856Z-wpt-reftest-css-linux-x86_64-gh48379721719a1/results.tsv.gz",
+  "meta_url": "https://raw.githubusercontent.com/danbri/factoidal-builds/wpt-scores/runs/20261209T1856Z-wpt-reftest-css-linux-x86_64-gh48379721719a1/meta.json"
+ },
+ "rules": "Every reftest item of the WPT manifest at wpt_commit under the suite's directory (print reftests are a separate kind), run by core tests/browser-wpt/wpt-reftests.py by wptrunner's rules: == and != references, reference chains, fuzzy annotations, the test's viewport size (800x600 by default); per pixel the largest channel difference and the count of differing pixels against the fuzzy ranges. Drawn by the release's engine library with its CPU raster (op render, cpu:true), Noto Sans and the Hub's fallback fonts (third_party/fonts), page scripts on BubblePopJS; reftest-wait honoured for up to 6 s of page time (TIMEOUT after). A reftest is one test, PASS or not, as on wpt.fyi.",
+ "validity": {
+  "rules": "every shard present; every test has a status; ERROR (harness) under 0.5% of tests",
+  "valid": true,
+  "reasons": []
+ },
+ "totals": {
+  "tests": 26149,
+  "passed": 12544,
+  "share_pct": 47.9712,
+  "statuses": {
+   "PASS": 12544,
+   "FAIL": 13445,
+   "ERROR": 23,
+   "EXCLUDED": 5,
+   "TIMEOUT": 132
+  },
+  "harness_errors": 23,
+  "chrome_passed": 22896,
+  "firefox_passed": 21226,
+  "safari_passed": 20465,
+  "edge_passed": 22935,
+  "chrome_share_pct": 87.5598,
+  "firefox_share_pct": 81.1733,
+  "safari_share_pct": 78.263,
+  "edge_share_pct": 87.7089,
+  "passed_where_chrome_passes": 12078,
+  "chrome_passes_we_fail": 10818,
+  "passed_with_skips": 71
+ },
+ "directories": {
+  "css/CSS2/": {
+   "tests": 6263,
+   "passed": 4730,
+   "chrome": 6132,
+   "firefox": 6117,
+   "safari": 5978,
+   "edge": 6126
+  },
+  "css/WOFF2/": {
+   "tests": 298,
+   "passed": 293,
+   "chrome": 292,
+   "firefox": 292,
+   "safari": 293,
+   "edge": 291
+  },
+  "css/compositing/": {
+   "tests": 60,
+   "passed": 5,
+   "chrome": 58,
+   "firefox": 52,
+   "safari": 44,
+   "edge": 56
+  },
+  "css/css-align/": {
+   "tests": 70,
+   "passed": 28,
+   "chrome": 65,
+   "firefox": 51,
+   "safari": 41,
+   "edge": 65
+  },
+  "css/css-anchor-position/": {
+   "tests": 247,
+   "passed": 45,
+   "chrome": 232,
+   "firefox": 193,
+   "safari": 224,
+   "edge": 230
+  },
+  "css/css-animations/": {
+   "tests": 37,
+   "passed": 14,
+   "chrome": 36,
+   "firefox": 32,
+   "safari": 32,
+   "edge": 36
+  },
+  "css/css-backgrounds/": {
+   "tests": 582,
+   "passed": 244,
+   "chrome": 477,
+   "firefox": 549,
+   "safari": 492,
+   "edge": 480
+  },
+  "css/css-borders/": {
+   "tests": 270,
+   "passed": 140,
+   "chrome": 229,
+   "firefox": 173,
+   "safari": 167,
+   "edge": 239
+  },
+  "css/css-box/": {
+   "tests": 42,
+   "passed": 5,
+   "chrome": 42,
+   "firefox": 2,
+   "safari": 31,
+   "edge": 42
+  },
+  "css/css-break/": {
+   "tests": 1158,
+   "passed": 147,
+   "chrome": 992,
+   "firefox": 557,
+   "safari": 617,
+   "edge": 992
+  },
+  "css/css-cascade/": {
+   "tests": 45,
+   "passed": 21,
+   "chrome": 45,
+   "firefox": 41,
+   "safari": 45,
+   "edge": 45
+  },
+  "css/css-color-adjust/": {
+   "tests": 24,
+   "passed": 7,
+   "chrome": 23,
+   "firefox": 22,
+   "safari": 20,
+   "edge": 23
+  },
+  "css/css-color-hdr/": {
+   "tests": 18,
+   "passed": 3,
+   "chrome": 0,
+   "firefox": 0,
+   "safari": 0,
+   "edge": 0
+  },
+  "css/css-color/": {
+   "tests": 321,
+   "passed": 168,
+   "chrome": 297,
+   "firefox": 295,
+   "safari": 282,
+   "edge": 291
+  },
+  "css/css-conditional/": {
+   "tests": 173,
+   "passed": 118,
+   "chrome": 170,
+   "firefox": 161,
+   "safari": 161,
+   "edge": 170
+  },
+  "css/css-contain/": {
+   "tests": 441,
+   "passed": 197,
+   "chrome": 433,
+   "firefox": 430,
+   "safari": 419,
+   "edge": 431
+  },
+  "css/css-content/": {
+   "tests": 66,
+   "passed": 13,
+   "chrome": 62,
+   "firefox": 55,
+   "safari": 47,
+   "edge": 62
+  },
+  "css/css-counter-styles/": {
+   "tests": 261,
+   "passed": 19,
+   "chrome": 248,
+   "firefox": 241,
+   "safari": 216,
+   "edge": 248
+  },
+  "css/css-display/": {
+   "tests": 226,
+   "passed": 91,
+   "chrome": 152,
+   "firefox": 142,
+   "safari": 143,
+   "edge": 152
+  },
+  "css/css-exclusions/": {
+   "tests": 4,
+   "passed": 0,
+   "chrome": 0,
+   "firefox": 0,
+   "safari": 0,
+   "edge": 0
+  },
+  "css/css-flexbox/": {
+   "tests": 1025,
+   "passed": 656,
+   "chrome": 1014,
+   "firefox": 943,
+   "safari": 925,
+   "edge": 1014
+  },
+  "css/css-font-loading/": {
+   "tests": 7,
+   "passed": 3,
+   "chrome": 7,
+   "firefox": 6,
+   "safari": 5,
+   "edge": 7
+  },
+  "css/css-fonts/": {
+   "tests": 388,
+   "passed": 167,
+   "chrome": 328,
+   "firefox": 337,
+   "safari": 313,
+   "edge": 330
+  },
+  "css/css-forms/": {
+   "tests": 16,
+   "passed": 2,
+   "chrome": 2,
+   "firefox": 2,
+   "safari": 2,
+   "edge": 2
+  },
+  "css/css-gaps/": {
+   "tests": 578,
+   "passed": 34,
+   "chrome": 359,
+   "firefox": 47,
+   "safari": 37,
+   "edge": 358
+  },
+  "css/css-grid/": {
+   "tests": 1827,
+   "passed": 604,
+   "chrome": 969,
+   "firefox": 942,
+   "safari": 1248,
+   "edge": 969
+  },
+  "css/css-highlight-api/": {
+   "tests": 114,
+   "passed": 15,
+   "chrome": 113,
+   "firefox": 104,
+   "safari": 65,
+   "edge": 113
+  },
+  "css/css-image-animation/": {
+   "tests": 22,
+   "passed": 14,
+   "chrome": 3,
+   "firefox": 3,
+   "safari": 4,
+   "edge": 3
+  },
+  "css/css-images/": {
+   "tests": 496,
+   "passed": 300,
+   "chrome": 394,
+   "firefox": 427,
+   "safari": 331,
+   "edge": 394
+  },
+  "css/css-inline/": {
+   "tests": 192,
+   "passed": 27,
+   "chrome": 163,
+   "firefox": 110,
+   "safari": 80,
+   "edge": 163
+  },
+  "css/css-layout-api/": {
+   "tests": 135,
+   "passed": 8,
+   "chrome": 9,
+   "firefox": 9,
+   "safari": 9,
+   "edge": 9
+  },
+  "css/css-lists/": {
+   "tests": 205,
+   "passed": 123,
+   "chrome": 121,
+   "firefox": 201,
+   "safari": 105,
+   "edge": 121
+  },
+  "css/css-logical/": {
+   "tests": 6,
+   "passed": 4,
+   "chrome": 6,
+   "firefox": 6,
+   "safari": 6,
+   "edge": 6
+  },
+  "css/css-masking/": {
+   "tests": 517,
+   "passed": 148,
+   "chrome": 476,
+   "firefox": 477,
+   "safari": 432,
+   "edge": 504
+  },
+  "css/css-multicol/": {
+   "tests": 464,
+   "passed": 145,
+   "chrome": 458,
+   "firefox": 382,
+   "safari": 297,
+   "edge": 458
+  },
+  "css/css-namespaces/": {
+   "tests": 23,
+   "passed": 6,
+   "chrome": 23,
+   "firefox": 23,
+   "safari": 23,
+   "edge": 23
+  },
+  "css/css-navigation/": {
+   "tests": 3,
+   "passed": 0,
+   "chrome": 0,
+   "firefox": 0,
+   "safari": 0,
+   "edge": 0
+  },
+  "css/css-nesting/": {
+   "tests": 17,
+   "passed": 12,
+   "chrome": 17,
+   "firefox": 17,
+   "safari": 17,
+   "edge": 17
+  },
+  "css/css-overflow/": {
+   "tests": 754,
+   "passed": 185,
+   "chrome": 429,
+   "firefox": 313,
+   "safari": 238,
+   "edge": 429
+  },
+  "css/css-paint-api/": {
+   "tests": 116,
+   "passed": 2,
+   "chrome": 108,
+   "firefox": 1,
+   "safari": 1,
+   "edge": 110
+  },
+  "css/css-painting/": {
+   "tests": 1,
+   "passed": 0,
+   "chrome": 1,
+   "firefox": 1,
+   "safari": 1,
+   "edge": 1
+  },
+  "css/css-position/": {
+   "tests": 258,
+   "passed": 95,
+   "chrome": 258,
+   "firefox": 202,
+   "safari": 194,
+   "edge": 257
+  },
+  "css/css-properties-values-api/": {
+   "tests": 7,
+   "passed": 1,
+   "chrome": 7,
+   "firefox": 7,
+   "safari": 7,
+   "edge": 7
+  },
+  "css/css-pseudo/": {
+   "tests": 280,
+   "passed": 113,
+   "chrome": 252,
+   "firefox": 196,
+   "safari": 151,
+   "edge": 254
+  },
+  "css/css-rhythm/": {
+   "tests": 18,
+   "passed": 3,
+   "chrome": 3,
+   "firefox": 3,
+   "safari": 3,
+   "edge": 3
+  },
+  "css/css-ruby/": {
+   "tests": 144,
+   "passed": 39,
+   "chrome": 99,
+   "firefox": 97,
+   "safari": 49,
+   "edge": 99
+  },
+  "css/css-scroll-anchoring/": {
+   "tests": 4,
+   "passed": 0,
+   "chrome": 4,
+   "firefox": 4,
+   "safari": 4,
+   "edge": 4
+  },
+  "css/css-scroll-snap/": {
+   "tests": 26,
+   "passed": 2,
+   "chrome": 24,
+   "firefox": 25,
+   "safari": 23,
+   "edge": 24
+  },
+  "css/css-scrollbars/": {
+   "tests": 31,
+   "passed": 31,
+   "chrome": 31,
+   "firefox": 31,
+   "safari": 27,
+   "edge": 31
+  },
+  "css/css-shadow/": {
+   "tests": 114,
+   "passed": 65,
+   "chrome": 95,
+   "firefox": 95,
+   "safari": 94,
+   "edge": 95
+  },
+  "css/css-shapes/": {
+   "tests": 245,
+   "passed": 32,
+   "chrome": 239,
+   "firefox": 222,
+   "safari": 213,
+   "edge": 240
+  },
+  "css/css-sizing/": {
+   "tests": 617,
+   "passed": 288,
+   "chrome": 553,
+   "firefox": 487,
+   "safari": 515,
+   "edge": 552
+  },
+  "css/css-style-attr/": {
+   "tests": 16,
+   "passed": 15,
+   "chrome": 16,
+   "firefox": 16,
+   "safari": 16,
+   "edge": 16
+  },
+  "css/css-syntax/": {
+   "tests": 1,
+   "passed": 1,
+   "chrome": 1,
+   "firefox": 1,
+   "safari": 1,
+   "edge": 1
+  },
+  "css/css-tables/": {
+   "tests": 172,
+   "passed": 93,
+   "chrome": 163,
+   "firefox": 150,
+   "safari": 139,
+   "edge": 163
+  },
+  "css/css-text-decor/": {
+   "tests": 339,
+   "passed": 115,
+   "chrome": 258,
+   "firefox": 292,
+   "safari": 150,
+   "edge": 271
+  },
+  "css/css-text/": {
+   "tests": 1580,
+   "passed": 618,
+   "chrome": 1273,
+   "firefox": 1199,
+   "safari": 1208,
+   "edge": 1281
+  },
+  "css/css-transforms/": {
+   "tests": 797,
+   "passed": 402,
+   "chrome": 790,
+   "firefox": 787,
+   "safari": 772,
+   "edge": 792
+  },
+  "css/css-transitions/": {
+   "tests": 6,
+   "passed": 5,
+   "chrome": 6,
+   "firefox": 6,
+   "safari": 6,
+   "edge": 6
+  },
+  "css/css-typed-om/": {
+   "tests": 5,
+   "passed": 5,
+   "chrome": 5,
+   "firefox": 5,
+   "safari": 4,
+   "edge": 5
+  },
+  "css/css-ui/": {
+   "tests": 965,
+   "passed": 885,
+   "chrome": 948,
+   "firefox": 925,
+   "safari": 916,
+   "edge": 947
+  },
+  "css/css-values/": {
+   "tests": 229,
+   "passed": 89,
+   "chrome": 222,
+   "firefox": 157,
+   "safari": 160,
+   "edge": 221
+  },
+  "css/css-variables/": {
+   "tests": 183,
+   "passed": 139,
+   "chrome": 180,
+   "firefox": 181,
+   "safari": 180,
+   "edge": 178
+  },
+  "css/css-view-transitions/": {
+   "tests": 335,
+   "passed": 23,
+   "chrome": 325,
+   "firefox": 259,
+   "safari": 258,
+   "edge": 319
+  },
+  "css/css-viewport/": {
+   "tests": 113,
+   "passed": 17,
+   "chrome": 111,
+   "firefox": 81,
+   "safari": 88,
+   "edge": 111
+  },
+  "css/css-will-change/": {
+   "tests": 47,
+   "passed": 11,
+   "chrome": 47,
+   "firefox": 47,
+   "safari": 44,
+   "edge": 47
+  },
+  "css/css-writing-modes/": {
+   "tests": 1174,
+   "passed": 202,
+   "chrome": 1134,
+   "firefox": 1148,
+   "safari": 1086,
+   "edge": 1132
+  },
+  "css/cssom-view/": {
+   "tests": 11,
+   "passed": 7,
+   "chrome": 11,
+   "firefox": 11,
+   "safari": 8,
+   "edge": 11
+  },
+  "css/cssom/": {
+   "tests": 12,
+   "passed": 5,
+   "chrome": 9,
+   "firefox": 9,
+   "safari": 9,
+   "edge": 9
+  },
+  "css/fill-stroke/": {
+   "tests": 1,
+   "passed": 1,
+   "chrome": 1,
+   "firefox": 0,
+   "safari": 1,
+   "edge": 1
+  },
+  "css/filter-effects/": {
+   "tests": 394,
+   "passed": 151,
+   "chrome": 363,
+   "firefox": 326,
+   "safari": 272,
+   "edge": 365
+  },
+  "css/mediaqueries/": {
+   "tests": 58,
+   "passed": 45,
+   "chrome": 56,
+   "firefox": 56,
+   "safari": 54,
+   "edge": 56
+  },
+  "css/motion/": {
+   "tests": 107,
+   "passed": 6,
+   "chrome": 100,
+   "firefox": 104,
+   "safari": 89,
+   "edge": 100
+  },
+  "css/printing/": {
+   "tests": 1,
+   "passed": 1,
+   "chrome": 1,
+   "firefox": 1,
+   "safari": 1,
+   "edge": 1
+  },
+  "css/reference/": {
+   "tests": 3,
+   "passed": 1,
+   "chrome": 3,
+   "firefox": 3,
+   "safari": 3,
+   "edge": 3
+  },
+  "css/selectors/": {
+   "tests": 344,
+   "passed": 295,
+   "chrome": 323,
+   "firefox": 337,
+   "safari": 329,
+   "edge": 323
+  }
+ },
+ "rivals": [
+  {
+   "recorded_utc": "2026-12-09T19:03:09Z",
+   "suite": "wpt-reftest-css",
+   "wpt_commit": "4b24294e9202ccf1fdd78ba06206b87e67c013ce",
+   "browser": "chrome",
+   "version": "159.0.8154.59",
+   "wptfyi_run_id": 5152510114004992,
+   "passed": 22896,
+   "denominator": 26149,
+   "share_pct": "87.5598",
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "recorded_utc": "2026-12-09T19:03:09Z",
+   "suite": "wpt-reftest-css",
+   "wpt_commit": "4b24294e9202ccf1fdd78ba06206b87e67c013ce",
+   "browser": "firefox",
+   "version": "162.0",
+   "wptfyi_run_id": 5103873300365312,
+   "passed": 21226,
+   "denominator": 26149,
+   "share_pct": "81.1733",
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "recorded_utc": "2026-12-09T19:03:09Z",
+   "suite": "wpt-reftest-css",
+   "wpt_commit": "4b24294e9202ccf1fdd78ba06206b87e67c013ce",
+   "browser": "safari",
+   "version": "27.2 (22625.2.8.11.9)",
+   "wptfyi_run_id": 5179687526203392,
+   "passed": 20465,
+   "denominator": 26149,
+   "share_pct": "78.2630",
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "recorded_utc": "2026-12-09T19:03:09Z",
+   "suite": "wpt-reftest-css",
+   "wpt_commit": "4b24294e9202ccf1fdd78ba06206b87e67c013ce",
+   "browser": "edge",
+   "version": "158.0.4370.61",
+   "wptfyi_run_id": 5124733084106752,
+   "passed": 22935,
+   "denominator": 26149,
+   "share_pct": "87.7089",
+   "status": "ok",
+   "reason": ""
+  }
+ ],
+ "since_previous": {
+  "previous_run": "20261209T0235Z-wpt-reftest-css-linux-x86_64-gh48214205675a1",
+  "previous_commit": "8797af6839098e6fa3f97184ab2bfcf1efc651b5",
+  "previous_wpt_commit": "6bb79b12e9632a7c44df936246deac88f6bb69d1",
+  "previous_passed": 12536,
+  "passed_delta": 8,
+  "newly_passing": [
+   "/css/css-color/tagged-images-001.html",
+   "/css/css-color/tagged-images-003.html",
+   "/css/css-color/tagged-images-004.html",
+   "/css/css-color/untagged-images-001.html",
+   "/css/css-contain/content-visibility/content-visibility-with-top-layer-in-auto-subtree-removal.html",
+   "/css/css-paint-api/no-op-animation.https.html",
+   "/css/selectors/user-invalid-form-submission-invalidation.html"
+  ],
+  "newly_failing": [
+   {
+    "test": "/css/css-images/image-orientation/image-orientation-none-cross-origin-canvas-pattern.html",
+    "status": "FAIL"
+   },
+   {
+    "test": "/css/css-images/image-orientation/image-orientation-none-cross-origin-canvas.html",
+    "status": "FAIL"
+   }
+  ],
+  "drop": false,
+  "same_wpt_commit": false
+ },
+ "incidents": [],
+ "shards": [
+  {
+   "shard": [
+    10,
+    16
+   ],
+   "tests": 1634,
+   "wallSeconds": 182.4,
+   "pagesDrawn": 2841,
+   "engineSha256": "1bd6d2b6baf05bd538c33e99f05d931aa55ec00e21e90cda398a8ced7af8bb56"
+  },
+  {
+   "shard": [
+    14,
+    16
+   ],
+   "tests": 1634,
+   "wallSeconds": 239.4,
+   "pagesDrawn": 2832,
+   "engineSha256": "1bd6d2b6baf05bd538c33e99f05d931aa55ec00e21e90cda398a8ced7af8bb56"
+  },
+  {
+   "shard": [
+    9,
+    16
+   ],
+   "tests": 1634,
+   "wallSeconds": 175.3,
+   "pagesDrawn": 2827,
+   "engineSha256": "1bd6d2b6baf05bd538c33e99f05d931aa55ec00e21e90cda398a8ced7af8bb56"
+  },
+  {
+   "shard": [
+    12,
+    16
+   ],
+   "tests": 1634,
+   "wallSeconds": 236.8,
+   "pagesDrawn": 2847,
+   "engineSha256": "1bd6d2b6baf05bd538c33e99f05d931aa55ec00e21e90cda398a8ced7af8bb56"
+  },
+  {
+   "shard": [
+    15,
+    16
+   ],
+   "tests": 1634,
+   "wallSeconds": 203.9,
+   "pagesDrawn": 2851,
+   "engineSha256": "1bd6d2b6baf05bd538c33e99f05d931aa55ec00e21e90cda398a8ced7af8bb56"
+  },
+  {
+   "shard": [
+    0,
+    16
+   ],
+   "tests": 1635,
+   "wallSeconds": 207.0,
+   "pagesDrawn": 2853,
+   "engineSha256": "1bd6d2b6baf05bd538c33e99f05d931aa55ec00e21e90cda398a8ced7af8bb56"
+  },
+  {
+   "shard": [
+    5,
+    16
+   ],
+   "tests": 1634,
+   "wallSeconds": 316.4,
+   "pagesDrawn": 2851,
+   "engineSha256": "1bd6d2b6baf05bd538c33e99f05d931aa55ec00e21e90cda398a8ced7af8bb56"
+  },
+  {
+   "shard": [
+    2,
+    16
+   ],
+   "tests": 1635,
+   "wallSeconds": 314.9,
+   "pagesDrawn": 2855,
+   "engineSha256": "1bd6d2b6baf05bd538c33e99f05d931aa55ec00e21e90cda398a8ced7af8bb56"
+  },
+  {
+   "shard": [
+    7,
+    16
+   ],
+   "tests": 1634,
+   "wallSeconds": 315.2,
+   "pagesDrawn": 2840,
+   "engineSha256": "1bd6d2b6baf05bd538c33e99f05d931aa55ec00e21e90cda398a8ced7af8bb56"
+  },
+  {
+   "shard": [
+    8,
+    16
+   ],
+   "tests": 1634,
+   "wallSeconds": 321.0,
+   "pagesDrawn": 2840,
+   "engineSha256": "1bd6d2b6baf05bd538c33e99f05d931aa55ec00e21e90cda398a8ced7af8bb56"
+  },
+  {
+   "shard": [
+    4,
+    16
+   ],
+   "tests": 1635,
+   "wallSeconds": 313.8,
+   "pagesDrawn": 2830,
+   "engineSha256": "1bd6d2b6baf05bd538c33e99f05d931aa55ec00e21e90cda398a8ced7af8bb56"
+  },
+  {
+   "shard": [
+    6,
+    16
+   ],
+   "tests": 1634,
+   "wallSeconds": 187.1,
+   "pagesDrawn": 2823,
+   "engineSha256": "1bd6d2b6baf05bd538c33e99f05d931aa55ec00e21e90cda398a8ced7af8bb56"
+  },
+  {
+   "shard": [
+    11,
+    16
+   ],
+   "tests": 1634,
+   "wallSeconds": 200.4,
+   "pagesDrawn": 2856,
+   "engineSha256": "1bd6d2b6baf05bd538c33e99f05d931aa55ec00e21e90cda398a8ced7af8bb56"
+  },
+  {
+   "shard": [
+    3,
+    16
+   ],
+   "tests": 1635,
+   "wallSeconds": 315.4,
+   "pagesDrawn": 2832,
+   "engineSha256": "1bd6d2b6baf05bd538c33e99f05d931aa55ec00e21e90cda398a8ced7af8bb56"
+  },
+  {
+   "shard": [
+    13,
+    16
+   ],
+   "tests": 1634,
+   "wallSeconds": 204.4,
+   "pagesDrawn": 2837,
+   "engineSha256": "1bd6d2b6baf05bd538c33e99f05d931aa55ec00e21e90cda398a8ced7af8bb56"
+  },
+  {
+   "shard": [
+    1,
+    16
+   ],
+   "tests": 1635,
+   "wallSeconds": 308.7,
+   "pagesDrawn": 2851,
+   "engineSha256": "1bd6d2b6baf05bd538c33e99f05d931aa55ec00e21e90cda398a8ced7af8bb56"
+  }
+ ],
+ "completeness": "complete",
+ "shards_missing_reasons": {},
+ "plan": {
+  "release_tag": "build-25078f3dfd21-foafnaut-linux-x86_64",
+  "core_commit": "25078f3dfd21d1add23a5403937f306f960e39f3",
+  "commit_utc": "2026-12-09T16:42:21Z",
+  "web_tag": "build-82b74d3a5f0d-foafnaut-web",
+  "wpt_commit": "4b24294e9202ccf1fdd78ba06206b87e67c013ce",
+  "suites": [
+   "css"
+  ],
+  "trigger": "schedule",
+  "planned_utc": "2026-12-09T18:55:57Z"
+ }
+}
