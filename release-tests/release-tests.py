@@ -888,7 +888,21 @@ def cmd_wpt_shard(a):
         elif fn.endswith(".log"):
             with open(src, "rb") as fi, gzip.open(os.path.join(out, fn + ".gz"), "wb") as fo:
                 shutil.copyfileobj(fi, fo)
-    finish(tool_exit=rc, run_seconds=run_seconds, retry=retry, completion=completion, memory=memory, names_run=ran, outcomes=outcomes, server_failures=server_failures,
+    # The runner's watchdog (core's wpt-score.py run, issue 1564 of factoidal-core): its limits,
+    # the peak threads, processes and open files of each part, and the kills it made.
+    watchdog = {}
+    try:
+        watchdog = json.load(open(os.path.join(results, "watchdog-peaks.json")))
+        shutil.copyfile(os.path.join(results, "watchdog-peaks.json"), os.path.join(out, "watchdog-peaks.json"))
+    except (OSError, ValueError):
+        pass
+    try:
+        watchdog["kills"] = [l.rstrip("\n") for l in open(os.path.join(results, "watchdog.log")) if l.strip()]
+    except OSError:
+        pass
+    if watchdog.get("kills"):
+        log(f"runner watchdog: {len(watchdog['kills'])} kills: " + "; ".join(watchdog["kills"][:5]))
+    finish(tool_exit=rc, watchdog=watchdog, run_seconds=run_seconds, retry=retry, completion=completion, memory=memory, names_run=ran, outcomes=outcomes, server_failures=server_failures,
            wptserve={"probes_ok": probes["ok"], "probes_failed": probes["failed"], "failed_streak_max": probes["streak_max"],
                      "exited_during_run": "wptserve exited" in text, "stopped_at_limit": "stopped at --max-hours" in text},
            jobs=a.jobs, max_minutes=a.max_minutes, log_excerpt=log_excerpt(tool_log) if ran < len(mine) else "")
