@@ -116,10 +116,12 @@ jobs:
           repository: ${{ env.CORE_REPO }}
           ref: ${{ matrix.core_commit }}
           path: host
+          # tests/browser-wpt: reftest-render.ts draws the picture of a live_only page (core issue 1600).
           sparse-checkout: |
             labs/demos/foafnaut
             docs/web/hub/foafnaut
             third_party/fonts
+            tests/browser-wpt
       # The survey tools: survey_ref (default main), so a survey of an older release uses today's rules.
       - uses: actions/checkout@v4
         with:
