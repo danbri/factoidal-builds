@@ -1,0 +1,953 @@
+{
+ "schema": "foafnaut-realpages/1",
+ "platform": "linux",
+ "mode": "live",
+ "release": "build-c99e0e710168-foafnaut-linux-x86_64",
+ "engine": {
+  "file": "libweb-render.so",
+  "sha256": "2d664534dd5c50a3ad9529195e906398ed99f2e50b16d11254359f861f165fc3"
+ },
+ "host": {
+  "commit": "c99e0e710168ccb39da71367eaae612546333537",
+  "shot_at_end": true,
+  "liberal_report": true
+ },
+ "survey_commit": "c57eb7ef343c6bd893e645dd7afbe9cd14a0d70e",
+ "runner": {
+  "os": "linux",
+  "arch": "x86_64",
+  "deno": "2.9.4"
+ },
+ "started": "2026-12-09T20:22:36.125Z",
+ "finished": "2026-12-09T20:31:37.042Z",
+ "watch_s": 15,
+ "timeout_s": 180,
+ "totals": {
+  "pages": 24,
+  "usable": 15,
+  "slow": 9,
+  "unusable": 0,
+  "blank": 0,
+  "timeout": 0,
+  "crash": 0,
+  "unreachable": 0
+ },
+ "pages": [
+  {
+   "id": "desktop-bbc-news",
+   "url": "https://www.bbc.co.uk/news",
+   "viewport": "1280x800",
+   "mobile": false,
+   "attempts": 1,
+   "exit_code": 0,
+   "first_frame_s": 82.7,
+   "load_ms": 72442,
+   "first_layout_ms": 10170,
+   "rows": 367,
+   "links": 33,
+   "scripts_off": null,
+   "log_floods": 0,
+   "log_flood_top": null,
+   "cpu_s": 74,
+   "rss_peak_mb": 1740,
+   "wall_s": 82.7,
+   "refused": null,
+   "page_errors": 3,
+   "page_error_top": [
+    {
+     "message": "halted: step budget exhausted",
+     "count": 2
+    },
+    {
+     "message": "Uncaught Error: Load timeout for modules: echo-13.8.1 http://requirejs.org/docs/errors.html#timeout",
+     "count": 1
+    }
+   ],
+   "missing_apis": [],
+   "site_refusal": [],
+   "state": "ok",
+   "crashed": false,
+   "verdict": "slow",
+   "over_budget": [
+    "first_frame_s 82.7 > 5",
+    "first_layout_ms 10170 > 1000",
+    "rss_peak_mb 1740 > 1500"
+   ]
+  },
+  {
+   "id": "desktop-bbc-news-noscripts",
+   "url": "https://www.bbc.co.uk/news",
+   "viewport": "1280x800",
+   "mobile": false,
+   "attempts": 1,
+   "exit_code": 0,
+   "first_frame_s": 8.1,
+   "load_ms": 3006,
+   "first_layout_ms": 4987,
+   "rows": 247,
+   "links": 33,
+   "scripts_off": "--no-scripts",
+   "log_floods": 0,
+   "log_flood_top": null,
+   "cpu_s": 10,
+   "rss_peak_mb": 393,
+   "wall_s": 8.1,
+   "refused": null,
+   "page_errors": 0,
+   "page_error_top": [],
+   "missing_apis": [],
+   "site_refusal": [],
+   "state": "ok",
+   "crashed": false,
+   "verdict": "usable",
+   "over_budget": [
+    "first_frame_s 8.1 > 5",
+    "first_layout_ms 4987 > 1000"
+   ]
+  },
+  {
+   "id": "desktop-wikipedia-www",
+   "url": "https://en.wikipedia.org/wiki/World_Wide_Web",
+   "viewport": "1280x800",
+   "mobile": false,
+   "attempts": 1,
+   "exit_code": 0,
+   "first_frame_s": 25.4,
+   "load_ms": 23476,
+   "first_layout_ms": 1592,
+   "rows": 2121,
+   "links": 1033,
+   "scripts_off": null,
+   "log_floods": 0,
+   "log_flood_top": null,
+   "cpu_s": 29,
+   "rss_peak_mb": 1858,
+   "wall_s": 25.4,
+   "refused": null,
+   "page_errors": 4,
+   "page_error_top": [
+    {
+     "message": "\ufffdwarn\ufffdjQuery.Deferred exception: NumberFormat is not a constructor undefined",
+     "count": 2
+    },
+    {
+     "message": "Uncaught TypeError: NumberFormat is not a constructor",
+     "count": 2
+    }
+   ],
+   "missing_apis": [
+    {
+     "name": "NumberFormat",
+     "kind": "not a constructor",
+     "count": 4
+    }
+   ],
+   "site_refusal": [],
+   "state": "ok",
+   "crashed": false,
+   "verdict": "slow",
+   "over_budget": [
+    "first_frame_s 25.4 > 5",
+    "first_layout_ms 1592 > 1000",
+    "rss_peak_mb 1858 > 1500"
+   ]
+  },
+  {
+   "id": "desktop-govuk",
+   "url": "https://www.gov.uk/",
+   "viewport": "1280x800",
+   "mobile": false,
+   "attempts": 1,
+   "exit_code": 0,
+   "first_frame_s": 2.7,
+   "load_ms": 1123,
+   "first_layout_ms": 1526,
+   "rows": 339,
+   "links": 78,
+   "scripts_off": null,
+   "log_floods": 0,
+   "log_flood_top": null,
+   "cpu_s": 2,
+   "rss_peak_mb": 319,
+   "wall_s": 2.8,
+   "refused": null,
+   "page_errors": 0,
+   "page_error_top": [],
+   "missing_apis": [],
+   "site_refusal": [],
+   "state": "ok",
+   "crashed": false,
+   "verdict": "usable",
+   "over_budget": [
+    "first_layout_ms 1526 > 1000"
+   ]
+  },
+  {
+   "id": "desktop-w3c-home",
+   "url": "https://w3.org/",
+   "viewport": "1280x800",
+   "mobile": false,
+   "attempts": 1,
+   "exit_code": 0,
+   "first_frame_s": 4.4,
+   "load_ms": 3646,
+   "first_layout_ms": 641,
+   "rows": 127,
+   "links": 40,
+   "scripts_off": null,
+   "log_floods": 0,
+   "log_flood_top": null,
+   "cpu_s": 4,
+   "rss_peak_mb": 290,
+   "wall_s": 4.4,
+   "refused": null,
+   "page_errors": 0,
+   "page_error_top": [],
+   "missing_apis": [],
+   "site_refusal": [],
+   "state": "ok",
+   "crashed": false,
+   "verdict": "usable",
+   "over_budget": []
+  },
+  {
+   "id": "desktop-frogfind",
+   "url": "https://frogfind.com/",
+   "viewport": "1280x800",
+   "mobile": false,
+   "attempts": 1,
+   "exit_code": 0,
+   "first_frame_s": 0.3,
+   "load_ms": 185,
+   "first_layout_ms": 14,
+   "rows": 13,
+   "links": 6,
+   "scripts_off": null,
+   "log_floods": 0,
+   "log_flood_top": null,
+   "cpu_s": 0,
+   "rss_peak_mb": 136,
+   "wall_s": 0.3,
+   "refused": null,
+   "page_errors": 0,
+   "page_error_top": [],
+   "missing_apis": [],
+   "site_refusal": [],
+   "state": "ok",
+   "crashed": false,
+   "verdict": "usable",
+   "over_budget": []
+  },
+  {
+   "id": "spinal-showcase",
+   "url": "lab:pages/spinal-tap-sparql.html",
+   "viewport": "1280x800",
+   "mobile": false,
+   "attempts": 1,
+   "exit_code": 0,
+   "first_frame_s": 1.6,
+   "load_ms": 1011,
+   "first_layout_ms": 521,
+   "rows": 80,
+   "links": 9,
+   "scripts_off": null,
+   "log_floods": 0,
+   "log_flood_top": null,
+   "cpu_s": 0,
+   "rss_peak_mb": 267,
+   "wall_s": 1.6,
+   "refused": null,
+   "page_errors": 0,
+   "page_error_top": [],
+   "missing_apis": [],
+   "site_refusal": [],
+   "state": "ok",
+   "crashed": false,
+   "verdict": "usable",
+   "over_budget": []
+  },
+  {
+   "id": "wp-stub",
+   "url": "https://en.wikipedia.org/wiki/Spodnje_Danje",
+   "viewport": "1280x800",
+   "mobile": false,
+   "attempts": 1,
+   "exit_code": 0,
+   "first_frame_s": 4.9,
+   "load_ms": 4469,
+   "first_layout_ms": 321,
+   "rows": 163,
+   "links": 104,
+   "scripts_off": null,
+   "log_floods": 0,
+   "log_flood_top": null,
+   "cpu_s": 4,
+   "rss_peak_mb": 384,
+   "wall_s": 4.9,
+   "refused": null,
+   "page_errors": 2,
+   "page_error_top": [
+    {
+     "message": "\ufffdwarn\ufffdjQuery.Deferred exception: Cannot read properties of undefined (reading 'length') undefined",
+     "count": 1
+    },
+    {
+     "message": "Uncaught TypeError: Cannot read properties of undefined (reading 'length')",
+     "count": 1
+    }
+   ],
+   "missing_apis": [
+    {
+     "name": "length",
+     "kind": "read of missing object",
+     "count": 2
+    }
+   ],
+   "site_refusal": [],
+   "state": "ok",
+   "crashed": false,
+   "verdict": "usable",
+   "over_budget": []
+  },
+  {
+   "id": "wp-spinal",
+   "url": "https://en.wikipedia.org/wiki/This_Is_Spinal_Tap",
+   "viewport": "1280x800",
+   "mobile": false,
+   "attempts": 1,
+   "exit_code": 0,
+   "first_frame_s": 8.6,
+   "load_ms": 7360,
+   "first_layout_ms": 968,
+   "rows": 1302,
+   "links": 809,
+   "scripts_off": null,
+   "log_floods": 0,
+   "log_flood_top": null,
+   "cpu_s": 7,
+   "rss_peak_mb": 761,
+   "wall_s": 8.6,
+   "refused": null,
+   "page_errors": 0,
+   "page_error_top": [],
+   "missing_apis": [],
+   "site_refusal": [],
+   "state": "ok",
+   "crashed": false,
+   "verdict": "usable",
+   "over_budget": [
+    "first_frame_s 8.6 > 5"
+   ]
+  },
+  {
+   "id": "wp-us",
+   "url": "https://en.wikipedia.org/wiki/United_States",
+   "viewport": "1280x800",
+   "mobile": false,
+   "attempts": 1,
+   "exit_code": 0,
+   "first_frame_s": 72.7,
+   "load_ms": 60987,
+   "first_layout_ms": 10848,
+   "rows": 9285,
+   "links": 5554,
+   "scripts_off": null,
+   "log_floods": 0,
+   "log_flood_top": null,
+   "cpu_s": 77,
+   "rss_peak_mb": 4700,
+   "wall_s": 72.8,
+   "refused": null,
+   "page_errors": 5,
+   "page_error_top": [
+    {
+     "message": "\ufffdwarn\ufffdjQuery.Deferred exception: Cannot read properties of undefined (reading 'length') undefined",
+     "count": 1
+    },
+    {
+     "message": "Uncaught TypeError: Cannot read properties of undefined (reading 'length')",
+     "count": 1
+    },
+    {
+     "message": "\ufffdwarn\ufffdjQuery.Deferred exception: NumberFormat is not a constructor undefined",
+     "count": 1
+    },
+    {
+     "message": "Uncaught TypeError: NumberFormat is not a constructor",
+     "count": 1
+    },
+    {
+     "message": "halted: step budget exhausted",
+     "count": 1
+    }
+   ],
+   "missing_apis": [
+    {
+     "name": "length",
+     "kind": "read of missing object",
+     "count": 2
+    },
+    {
+     "name": "NumberFormat",
+     "kind": "not a constructor",
+     "count": 2
+    }
+   ],
+   "site_refusal": [],
+   "state": "ok",
+   "crashed": false,
+   "verdict": "slow",
+   "over_budget": [
+    "first_frame_s 72.7 > 10",
+    "first_layout_ms 10848 > 1000",
+    "rss_peak_mb 4700 > 2500"
+   ]
+  },
+  {
+   "id": "m-stub",
+   "url": "https://en.wikipedia.org/wiki/Spodnje_Danje?useskin=minerva",
+   "viewport": "412x860",
+   "mobile": true,
+   "attempts": 1,
+   "exit_code": 0,
+   "first_frame_s": 7.1,
+   "load_ms": 6733,
+   "first_layout_ms": 247,
+   "rows": 334,
+   "links": 84,
+   "scripts_off": null,
+   "log_floods": 0,
+   "log_flood_top": null,
+   "cpu_s": 5,
+   "rss_peak_mb": 379,
+   "wall_s": 7.1,
+   "refused": null,
+   "page_errors": 2,
+   "page_error_top": [
+    {
+     "message": "\ufffdwarn\ufffdjQuery.Deferred exception: Cannot read properties of undefined (reading 'length') undefined",
+     "count": 1
+    },
+    {
+     "message": "Uncaught TypeError: Cannot read properties of undefined (reading 'length')",
+     "count": 1
+    }
+   ],
+   "missing_apis": [
+    {
+     "name": "length",
+     "kind": "read of missing object",
+     "count": 2
+    }
+   ],
+   "site_refusal": [],
+   "state": "ok",
+   "crashed": false,
+   "verdict": "usable",
+   "over_budget": [
+    "first_frame_s 7.1 > 5"
+   ]
+  },
+  {
+   "id": "m-spinal",
+   "url": "https://en.wikipedia.org/wiki/This_Is_Spinal_Tap?useskin=minerva",
+   "viewport": "412x860",
+   "mobile": true,
+   "attempts": 1,
+   "exit_code": 0,
+   "first_frame_s": 17.5,
+   "load_ms": 16343,
+   "first_layout_ms": 951,
+   "rows": 3395,
+   "links": 740,
+   "scripts_off": null,
+   "log_floods": 0,
+   "log_flood_top": null,
+   "cpu_s": 16,
+   "rss_peak_mb": 830,
+   "wall_s": 17.6,
+   "refused": null,
+   "page_errors": 0,
+   "page_error_top": [],
+   "missing_apis": [],
+   "site_refusal": [],
+   "state": "ok",
+   "crashed": false,
+   "verdict": "slow",
+   "over_budget": [
+    "first_frame_s 17.5 > 5"
+   ]
+  },
+  {
+   "id": "m-us",
+   "url": "https://en.wikipedia.org/wiki/United_States?useskin=minerva",
+   "viewport": "412x860",
+   "mobile": true,
+   "attempts": 1,
+   "exit_code": 0,
+   "first_frame_s": 85.7,
+   "load_ms": 76435,
+   "first_layout_ms": 8350,
+   "rows": 23874,
+   "links": 5505,
+   "scripts_off": null,
+   "log_floods": 0,
+   "log_flood_top": null,
+   "cpu_s": 92,
+   "rss_peak_mb": 5161,
+   "wall_s": 85.8,
+   "refused": null,
+   "page_errors": 5,
+   "page_error_top": [
+    {
+     "message": "\ufffdwarn\ufffdjQuery.Deferred exception: Cannot read properties of undefined (reading 'length') undefined",
+     "count": 1
+    },
+    {
+     "message": "Uncaught TypeError: Cannot read properties of undefined (reading 'length')",
+     "count": 1
+    },
+    {
+     "message": "\ufffdwarn\ufffdjQuery.Deferred exception: NumberFormat is not a constructor undefined",
+     "count": 1
+    },
+    {
+     "message": "Uncaught TypeError: NumberFormat is not a constructor",
+     "count": 1
+    },
+    {
+     "message": "halted: step budget exhausted",
+     "count": 1
+    }
+   ],
+   "missing_apis": [
+    {
+     "name": "length",
+     "kind": "read of missing object",
+     "count": 2
+    },
+    {
+     "name": "NumberFormat",
+     "kind": "not a constructor",
+     "count": 2
+    }
+   ],
+   "site_refusal": [],
+   "state": "ok",
+   "crashed": false,
+   "verdict": "slow",
+   "over_budget": [
+    "first_frame_s 85.7 > 10",
+    "first_layout_ms 8350 > 1000",
+    "rss_peak_mb 5161 > 2500"
+   ]
+  },
+  {
+   "id": "m-stub-enm",
+   "url": "https://en.m.wikipedia.org/wiki/Spodnje_Danje",
+   "viewport": "412x860",
+   "mobile": true,
+   "attempts": 1,
+   "exit_code": 0,
+   "first_frame_s": 4.9,
+   "load_ms": 4482,
+   "first_layout_ms": 284,
+   "rows": 245,
+   "links": 93,
+   "scripts_off": null,
+   "log_floods": 0,
+   "log_flood_top": null,
+   "cpu_s": 4,
+   "rss_peak_mb": 399,
+   "wall_s": 4.9,
+   "refused": null,
+   "page_errors": 2,
+   "page_error_top": [
+    {
+     "message": "\ufffdwarn\ufffdjQuery.Deferred exception: Cannot read properties of undefined (reading 'length') undefined",
+     "count": 1
+    },
+    {
+     "message": "Uncaught TypeError: Cannot read properties of undefined (reading 'length')",
+     "count": 1
+    }
+   ],
+   "missing_apis": [
+    {
+     "name": "length",
+     "kind": "read of missing object",
+     "count": 2
+    }
+   ],
+   "site_refusal": [],
+   "state": "ok",
+   "crashed": false,
+   "verdict": "usable",
+   "over_budget": []
+  },
+  {
+   "id": "news-bbc",
+   "url": "https://www.bbc.co.uk/news/articles/cwdr1dmn563do",
+   "viewport": "1280x800",
+   "mobile": false,
+   "attempts": 1,
+   "exit_code": 0,
+   "first_frame_s": 18.3,
+   "load_ms": 17271,
+   "first_layout_ms": 890,
+   "rows": 288,
+   "links": 34,
+   "scripts_off": null,
+   "log_floods": 0,
+   "log_flood_top": null,
+   "cpu_s": 11,
+   "rss_peak_mb": 641,
+   "wall_s": 18.3,
+   "refused": null,
+   "page_errors": 0,
+   "page_error_top": [],
+   "missing_apis": [],
+   "site_refusal": [],
+   "state": "ok",
+   "crashed": false,
+   "verdict": "slow",
+   "over_budget": [
+    "first_frame_s 18.3 > 5"
+   ]
+  },
+  {
+   "id": "news-bbc-noscripts",
+   "url": "https://www.bbc.co.uk/news/articles/cwdr1dmn563do",
+   "viewport": "1280x800",
+   "mobile": false,
+   "attempts": 1,
+   "exit_code": 0,
+   "first_frame_s": 3,
+   "load_ms": 1492,
+   "first_layout_ms": 1452,
+   "rows": 289,
+   "links": 36,
+   "scripts_off": "--no-scripts",
+   "log_floods": 0,
+   "log_flood_top": null,
+   "cpu_s": 3,
+   "rss_peak_mb": 256,
+   "wall_s": 3,
+   "refused": null,
+   "page_errors": 0,
+   "page_error_top": [],
+   "missing_apis": [],
+   "site_refusal": [],
+   "state": "ok",
+   "crashed": false,
+   "verdict": "usable",
+   "over_budget": [
+    "first_layout_ms 1452 > 1000"
+   ]
+  },
+  {
+   "id": "gh-deno",
+   "url": "https://github.com/denoland/deno",
+   "viewport": "1280x800",
+   "mobile": false,
+   "attempts": 1,
+   "exit_code": 0,
+   "first_frame_s": 25.8,
+   "load_ms": 22949,
+   "first_layout_ms": 2697,
+   "rows": 214,
+   "links": 108,
+   "scripts_off": null,
+   "log_floods": 0,
+   "log_flood_top": null,
+   "cpu_s": 19,
+   "rss_peak_mb": 707,
+   "wall_s": 25.8,
+   "refused": null,
+   "page_errors": 12,
+   "page_error_top": [
+    {
+     "message": "Uncaught TypeError: Cannot convert undefined or null to object",
+     "count": 5
+    },
+    {
+     "message": "TypeError: Cannot convert undefined or null to object",
+     "count": 5
+    },
+    {
+     "message": "Uncaught TypeError: The custom element constructor did not produce the element being upgraded.",
+     "count": 1
+    },
+    {
+     "message": "Uncaught TypeError: parameter is not of type 'Node'",
+     "count": 1
+    }
+   ],
+   "missing_apis": [],
+   "site_refusal": [],
+   "state": "ok",
+   "crashed": false,
+   "verdict": "slow",
+   "over_budget": [
+    "first_frame_s 25.8 > 5",
+    "first_layout_ms 2697 > 1000"
+   ]
+  },
+  {
+   "id": "mdn-display",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/display",
+   "viewport": "1280x800",
+   "mobile": false,
+   "attempts": 1,
+   "exit_code": 0,
+   "first_frame_s": 130.5,
+   "load_ms": 91197,
+   "first_layout_ms": 39128,
+   "rows": 916,
+   "links": 422,
+   "scripts_off": null,
+   "log_floods": 0,
+   "log_flood_top": null,
+   "cpu_s": 137,
+   "rss_peak_mb": 570,
+   "wall_s": 130.5,
+   "refused": null,
+   "page_errors": 14,
+   "page_error_top": [
+    {
+     "message": "\ufffderror\ufffdcouldn't load code for <placement-top>: does the element's code not match the naming schema? TypeError: Failed to fetch dynamically imported module: http",
+     "count": 1
+    },
+    {
+     "message": "\ufffderror\ufffdcouldn't load code for <survey>: does the element's code not match the naming schema? TypeError: Failed to fetch dynamically imported module: https://dev",
+     "count": 1
+    },
+    {
+     "message": "\ufffderror\ufffdcouldn't load code for <placement-sidebar>: does the element's code not match the naming schema? TypeError: Failed to fetch dynamically imported module: ",
+     "count": 1
+    },
+    {
+     "message": "\ufffderror\ufffdcouldn't load code for <interactive-example>: does the element's code not match the naming schema? TypeError: Failed to fetch dynamically imported module",
+     "count": 1
+    },
+    {
+     "message": "\ufffderror\ufffdcouldn't load code for <compat-table-lazy>: does the element's code not match the naming schema? TypeError: Failed to fetch dynamically imported module: ",
+     "count": 1
+    },
+    {
+     "message": "\ufffderror\ufffdcouldn't load code for <placement-bottom>: does the element's code not match the naming schema? TypeError: Failed to fetch dynamically imported module: h",
+     "count": 1
+    },
+    {
+     "message": "TypeError: Failed to fetch dynamically imported module: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/7489.1eec449212b87af9.js",
+     "count": 1
+    },
+    {
+     "message": "\ufffderror\ufffdcouldn't load code for <search-button>: does the element's code not match the naming schema? TypeError: Failed to fetch dynamically imported module: http",
+     "count": 1
+    },
+    {
+     "message": "\ufffderror\ufffdcouldn't load code for <dropdown>: does the element's code not match the naming schema? TypeError: Failed to fetch dynamically imported module: https://d",
+     "count": 1
+    },
+    {
+     "message": "\ufffderror\ufffdcouldn't load code for <user-menu>: does the element's code not match the naming schema? TypeError: Failed to fetch dynamically imported module: https://",
+     "count": 1
+    },
+    {
+     "message": "\ufffderror\ufffdcouldn't load code for <color-theme>: does the element's code not match the naming schema? TypeError: Failed to fetch dynamically imported module: https:",
+     "count": 1
+    },
+    {
+     "message": "\ufffderror\ufffdcouldn't load code for <language-switcher>: does the element's code not match the naming schema? TypeError: Failed to fetch dynamically imported module: ",
+     "count": 1
+    }
+   ],
+   "missing_apis": [],
+   "site_refusal": [],
+   "state": "ok",
+   "crashed": false,
+   "verdict": "slow",
+   "over_budget": [
+    "first_frame_s 130.5 > 5",
+    "first_layout_ms 39128 > 1000"
+   ]
+  },
+  {
+   "id": "blog-jvns",
+   "url": "https://jvns.ca/",
+   "viewport": "1280x800",
+   "mobile": false,
+   "attempts": 1,
+   "exit_code": 0,
+   "first_frame_s": 6.9,
+   "load_ms": 3365,
+   "first_layout_ms": 3321,
+   "rows": 875,
+   "links": 687,
+   "scripts_off": null,
+   "log_floods": 0,
+   "log_flood_top": null,
+   "cpu_s": 6,
+   "rss_peak_mb": 710,
+   "wall_s": 6.9,
+   "refused": null,
+   "page_errors": 0,
+   "page_error_top": [],
+   "missing_apis": [],
+   "site_refusal": [],
+   "state": "ok",
+   "crashed": false,
+   "verdict": "usable",
+   "over_budget": [
+    "first_frame_s 6.9 > 5",
+    "first_layout_ms 3321 > 1000"
+   ]
+  },
+  {
+   "id": "hn",
+   "url": "https://news.ycombinator.com/",
+   "viewport": "1280x800",
+   "mobile": false,
+   "attempts": 1,
+   "exit_code": 0,
+   "first_frame_s": 1.4,
+   "load_ms": 998,
+   "first_layout_ms": 322,
+   "rows": 69,
+   "links": 198,
+   "scripts_off": null,
+   "log_floods": 0,
+   "log_flood_top": null,
+   "cpu_s": 0,
+   "rss_peak_mb": 245,
+   "wall_s": 1.4,
+   "refused": null,
+   "page_errors": 0,
+   "page_error_top": [],
+   "missing_apis": [],
+   "site_refusal": [],
+   "state": "ok",
+   "crashed": false,
+   "verdict": "usable",
+   "over_budget": []
+  },
+  {
+   "id": "w3c-flexbox",
+   "url": "https://www.w3.org/TR/css-flexbox-1/",
+   "viewport": "1280x800",
+   "mobile": false,
+   "attempts": 1,
+   "exit_code": 0,
+   "first_frame_s": 17.1,
+   "load_ms": 10621,
+   "first_layout_ms": 5705,
+   "rows": 8349,
+   "links": 6814,
+   "scripts_off": null,
+   "log_floods": 0,
+   "log_flood_top": null,
+   "cpu_s": 17,
+   "rss_peak_mb": 2356,
+   "wall_s": 17.1,
+   "refused": null,
+   "page_errors": 0,
+   "page_error_top": [],
+   "missing_apis": [],
+   "site_refusal": [],
+   "state": "ok",
+   "crashed": false,
+   "verdict": "slow",
+   "over_budget": [
+    "first_frame_s 17.1 > 10",
+    "first_layout_ms 5705 > 1000"
+   ]
+  },
+  {
+   "id": "nature-telemetry",
+   "url": "https://naturetelemetry.com/",
+   "viewport": "1280x800",
+   "mobile": false,
+   "attempts": 1,
+   "exit_code": 0,
+   "first_frame_s": 5,
+   "load_ms": 1581,
+   "first_layout_ms": 3339,
+   "rows": 58,
+   "links": 13,
+   "scripts_off": null,
+   "log_floods": 0,
+   "log_flood_top": null,
+   "cpu_s": 8,
+   "rss_peak_mb": 477,
+   "wall_s": 5,
+   "refused": null,
+   "page_errors": 0,
+   "page_error_top": [],
+   "missing_apis": [],
+   "site_refusal": [],
+   "state": "ok",
+   "crashed": false,
+   "verdict": "usable",
+   "over_budget": [
+    "first_layout_ms 3339 > 1000"
+   ]
+  },
+  {
+   "id": "infobomb",
+   "url": "https://infobomb.org/",
+   "viewport": "1280x800",
+   "mobile": false,
+   "attempts": 1,
+   "exit_code": 0,
+   "first_frame_s": 2.2,
+   "load_ms": 1502,
+   "first_layout_ms": 630,
+   "rows": 63,
+   "links": 34,
+   "scripts_off": null,
+   "log_floods": 0,
+   "log_flood_top": null,
+   "cpu_s": 0,
+   "rss_peak_mb": 190,
+   "wall_s": 2.2,
+   "refused": null,
+   "page_errors": 0,
+   "page_error_top": [],
+   "missing_apis": [],
+   "site_refusal": [],
+   "state": "ok",
+   "crashed": false,
+   "verdict": "usable",
+   "over_budget": []
+  },
+  {
+   "id": "w3c-maxf",
+   "url": "https://www.w3.org/People/maxf/",
+   "viewport": "1280x800",
+   "mobile": false,
+   "attempts": 1,
+   "exit_code": 0,
+   "first_frame_s": 0.4,
+   "load_ms": 131,
+   "first_layout_ms": 208,
+   "rows": 54,
+   "links": 32,
+   "scripts_off": null,
+   "log_floods": 0,
+   "log_flood_top": null,
+   "cpu_s": 0,
+   "rss_peak_mb": 174,
+   "wall_s": 0.4,
+   "refused": null,
+   "page_errors": 0,
+   "page_error_top": [],
+   "missing_apis": [],
+   "site_refusal": [],
+   "state": "ok",
+   "crashed": false,
+   "verdict": "usable",
+   "over_budget": []
+  }
+ ]
+}
