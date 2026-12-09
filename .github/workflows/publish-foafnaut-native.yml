@@ -22,7 +22,7 @@ on:
         required: false
         type: string
       macos_engine_run_id:
-        description: Optional successful standalone Apple Silicon renderer run for the tagged Core release
+        description: Optional successful standalone Apple Silicon renderer run for a tagged Core release, started with core_ref=v<x.y.z> (not the SHA). Leave empty for a main commit.
         required: false
         type: string
 
@@ -163,17 +163,6 @@ jobs:
               "$(cat "$dir/built-at.txt")" "$(cat "$dir/run-url.txt")" "$dir/build-info.json"
           done
 
-      - name: Verify the original tagged BubblePopKit archive
-        if: inputs.macos_engine_run_id != ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-          SHA: ${{ inputs.core_sha }}
-        run: |
-          set -euo pipefail
-          dir=art/foafnaut-engine-darwin-arm64
-          version=$(python3 scripts/verify-macos-engine-release.py "$dir" "$SHA" "$(cat "$dir/run-url.txt")")
-          test "$(gh api "repos/danbri/factoidal-core/commits/v$version" --jq .sha)" = "$SHA"
-
       - name: Publish the checked native archives
         env:
           GH_TOKEN: ${{ github.token }}
@@ -184,6 +173,23 @@ jobs:
         run: |
           export SHORT=${SHA:0:12}
           scripts/publish.sh
+
+      # The renderer is checked after the native packages are published, so a renderer that
+      # fails its release check cannot hold them back. On 2026-12-01 (run 46763121751) the
+      # renderer run 46756050574 had been started with core_ref=<SHA of v0.41.0>, not
+      # core_ref=v0.41.0: fetch-engine-release-tag.sh fetches the tag only for a v<x.y.z>
+      # core_ref, so the engine stamp said release=false, this check failed before the native
+      # publish, and no native macOS package was published for 8 days.
+      - name: Verify the original tagged BubblePopKit archive
+        if: inputs.macos_engine_run_id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ inputs.core_sha }}
+        run: |
+          set -euo pipefail
+          dir=art/foafnaut-engine-darwin-arm64
+          version=$(python3 scripts/verify-macos-engine-release.py "$dir" "$SHA" "$(cat "$dir/run-url.txt")")
+          test "$(gh api "repos/danbri/factoidal-core/commits/v$version" --jq .sha)" = "$SHA"
 
       - name: Publish the original tagged BubblePopKit archive
         if: inputs.macos_engine_run_id != ''

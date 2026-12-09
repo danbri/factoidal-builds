@@ -8,7 +8,8 @@ build-factoidal-main: one running run and the newest pending one; a pending run 
 head when it starts). mac-release.yml runs this every 15 minutes:
 
   status   prints the status JSON (written to latest/darwin-status.json): main's head, the newest
-           Mac release, how long main has been ahead of it, the main lane's runs.
+           Mac release, how long main has been ahead of it, the main lane's runs, and the native
+           desktop package (native_package: tag, commit, age_h; foafnaut-native-macos-follow.yml).
   poll     status, then the decision: nothing to do (released, a lane run waiting or building
            head, or head's Mac build failed within RETRY_H), or dispatch build.yml with an empty
            core_ref; before a dispatch onto an idle lane, a bounded look-ahead for core PRs that
@@ -26,7 +27,7 @@ so the Mac release does not fall more than about two hours behind main. The wait
 Linux runner, before build.yml is dispatched, so no macOS runner time is spent on it.
 
 Env: GH_TOKEN, CORE_REPO (danbri/factoidal-core), BUILDS_REPO (GITHUB_REPOSITORY), WAIT_CAP
-(30 min), NO_WAIT_LAG_MIN (90), RETRY_H (6), LANDING_GREEN_MIN (60), ALERT_LAG_MIN (120).
+(30 min), NO_WAIT_LAG_MIN (90), RETRY_H (6), LANDING_GREEN_MIN (60), ALERT_LAG_MIN (120), ALERT_NATIVE_AGE_H (36).
 """
 import datetime as dt
 import json
@@ -186,6 +187,21 @@ def mac_jobs(run_id):
             and "engines" not in j["name"]}
 
 
+def native_package(now, path=None):
+    """The published Apple Silicon native desktop package (latest/foafnaut-native-darwin-arm64.json
+    of this repository, what `foafnaut --update` installs) and its age in hours, or None.
+    foafnaut-native-macos-follow.yml keeps it within about a day of main."""
+    path = path or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "latest",
+                                "foafnaut-native-darwin-arm64.json")
+    try:
+        rec = json.load(open(path))
+        published = rec["published_at"]
+        return {"tag": rec.get("tag", ""), "sha": rec.get("source_commit", ""), "published_at": published,
+                "age_h": round((now - ts(published)) / 3600, 1)}
+    except (OSError, ValueError, KeyError):
+        return None
+
+
 def build_runs(n=60):
     return gh(f"repos/{BUILDS}/actions/workflows/build.yml/runs?per_page={n}")["workflow_runs"]
 
@@ -229,6 +245,7 @@ def collect(now=None):
         "lag_min": int((now - ts(since)) // 60) if since else 0,
         "lane_runs": lane,
         "last_failure": last_failure,
+        "native_package": native_package(now),
     }
     return st
 
@@ -274,7 +291,10 @@ def wait_for_landing(cap_min, step_s=120):
 def summary_line(st, d):
     rel = st["mac_release"] or {}
     lag = f"{st['lag_min']} min behind main" if st["behind"] else "at main's head"
-    return (f"Mac release {rel.get('tag', 'none')} is {lag} ({st['main']['sha'][:12]}); "
+    nat = st.get("native_package") or {}
+    native = (f"native package {nat['sha'][:12]} is {nat['age_h']:g} h old; " if nat.get("sha")
+              else "native package: none; ")
+    return (f"Mac release {rel.get('tag', 'none')} is {lag} ({st['main']['sha'][:12]}); " + native +
             f"decision: {d['action']} ({d['reason']})"
             + (f"; waited {d['waited_min']} min for {', '.join('#%d' % n for n in d['waited_for'])}"
                if d.get("waited_for") else ""))
@@ -317,6 +337,10 @@ def main():
                 f.write(line + "\n")
         if st["behind"] and st["lag_min"] > env_num("ALERT_LAG_MIN", 120):
             print(f"::warning::Mac release is {st['lag_min']} min behind core main")
+        nat = st.get("native_package") or {}
+        if nat.get("age_h", 0) > env_num("ALERT_NATIVE_AGE_H", 36):
+            print(f"::warning::native macOS package {nat.get('tag')} is {nat['age_h']:g} h old "
+                  "(foafnaut-native-macos-follow.yml)")
     elif prev.get("last_decision"):
         st["last_decision"] = prev["last_decision"]
     text = json.dumps(st, indent=1, sort_keys=True) + "\n"

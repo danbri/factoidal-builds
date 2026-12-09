@@ -1,0 +1,129 @@
+name: Foafnaut native macOS package follows main
+
+# Makes the Apple Silicon native desktop package (release set foafnaut-native-darwin-arm64,
+# what `foafnaut --update` installs) follow core main without a person starting it.
+#
+# Chain: the newest Foafnaut macOS engine release of a main commit (foafnaut-macos.yml) ->
+# Foafnaut host tests with native_macos_engine_sha (packages and checks the Rust host around
+# that engine, about 15 min) -> publish-foafnaut-native.yml with platforms=macos.
+# The decision is scripts/native-macos-follow.py: go when that engine release is newer than
+# the published package, engine or host files changed between them, and no chain started in
+# the last 6 hours (at most 4 chains a day). macos_engine_run_id is never passed: it is for a
+# tagged Core release only, and passing it for a main commit failed the publish of 2026-12-01
+# (https://github.com/danbri/factoidal-builds/actions/runs/46763121751).
+#
+# Why: until 2026-12-09 the host tests and publish steps were started by hand. Nobody started
+# them after 2026-12-01, and the owner's laptop ran an 8-day-old native build.
+#
+# Starts: after each completed Foafnaut macOS engine run; every 6 hours; on request (force
+# ignores the 6-hour limit). Age of the package: latest/darwin-status.json, native_package.
+
+on:
+  workflow_run:
+    workflows: ['Foafnaut macOS engine']
+    types: [completed]
+  schedule:
+    - cron: '41 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Run the chain even when one started in the last 6 hours'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: write   # dispatch the host tests and publish workflows
+
+concurrency:
+  group: foafnaut-native-macos-follow
+  cancel-in-progress: false
+
+jobs:
+  decide:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      go: ${{ steps.decide.outputs.go }}
+      core_sha: ${{ steps.decide.outputs.core_sha }}
+      engine_run_id: ${{ steps.decide.outputs.engine_run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decide
+        id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE: ${{ inputs.force || 'false' }}
+        run: python3 scripts/native-macos-follow.py decide
+
+  chain:
+    needs: decide
+    if: needs.decide.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - name: Host tests, then publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ needs.decide.outputs.core_sha }}
+          ENGINE_RUN: ${{ needs.decide.outputs.engine_run_id }}
+        run: |
+          set -euo pipefail
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ && "$ENGINE_RUN" =~ ^[0-9]+$ ]]
+          repo="$GITHUB_REPOSITORY"
+
+          # dispatch WORKFLOW -f inputs[...]=... ; prints the new run's id
+          dispatch() {
+            local workflow=$1 t0 id
+            shift
+            t0=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+            local body
+            body=$(gh api -X POST "repos/$repo/actions/workflows/$workflow/dispatches" \
+              -f ref=main -F return_run_details=true "$@")
+            id=
+            if [[ -n "$body" ]]; then
+              id=$(jq -r '.workflow_run_id // empty' <<< "$body")
+            fi
+            if [[ ! "$id" =~ ^[0-9]+$ ]]; then
+              # Older API without run details: the newest dispatch of this workflow since t0.
+              for _ in $(seq 1 12); do
+                sleep 10
+                id=$(gh api "repos/$repo/actions/workflows/$workflow/runs?event=workflow_dispatch&created=%3E%3D$t0&per_page=5" \
+                  --jq '[.workflow_runs[] | select(.actor.login == "github-actions[bot]")][0].id // empty')
+                [[ "$id" =~ ^[0-9]+$ ]] && break
+              done
+            fi
+            [[ "$id" =~ ^[0-9]+$ ]] || { echo "::error::could not find the $workflow run" >&2; return 1; }
+            echo "$id"
+          }
+
+          # wait RUN MINUTES ; fails unless the run concluded success
+          wait_run() {
+            local run=$1 deadline=$((SECONDS + $2 * 60)) result status conclusion
+            while (( SECONDS < deadline )); do
+              if result=$(gh api "repos/$repo/actions/runs/$run" --jq '[.status, .conclusion // ""] | @tsv'); then
+                read -r status conclusion <<< "$result"
+                if [[ "$status" == completed ]]; then
+                  echo "run $run: $conclusion"
+                  [[ "$conclusion" == success ]]
+                  return
+                fi
+              fi
+              sleep 60
+            done
+            echo "::error::timed out waiting for run $run" >&2
+            return 1
+          }
+
+          host=$(dispatch foafnaut-host-tests.yml -f "inputs[core_ref]=$SHA" \
+            -f "inputs[engines_run_id]=$ENGINE_RUN" -f "inputs[native_macos_engine_sha]=$SHA")
+          echo "Host tests: https://github.com/$repo/actions/runs/$host" | tee -a "$GITHUB_STEP_SUMMARY"
+          wait_run "$host" 150
+
+          pub=$(dispatch publish-foafnaut-native.yml -f "inputs[core_sha]=$SHA" \
+            -f "inputs[platforms]=macos" -f "inputs[macos_run_id]=$host")
+          echo "Publish: https://github.com/$repo/actions/runs/$pub" | tee -a "$GITHUB_STEP_SUMMARY"
+          wait_run "$pub" 20
+          echo "Published https://github.com/$repo/releases/tag/build-${SHA:0:12}-foafnaut-native-darwin-arm64" \
+            | tee -a "$GITHUB_STEP_SUMMARY"
