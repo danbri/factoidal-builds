@@ -855,12 +855,17 @@ jobs:
           restore-keys: |
             leanc-objects-v1-x86_64-${{ hashFiles('core/formal/lean4/lean-toolchain') }}-
       - name: Compile and stage the self-contained worker
+        id: native_worker
         env:
           CORE_SHA: ${{ needs.resolve.outputs.sha }}
           COLD: ${{ inputs.cold }}
         run: |
           set -euo pipefail
           git -C core rev-parse HEAD | grep -Fx "$CORE_SHA"
+          if [[ -f core/tools/export-foafnaut-lake-cache.py ]]; then
+            export FOAFNAUT_LAKE_TARGETS_FILE="$RUNNER_TEMP/native-worker-lake-targets.json"
+            echo 'lake_cache=true' >> "$GITHUB_OUTPUT"
+          fi
           if [[ "$COLD" != true ]]; then
             export LEANC_REAL="$(cd core/formal/lean4 && elan which leanc)"
             export LEANC_CACHE="$HOME/leanc-cache"
@@ -868,6 +873,9 @@ jobs:
             mkdir -p "$HOME/leanc-shim" "$LEANC_CACHE"
             install -m 755 builds/release-tests/leanc-cache.sh "$HOME/leanc-shim/leanc"
             export PATH="$HOME/leanc-shim:$PATH"
+            if [[ -n "${FOAFNAUT_LAKE_TARGETS_FILE:-}" ]]; then
+              declare -p LEANC_REAL LEANC_CACHE LEANC_ID PATH > "$RUNNER_TEMP/native-worker-lake-env.sh"
+            fi
           fi
           python3 builds/scripts/build-foafnaut-native-renderer.py core 2>&1 | tee "$RUNNER_TEMP/native-worker.log"
           lib=core/labs/demos/foafnaut/.build/web-render/engines/libweb-render.so
@@ -896,6 +904,46 @@ jobs:
           path: ${{ runner.temp }}/native-worker/
           if-no-files-found: error
           retention-days: 7
+      # The worker artifact above feeds the browser package. The staged cache is
+      # an optional artifact so an export or upload failure leaves that path available.
+      - name: Export the worker's formal Lake cache
+        id: lake_export
+        if: steps.native_worker.outputs.lake_cache == 'true'
+        continue-on-error: true
+        env:
+          CORE_SHA: ${{ needs.resolve.outputs.sha }}
+          COLD: ${{ inputs.cold }}
+        run: |
+          set -euo pipefail
+          if [[ "$COLD" != true ]]; then
+            source "$RUNNER_TEMP/native-worker-lake-env.sh"
+          fi
+          FACTOIDAL_BUILDS_SHA="$(git -C builds rev-parse HEAD)"
+          export FACTOIDAL_BUILDS_SHA
+          python3 core/tools/export-foafnaut-lake-cache.py \
+            --targets-file "$RUNNER_TEMP/native-worker-lake-targets.json" \
+            --engine "$RUNNER_TEMP/native-worker/libweb-render.so" \
+            --core-sha "$CORE_SHA" \
+            --output-dir "$RUNNER_TEMP/native-worker-lake-cache"
+      - name: Upload the staged Lake cache
+        id: lake_upload
+        if: steps.lake_export.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: foafnaut-lake-linux-x86_64-v1
+          path: ${{ runner.temp }}/native-worker-lake-cache/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - name: Report an unpublished Lake cache
+        if: ${{ !cancelled() && (steps.lake_export.outcome == 'failure' || steps.lake_upload.outcome == 'failure') }}
+        env:
+          EXPORT_OUTCOME: ${{ steps.lake_export.outcome }}
+          UPLOAD_OUTCOME: ${{ steps.lake_upload.outcome }}
+        run: |
+          printf '::warning::Optional formal Lake cache artifact was not published (export %s, upload %s).\n' \
+            "$EXPORT_OUTCOME" "$UPLOAD_OUTCOME"
 
   foafnaut-browser-linux:
     needs: [resolve, foafnaut-engines, foafnaut-linux-native-worker]
