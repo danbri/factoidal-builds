@@ -2,7 +2,7 @@ name: Mac release of main
 
 # Owner rule 2026-11-16: for all tangible progress there is always a Mac build of core main done
 # or building. Every 15 minutes (and on request) this checks main's head against the newest Mac
-# release (build-<12 hex>-foafnaut-darwin-arm64, what `foafnaut --latest` installs) and, when
+# release (build-<12 hex>-foafnaut-native-darwin-arm64, what `foafnaut --latest` installs) and, when
 # main is ahead and no run of build.yml's main lane is waiting or already building main's head,
 # dispatches build.yml with an empty core_ref into the concurrency group build-factoidal-main
 # (one running run, the newest pending one; a pending run resolves main's head when it starts).
