@@ -1,0 +1,4550 @@
+{
+ "format": "factoidal-release-test-run-v1",
+ "row": {
+  "run_id": "20261218T2303Z-wpt-linux-x86_64-gh50406876988a1",
+  "started_utc": "2026-12-18T23:03:40Z",
+  "finished_utc": "2026-12-18T23:47:05Z",
+  "trigger": "schedule",
+  "suite": "wpt",
+  "platform": "linux-x86_64",
+  "engine": "bubblepopkit-native",
+  "script_engine": "bubblepop",
+  "factoidal_commit": "7e814731cd8b4588322f1d1a0fb59ee5a2d82a11",
+  "commit_utc": "2026-12-09T23:23:56Z",
+  "snapshot_branch": "",
+  "release_tag": "build-7e814731cd8b-foafnaut-linux-x86_64",
+  "wpt_commit": "e9f50adacfbc3b99dd61ab5dd68a714e529db7ba",
+  "names_total": 96110,
+  "names_run": 8009,
+  "passed": 188258,
+  "denominator": 2284166,
+  "share_pct": "8.2419",
+  "share_ex_encoding_pct": "8.0346",
+  "ok": 7356,
+  "error": 177,
+  "timeout": 325,
+  "skip": 142,
+  "crash": 3,
+  "stall": 1,
+  "no_result": 4,
+  "other": 1,
+  "failed": "",
+  "server_failures": 0,
+  "valid": "false",
+  "invalid_reason": "partial run: 1 of 12 shards gave results, 8009 of 96110 names; shards missing: [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11]; shards 0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11 missing: WPT tree: exit 1: Traceback (most recent call last):; 88101 of 96110 names not run",
+  "kind": "full",
+  "shards": 12,
+  "wall_minutes": 43.2,
+  "repeat_of": "",
+  "runner": "ubuntu-latest x12",
+  "workflow_run_url": "https://github.com/danbri/factoidal-builds/actions/runs/50406876988",
+  "result_url": "https://github.com/danbri/factoidal-builds/releases/download/test-results/20261218T2303Z-wpt-linux-x86_64-gh50406876988a1.wpt-full.json.gz",
+  "meta_url": "https://raw.githubusercontent.com/danbri/factoidal-builds/wpt-scores/runs/20261218T2303Z-wpt-linux-x86_64-gh50406876988a1/meta.json"
+ },
+ "plan": {
+  "resolved_utc": "2026-12-18T23:03:02Z",
+  "event": "schedule",
+  "workflow_run_url": "https://github.com/danbri/factoidal-builds/actions/runs/50406876988",
+  "trigger": "schedule",
+  "core_commit": "7e814731cd8b4588322f1d1a0fb59ee5a2d82a11",
+  "core_short": "7e814731cd8b",
+  "on_main": true,
+  "commit_author_utc": "2026-12-09T22:35:33Z",
+  "commit_committer_utc": "2026-12-09T23:23:56Z",
+  "commit_subject": "Mobile chrome record: haptics section (issue 1609)",
+  "release_sets": {
+   "darwin-arm64": {
+    "tag": "build-7e814731cd8b-darwin-arm64",
+    "published_at": "2026-12-10T00:03:23Z",
+    "url": "https://github.com/danbri/factoidal-builds/releases/tag/build-7e814731cd8b-darwin-arm64"
+   },
+   "foafnaut-linux-x86_64": {
+    "tag": "build-7e814731cd8b-foafnaut-linux-x86_64",
+    "published_at": "2026-12-10T00:39:10Z",
+    "url": "https://github.com/danbri/factoidal-builds/releases/tag/build-7e814731cd8b-foafnaut-linux-x86_64"
+   },
+   "foafnaut-web": {
+    "tag": "build-82b74d3a5f0d-foafnaut-web",
+    "published_at": "2026-12-09T01:23:46Z",
+    "url": "https://github.com/danbri/factoidal-builds/releases/tag/build-82b74d3a5f0d-foafnaut-web",
+    "note": "of core 82b74d3a5f0d, not of this commit: the Wasm module is loaded, not used, by a native run"
+   }
+  },
+  "candidate_chosen_utc": "2026-12-18T23:03:06Z",
+  "candidate_why": "newest commit with complete releases; a build running for 11 min would not end within the slack",
+  "script_engine": "bubblepop",
+  "kind": "full",
+  "wpt_commit": "e9f50adacfbc3b99dd61ab5dd68a714e529db7ba",
+  "wpt_aligned": true,
+  "repeat_of": "",
+  "snapshot_branch": "",
+  "snapshot_note": "no snapshot: the secret CORE_SNAPSHOT_TOKEN (contents: write on factoidal-core) is not set; the commit id pins the source",
+  "wpt": true,
+  "suites": false,
+  "platforms": [
+   "linux-x86_64"
+  ],
+  "shards_by_platform": {
+   "linux-x86_64": 12
+  },
+  "shards": 12
+ },
+ "inputs": {
+  "wpt_commit": "e9f50adacfbc3b99dd61ab5dd68a714e529db7ba",
+  "chrome_run": {
+   "id": 5161676807340032,
+   "browser_version": "159.0.8154.107",
+   "os_name": "linux",
+   "os_version": "22.04",
+   "time_start": "2026-12-17T05:53:59.37Z",
+   "results_url": "https://storage.googleapis.com/wptd/e9f50adacfbc3b99dd61ab5dd68a714e529db7ba/chrome-159.0.8154.107-linux-22.04-95b3eaaae1-summary_v2.json.gz"
+  },
+  "names": 96110,
+  "denominator": 2284166,
+  "denominator_encoding": 1152466,
+  "full_list_sha256": "2b1d5f623fcf0ac831b511cd6d68ec4396600c24819c84f736b68a73d179fb9f",
+  "chrome_json_sha256": "45577416113b4f0cae680356408f44a192e9cc73b050ae59a32d058b34614e4d"
+ },
+ "validity": {
+  "valid": false,
+  "reasons": [
+   "partial run: 1 of 12 shards gave results, 8009 of 96110 names; shards missing: [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11]",
+   "shards 0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11 missing: WPT tree: exit 1: Traceback (most recent call last):",
+   "88101 of 96110 names not run"
+  ],
+  "rules": "The rules for a full WPT run to count as a score. Returns the reasons it does not.",
+  "server_failure_limit": 0.005,
+  "probe_failure_limit": 3
+ },
+ "server_failures_first_pass": 0,
+ "shards_missing_reasons": {
+  "0": "WPT tree: exit 1: Traceback (most recent call last):",
+  "1": "WPT tree: exit 1: Traceback (most recent call last):",
+  "2": "WPT tree: exit 1: Traceback (most recent call last):",
+  "3": "WPT tree: exit 1: Traceback (most recent call last):",
+  "4": "WPT tree: exit 1: Traceback (most recent call last):",
+  "5": "WPT tree: exit 1: Traceback (most recent call last):",
+  "6": "WPT tree: exit 1: Traceback (most recent call last):",
+  "7": "WPT tree: exit 1: Traceback (most recent call last):",
+  "9": "WPT tree: exit 1: Traceback (most recent call last):",
+  "10": "WPT tree: exit 1: Traceback (most recent call last):",
+  "11": "WPT tree: exit 1: Traceback (most recent call last):"
+ },
+ "shard_table": [
+  {
+   "index": 0,
+   "status": "no-results",
+   "names_planned": 8010,
+   "names_run": 0,
+   "tool_exit": null,
+   "started_utc": "2026-12-18T23:08:59Z",
+   "finished_utc": "2026-12-18T23:09:21Z",
+   "wall_seconds": 22,
+   "runner": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "cpus": 4,
+    "image_version": "20261214.36.1"
+   },
+   "start_check_tries": 0,
+   "cause": "WPT tree: exit 1: Traceback (most recent call last):",
+   "log_excerpt": "Traceback (most recent call last):\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 815, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 811, in main\n    {\"sample\": cmd_sample, \"sparse\": cmd_sparse, \"tree\": cmd_tree, \"serve\": cmd_serve, \"run\": cmd_run, \"score\": cmd_score}[a.cmd](a)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 682, in cmd_tree\n    stream(lambda path: \"/\" not in path or path in files or path.startswith(tuple(prefixes)) or os.path.dirname(path) in dirs)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 669, in stream\n    with urllib.request.urlopen(url) as r, tarfile.open(fileobj=r, mode=\"r|gz\") as tf:\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 189, in urlopen\n    return opener.open(url, data, timeout)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 495, in open\n    response = meth(req, response)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 604, in http_response\n    response = self.parent.error(\n        'http', request, response, code, msg, hdrs)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 533, in error\n    return self._call_chain(*args)\n           ~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 466, in _call_chain\n    result = func(*args)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 613, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "index": 1,
+   "status": "no-results",
+   "names_planned": 8010,
+   "names_run": 0,
+   "tool_exit": null,
+   "started_utc": "2026-12-18T23:04:07Z",
+   "finished_utc": "2026-12-18T23:04:34Z",
+   "wall_seconds": 26,
+   "runner": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "cpus": 4,
+    "image_version": "20261214.36.1"
+   },
+   "start_check_tries": 0,
+   "cause": "WPT tree: exit 1: Traceback (most recent call last):",
+   "log_excerpt": "Traceback (most recent call last):\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 815, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 811, in main\n    {\"sample\": cmd_sample, \"sparse\": cmd_sparse, \"tree\": cmd_tree, \"serve\": cmd_serve, \"run\": cmd_run, \"score\": cmd_score}[a.cmd](a)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 682, in cmd_tree\n    stream(lambda path: \"/\" not in path or path in files or path.startswith(tuple(prefixes)) or os.path.dirname(path) in dirs)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 669, in stream\n    with urllib.request.urlopen(url) as r, tarfile.open(fileobj=r, mode=\"r|gz\") as tf:\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 189, in urlopen\n    return opener.open(url, data, timeout)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 495, in open\n    response = meth(req, response)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 604, in http_response\n    response = self.parent.error(\n        'http', request, response, code, msg, hdrs)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 533, in error\n    return self._call_chain(*args)\n           ~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 466, in _call_chain\n    result = func(*args)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 613, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "index": 2,
+   "status": "no-results",
+   "names_planned": 8009,
+   "names_run": 0,
+   "tool_exit": null,
+   "started_utc": "2026-12-18T23:03:42Z",
+   "finished_utc": "2026-12-18T23:04:05Z",
+   "wall_seconds": 23,
+   "runner": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "cpus": 4,
+    "image_version": "20261214.36.1"
+   },
+   "start_check_tries": 0,
+   "cause": "WPT tree: exit 1: Traceback (most recent call last):",
+   "log_excerpt": "Traceback (most recent call last):\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 815, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 811, in main\n    {\"sample\": cmd_sample, \"sparse\": cmd_sparse, \"tree\": cmd_tree, \"serve\": cmd_serve, \"run\": cmd_run, \"score\": cmd_score}[a.cmd](a)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 682, in cmd_tree\n    stream(lambda path: \"/\" not in path or path in files or path.startswith(tuple(prefixes)) or os.path.dirname(path) in dirs)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 669, in stream\n    with urllib.request.urlopen(url) as r, tarfile.open(fileobj=r, mode=\"r|gz\") as tf:\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 189, in urlopen\n    return opener.open(url, data, timeout)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 495, in open\n    response = meth(req, response)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 604, in http_response\n    response = self.parent.error(\n        'http', request, response, code, msg, hdrs)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 533, in error\n    return self._call_chain(*args)\n           ~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 466, in _call_chain\n    result = func(*args)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 613, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "index": 3,
+   "status": "no-results",
+   "names_planned": 8009,
+   "names_run": 0,
+   "tool_exit": null,
+   "started_utc": "2026-12-18T23:03:40Z",
+   "finished_utc": "2026-12-18T23:04:03Z",
+   "wall_seconds": 23,
+   "runner": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "cpus": 4,
+    "image_version": "20261214.36.1"
+   },
+   "start_check_tries": 0,
+   "cause": "WPT tree: exit 1: Traceback (most recent call last):",
+   "log_excerpt": "Traceback (most recent call last):\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 815, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 811, in main\n    {\"sample\": cmd_sample, \"sparse\": cmd_sparse, \"tree\": cmd_tree, \"serve\": cmd_serve, \"run\": cmd_run, \"score\": cmd_score}[a.cmd](a)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 682, in cmd_tree\n    stream(lambda path: \"/\" not in path or path in files or path.startswith(tuple(prefixes)) or os.path.dirname(path) in dirs)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 669, in stream\n    with urllib.request.urlopen(url) as r, tarfile.open(fileobj=r, mode=\"r|gz\") as tf:\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 189, in urlopen\n    return opener.open(url, data, timeout)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 495, in open\n    response = meth(req, response)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 604, in http_response\n    response = self.parent.error(\n        'http', request, response, code, msg, hdrs)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 533, in error\n    return self._call_chain(*args)\n           ~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 466, in _call_chain\n    result = func(*args)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 613, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "index": 4,
+   "status": "no-results",
+   "names_planned": 8009,
+   "names_run": 0,
+   "tool_exit": null,
+   "started_utc": "2026-12-18T23:03:45Z",
+   "finished_utc": "2026-12-18T23:19:10Z",
+   "wall_seconds": 925,
+   "runner": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "cpus": 4,
+    "image_version": "20261214.36.1"
+   },
+   "start_check_tries": 0,
+   "cause": "WPT tree: exit 1: Traceback (most recent call last):",
+   "log_excerpt": "Traceback (most recent call last):\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 815, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 811, in main\n    {\"sample\": cmd_sample, \"sparse\": cmd_sparse, \"tree\": cmd_tree, \"serve\": cmd_serve, \"run\": cmd_run, \"score\": cmd_score}[a.cmd](a)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 682, in cmd_tree\n    stream(lambda path: \"/\" not in path or path in files or path.startswith(tuple(prefixes)) or os.path.dirname(path) in dirs)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 669, in stream\n    with urllib.request.urlopen(url) as r, tarfile.open(fileobj=r, mode=\"r|gz\") as tf:\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 189, in urlopen\n    return opener.open(url, data, timeout)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 495, in open\n    response = meth(req, response)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 604, in http_response\n    response = self.parent.error(\n        'http', request, response, code, msg, hdrs)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 533, in error\n    return self._call_chain(*args)\n           ~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 466, in _call_chain\n    result = func(*args)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 613, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "index": 5,
+   "status": "no-results",
+   "names_planned": 8009,
+   "names_run": 0,
+   "tool_exit": null,
+   "started_utc": "2026-12-18T23:03:48Z",
+   "finished_utc": "2026-12-18T23:04:10Z",
+   "wall_seconds": 22,
+   "runner": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "cpus": 4,
+    "image_version": "20261214.36.1"
+   },
+   "start_check_tries": 0,
+   "cause": "WPT tree: exit 1: Traceback (most recent call last):",
+   "log_excerpt": "Traceback (most recent call last):\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 815, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 811, in main\n    {\"sample\": cmd_sample, \"sparse\": cmd_sparse, \"tree\": cmd_tree, \"serve\": cmd_serve, \"run\": cmd_run, \"score\": cmd_score}[a.cmd](a)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 682, in cmd_tree\n    stream(lambda path: \"/\" not in path or path in files or path.startswith(tuple(prefixes)) or os.path.dirname(path) in dirs)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 669, in stream\n    with urllib.request.urlopen(url) as r, tarfile.open(fileobj=r, mode=\"r|gz\") as tf:\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 189, in urlopen\n    return opener.open(url, data, timeout)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 495, in open\n    response = meth(req, response)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 604, in http_response\n    response = self.parent.error(\n        'http', request, response, code, msg, hdrs)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 533, in error\n    return self._call_chain(*args)\n           ~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 466, in _call_chain\n    result = func(*args)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 613, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "index": 6,
+   "status": "no-results",
+   "names_planned": 8009,
+   "names_run": 0,
+   "tool_exit": null,
+   "started_utc": "2026-12-18T23:04:08Z",
+   "finished_utc": "2026-12-18T23:04:36Z",
+   "wall_seconds": 28,
+   "runner": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "cpus": 4,
+    "image_version": "20261214.36.1"
+   },
+   "start_check_tries": 0,
+   "cause": "WPT tree: exit 1: Traceback (most recent call last):",
+   "log_excerpt": "Traceback (most recent call last):\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 815, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 811, in main\n    {\"sample\": cmd_sample, \"sparse\": cmd_sparse, \"tree\": cmd_tree, \"serve\": cmd_serve, \"run\": cmd_run, \"score\": cmd_score}[a.cmd](a)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 682, in cmd_tree\n    stream(lambda path: \"/\" not in path or path in files or path.startswith(tuple(prefixes)) or os.path.dirname(path) in dirs)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 669, in stream\n    with urllib.request.urlopen(url) as r, tarfile.open(fileobj=r, mode=\"r|gz\") as tf:\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 189, in urlopen\n    return opener.open(url, data, timeout)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 495, in open\n    response = meth(req, response)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 604, in http_response\n    response = self.parent.error(\n        'http', request, response, code, msg, hdrs)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 533, in error\n    return self._call_chain(*args)\n           ~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 466, in _call_chain\n    result = func(*args)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 613, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "index": 7,
+   "status": "no-results",
+   "names_planned": 8009,
+   "names_run": 0,
+   "tool_exit": null,
+   "started_utc": "2026-12-18T23:03:47Z",
+   "finished_utc": "2026-12-18T23:04:30Z",
+   "wall_seconds": 43,
+   "runner": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "cpus": 4,
+    "image_version": "20261214.36.1"
+   },
+   "start_check_tries": 0,
+   "cause": "WPT tree: exit 1: Traceback (most recent call last):",
+   "log_excerpt": "Traceback (most recent call last):\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 815, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 811, in main\n    {\"sample\": cmd_sample, \"sparse\": cmd_sparse, \"tree\": cmd_tree, \"serve\": cmd_serve, \"run\": cmd_run, \"score\": cmd_score}[a.cmd](a)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 682, in cmd_tree\n    stream(lambda path: \"/\" not in path or path in files or path.startswith(tuple(prefixes)) or os.path.dirname(path) in dirs)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 669, in stream\n    with urllib.request.urlopen(url) as r, tarfile.open(fileobj=r, mode=\"r|gz\") as tf:\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 189, in urlopen\n    return opener.open(url, data, timeout)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 495, in open\n    response = meth(req, response)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 604, in http_response\n    response = self.parent.error(\n        'http', request, response, code, msg, hdrs)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 533, in error\n    return self._call_chain(*args)\n           ~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 466, in _call_chain\n    result = func(*args)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 613, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "index": 8,
+   "status": "complete",
+   "names_planned": 8009,
+   "names_run": 8009,
+   "tool_exit": 0,
+   "started_utc": "2026-12-18T23:03:55Z",
+   "finished_utc": "2026-12-18T23:47:05Z",
+   "wall_seconds": 2590,
+   "runner": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "cpus": 4,
+    "image_version": "20261214.36.1"
+   },
+   "start_check_tries": 1,
+   "cause": "",
+   "log_excerpt": ""
+  },
+  {
+   "index": 9,
+   "status": "no-results",
+   "names_planned": 8009,
+   "names_run": 0,
+   "tool_exit": null,
+   "started_utc": "2026-12-18T23:03:48Z",
+   "finished_utc": "2026-12-18T23:04:45Z",
+   "wall_seconds": 57,
+   "runner": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "cpus": 4,
+    "image_version": "20261214.36.1"
+   },
+   "start_check_tries": 0,
+   "cause": "WPT tree: exit 1: Traceback (most recent call last):",
+   "log_excerpt": "634 more files the pages load\nTraceback (most recent call last):\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 815, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 811, in main\n    {\"sample\": cmd_sample, \"sparse\": cmd_sparse, \"tree\": cmd_tree, \"serve\": cmd_serve, \"run\": cmd_run, \"score\": cmd_score}[a.cmd](a)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 694, in cmd_tree\n    stream(lambda path: path in missing)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 669, in stream\n    with urllib.request.urlopen(url) as r, tarfile.open(fileobj=r, mode=\"r|gz\") as tf:\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 189, in urlopen\n    return opener.open(url, data, timeout)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 495, in open\n    response = meth(req, response)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 604, in http_response\n    response = self.parent.error(\n        'http', request, response, code, msg, hdrs)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 533, in error\n    return self._call_chain(*args)\n           ~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 466, in _call_chain\n    result = func(*args)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 613, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "index": 10,
+   "status": "no-results",
+   "names_planned": 8009,
+   "names_run": 0,
+   "tool_exit": null,
+   "started_utc": "2026-12-18T23:03:46Z",
+   "finished_utc": "2026-12-18T23:04:09Z",
+   "wall_seconds": 23,
+   "runner": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "cpus": 4,
+    "image_version": "20261214.36.1"
+   },
+   "start_check_tries": 0,
+   "cause": "WPT tree: exit 1: Traceback (most recent call last):",
+   "log_excerpt": "Traceback (most recent call last):\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 815, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 811, in main\n    {\"sample\": cmd_sample, \"sparse\": cmd_sparse, \"tree\": cmd_tree, \"serve\": cmd_serve, \"run\": cmd_run, \"score\": cmd_score}[a.cmd](a)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 682, in cmd_tree\n    stream(lambda path: \"/\" not in path or path in files or path.startswith(tuple(prefixes)) or os.path.dirname(path) in dirs)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 669, in stream\n    with urllib.request.urlopen(url) as r, tarfile.open(fileobj=r, mode=\"r|gz\") as tf:\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 189, in urlopen\n    return opener.open(url, data, timeout)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 495, in open\n    response = meth(req, response)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 604, in http_response\n    response = self.parent.error(\n        'http', request, response, code, msg, hdrs)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 533, in error\n    return self._call_chain(*args)\n           ~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 466, in _call_chain\n    result = func(*args)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 613, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "index": 11,
+   "status": "no-results",
+   "names_planned": 8009,
+   "names_run": 0,
+   "tool_exit": null,
+   "started_utc": "2026-12-18T23:09:04Z",
+   "finished_utc": "2026-12-18T23:09:42Z",
+   "wall_seconds": 39,
+   "runner": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "cpus": 4,
+    "image_version": "20261214.36.1"
+   },
+   "start_check_tries": 0,
+   "cause": "WPT tree: exit 1: Traceback (most recent call last):",
+   "log_excerpt": "Traceback (most recent call last):\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 815, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 811, in main\n    {\"sample\": cmd_sample, \"sparse\": cmd_sparse, \"tree\": cmd_tree, \"serve\": cmd_serve, \"run\": cmd_run, \"score\": cmd_score}[a.cmd](a)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 682, in cmd_tree\n    stream(lambda path: \"/\" not in path or path in files or path.startswith(tuple(prefixes)) or os.path.dirname(path) in dirs)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 669, in stream\n    with urllib.request.urlopen(url) as r, tarfile.open(fileobj=r, mode=\"r|gz\") as tf:\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 189, in urlopen\n    return opener.open(url, data, timeout)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 495, in open\n    response = meth(req, response)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 604, in http_response\n    response = self.parent.error(\n        'http', request, response, code, msg, hdrs)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 533, in error\n    return self._call_chain(*args)\n           ~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 466, in _call_chain\n    result = func(*args)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 613, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 429: Too Many Requests"
+  }
+ ],
+ "webdriver": {
+  "passed": 290,
+  "denominator": 10668,
+  "share_ex_webdriver_pct": "8.2678",
+  "endpoint_enabled": true
+ },
+ "completeness": "partial",
+ "totals": {
+  "namesInChrome": 96110,
+  "namesRun": 8009,
+  "namesMissing": 88101,
+  "passed": 188258,
+  "passedUncapped": 188269,
+  "reported": 198354,
+  "share": 0.08241870336919471,
+  "outcomes": {
+   "CRASH": 3,
+   "ERROR": 177,
+   "NO_RESULT": 4,
+   "OK": 7356,
+   "SKIP engine": 1,
+   "SKIP other": 141,
+   "STALL": 1,
+   "TIMEOUT": 325,
+   "undefined": 1
+  }
+ },
+ "shards": [
+  {
+   "index": 0,
+   "shards": 12,
+   "names": 8010,
+   "started_utc": "2026-12-18T23:08:59Z",
+   "runner": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "cpus": 4,
+    "python": "3.13.18",
+    "image_os": "ubuntu26",
+    "image_version": "20261214.36.1",
+    "runner_name": null,
+    "runner_environment": null,
+    "os_version": "7.0.0-1024-azure",
+    "memory_bytes": 16759398400,
+    "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+    "node": "v24.24.0",
+    "git": "git version 2.56.1"
+   },
+   "platform": "linux-x86_64",
+   "script_engine": "bubblepop",
+   "wpt_commit": "e9f50adacfbc3b99dd61ab5dd68a714e529db7ba",
+   "tool_commit": "7e814731cd8b4588322f1d1a0fb59ee5a2d82a11",
+   "tool_sha256": "29ede3cd7488f04a0090f895dd2987095e2ababa36f7a584b21c4c6cd10bdc93",
+   "release_sets": {
+    "foafnaut-linux-x86_64": {
+     "tag": "build-7e814731cd8b-foafnaut-linux-x86_64",
+     "tarball_sha256": "00044b9808e9e4226a317c066c65e9bfa23f31cd8694c9968daa4c9f7a3b2bb4",
+     "files": 6,
+     "build_info": {
+      "built_at": "2026-12-10T00:38:34Z",
+      "run_url": "https://github.com/danbri/factoidal-builds/actions/runs/48432503697",
+      "set": "foafnaut-linux-x86_64",
+      "source_commit": "7e814731cd8b4588322f1d1a0fb59ee5a2d82a11",
+      "source_ref": "main",
+      "source_repo": "danbri/factoidal-core",
+      "toolchains": {
+       "lean": "leanprover/lean4:v4.33.1",
+       "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+       "platform": "linux-x86_64",
+       "note": "built by foafnaut-linux.yml after build.yml; gates: the WPT start check below"
+      },
+      "library": {
+       "self_contained": true,
+       "needed": [
+        "ld-linux-x86-64.so.2",
+        "libc.so.6",
+        "libdl.so.2",
+        "libm.so.6",
+        "libpthread.so.0",
+        "librt.so.1"
+       ]
+      }
+     }
+    },
+    "foafnaut-web": {
+     "tag": "build-82b74d3a5f0d-foafnaut-web",
+     "tarball_sha256": "4eef4a8f6474d9f864584c27579d5682883ae749961e2fdd9238160eefb0a696",
+     "files": 21,
+     "build_info": {
+      "built_at": "2026-12-09T01:23:43Z",
+      "hygiene": {
+       "commit": "82b74d3a5f0d60a5a8ddf8e3e79355536dcda4cd",
+       "counts": {
+        "formal": {
+         "extern": 38,
+         "implemented_by": 0,
+         "modules": 646,
+         "opaque": 2,
+         "partial_def": 153,
+         "unsafe": 0
+        },
+        "lab": {
+         "extern": 0,
+         "implemented_by": 2,
+         "modules": 66,
+         "opaque": 1,
+         "partial_def": 1,
+         "unsafe": 2
+        }
+       },
+       "module": "labs/demos/foafnaut/LabHygiene.lean",
+       "theorem": "lab_ratchet"
+      },
+      "run_url": "https://github.com/danbri/factoidal-builds/actions/runs/48174664475",
+      "set": "foafnaut-web",
+      "source_commit": "82b74d3a5f0d60a5a8ddf8e3e79355536dcda4cd",
+      "source_ref": "main",
+      "source_repo": "danbri/factoidal-core",
+      "toolchains": {
+       "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+       "emscripten": "6.0.8",
+       "lean_build": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+      }
+     }
+    }
+   },
+   "engine_sha256": "17bf17c846ee167e4b015dc08064a52f71416bdd53dd54590f16153128b873ea",
+   "tree_seconds": 20,
+   "error": "WPT tree: exit 1: Traceback (most recent call last):",
+   "log_excerpt": "Traceback (most recent call last):\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 815, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 811, in main\n    {\"sample\": cmd_sample, \"sparse\": cmd_sparse, \"tree\": cmd_tree, \"serve\": cmd_serve, \"run\": cmd_run, \"score\": cmd_score}[a.cmd](a)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 682, in cmd_tree\n    stream(lambda path: \"/\" not in path or path in files or path.startswith(tuple(prefixes)) or os.path.dirname(path) in dirs)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 669, in stream\n    with urllib.request.urlopen(url) as r, tarfile.open(fileobj=r, mode=\"r|gz\") as tf:\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 189, in urlopen\n    return opener.open(url, data, timeout)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 495, in open\n    response = meth(req, response)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 604, in http_response\n    response = self.parent.error(\n        'http', request, response, code, msg, hdrs)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 533, in error\n    return self._call_chain(*args)\n           ~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 466, in _call_chain\n    result = func(*args)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 613, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 429: Too Many Requests",
+   "finished_utc": "2026-12-18T23:09:21Z",
+   "wall_seconds": 22,
+   "status": "no-results"
+  },
+  {
+   "index": 1,
+   "shards": 12,
+   "names": 8010,
+   "started_utc": "2026-12-18T23:04:07Z",
+   "runner": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "cpus": 4,
+    "python": "3.13.18",
+    "image_os": "ubuntu26",
+    "image_version": "20261214.36.1",
+    "runner_name": null,
+    "runner_environment": null,
+    "os_version": "7.0.0-1021-aws",
+    "memory_bytes": 16463364096,
+    "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+    "node": "v24.24.0",
+    "git": "git version 2.56.1"
+   },
+   "platform": "linux-x86_64",
+   "script_engine": "bubblepop",
+   "wpt_commit": "e9f50adacfbc3b99dd61ab5dd68a714e529db7ba",
+   "tool_commit": "7e814731cd8b4588322f1d1a0fb59ee5a2d82a11",
+   "tool_sha256": "29ede3cd7488f04a0090f895dd2987095e2ababa36f7a584b21c4c6cd10bdc93",
+   "release_sets": {
+    "foafnaut-linux-x86_64": {
+     "tag": "build-7e814731cd8b-foafnaut-linux-x86_64",
+     "tarball_sha256": "00044b9808e9e4226a317c066c65e9bfa23f31cd8694c9968daa4c9f7a3b2bb4",
+     "files": 6,
+     "build_info": {
+      "built_at": "2026-12-10T00:38:34Z",
+      "run_url": "https://github.com/danbri/factoidal-builds/actions/runs/48432503697",
+      "set": "foafnaut-linux-x86_64",
+      "source_commit": "7e814731cd8b4588322f1d1a0fb59ee5a2d82a11",
+      "source_ref": "main",
+      "source_repo": "danbri/factoidal-core",
+      "toolchains": {
+       "lean": "leanprover/lean4:v4.33.1",
+       "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+       "platform": "linux-x86_64",
+       "note": "built by foafnaut-linux.yml after build.yml; gates: the WPT start check below"
+      },
+      "library": {
+       "self_contained": true,
+       "needed": [
+        "ld-linux-x86-64.so.2",
+        "libc.so.6",
+        "libdl.so.2",
+        "libm.so.6",
+        "libpthread.so.0",
+        "librt.so.1"
+       ]
+      }
+     }
+    },
+    "foafnaut-web": {
+     "tag": "build-82b74d3a5f0d-foafnaut-web",
+     "tarball_sha256": "4eef4a8f6474d9f864584c27579d5682883ae749961e2fdd9238160eefb0a696",
+     "files": 21,
+     "build_info": {
+      "built_at": "2026-12-09T01:23:43Z",
+      "hygiene": {
+       "commit": "82b74d3a5f0d60a5a8ddf8e3e79355536dcda4cd",
+       "counts": {
+        "formal": {
+         "extern": 38,
+         "implemented_by": 0,
+         "modules": 646,
+         "opaque": 2,
+         "partial_def": 153,
+         "unsafe": 0
+        },
+        "lab": {
+         "extern": 0,
+         "implemented_by": 2,
+         "modules": 66,
+         "opaque": 1,
+         "partial_def": 1,
+         "unsafe": 2
+        }
+       },
+       "module": "labs/demos/foafnaut/LabHygiene.lean",
+       "theorem": "lab_ratchet"
+      },
+      "run_url": "https://github.com/danbri/factoidal-builds/actions/runs/48174664475",
+      "set": "foafnaut-web",
+      "source_commit": "82b74d3a5f0d60a5a8ddf8e3e79355536dcda4cd",
+      "source_ref": "main",
+      "source_repo": "danbri/factoidal-core",
+      "toolchains": {
+       "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+       "emscripten": "6.0.8",
+       "lean_build": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+      }
+     }
+    }
+   },
+   "engine_sha256": "17bf17c846ee167e4b015dc08064a52f71416bdd53dd54590f16153128b873ea",
+   "tree_seconds": 22,
+   "error": "WPT tree: exit 1: Traceback (most recent call last):",
+   "log_excerpt": "Traceback (most recent call last):\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 815, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 811, in main\n    {\"sample\": cmd_sample, \"sparse\": cmd_sparse, \"tree\": cmd_tree, \"serve\": cmd_serve, \"run\": cmd_run, \"score\": cmd_score}[a.cmd](a)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 682, in cmd_tree\n    stream(lambda path: \"/\" not in path or path in files or path.startswith(tuple(prefixes)) or os.path.dirname(path) in dirs)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 669, in stream\n    with urllib.request.urlopen(url) as r, tarfile.open(fileobj=r, mode=\"r|gz\") as tf:\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 189, in urlopen\n    return opener.open(url, data, timeout)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 495, in open\n    response = meth(req, response)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 604, in http_response\n    response = self.parent.error(\n        'http', request, response, code, msg, hdrs)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 533, in error\n    return self._call_chain(*args)\n           ~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 466, in _call_chain\n    result = func(*args)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 613, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 429: Too Many Requests",
+   "finished_utc": "2026-12-18T23:04:34Z",
+   "wall_seconds": 26,
+   "status": "no-results"
+  },
+  {
+   "index": 2,
+   "shards": 12,
+   "names": 8009,
+   "started_utc": "2026-12-18T23:03:42Z",
+   "runner": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "cpus": 4,
+    "python": "3.13.18",
+    "image_os": "ubuntu26",
+    "image_version": "20261214.36.1",
+    "runner_name": null,
+    "runner_environment": null,
+    "os_version": "7.0.0-1024-azure",
+    "memory_bytes": 16759398400,
+    "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+    "node": "v24.24.0",
+    "git": "git version 2.56.1"
+   },
+   "platform": "linux-x86_64",
+   "script_engine": "bubblepop",
+   "wpt_commit": "e9f50adacfbc3b99dd61ab5dd68a714e529db7ba",
+   "tool_commit": "7e814731cd8b4588322f1d1a0fb59ee5a2d82a11",
+   "tool_sha256": "29ede3cd7488f04a0090f895dd2987095e2ababa36f7a584b21c4c6cd10bdc93",
+   "release_sets": {
+    "foafnaut-linux-x86_64": {
+     "tag": "build-7e814731cd8b-foafnaut-linux-x86_64",
+     "tarball_sha256": "00044b9808e9e4226a317c066c65e9bfa23f31cd8694c9968daa4c9f7a3b2bb4",
+     "files": 6,
+     "build_info": {
+      "built_at": "2026-12-10T00:38:34Z",
+      "run_url": "https://github.com/danbri/factoidal-builds/actions/runs/48432503697",
+      "set": "foafnaut-linux-x86_64",
+      "source_commit": "7e814731cd8b4588322f1d1a0fb59ee5a2d82a11",
+      "source_ref": "main",
+      "source_repo": "danbri/factoidal-core",
+      "toolchains": {
+       "lean": "leanprover/lean4:v4.33.1",
+       "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+       "platform": "linux-x86_64",
+       "note": "built by foafnaut-linux.yml after build.yml; gates: the WPT start check below"
+      },
+      "library": {
+       "self_contained": true,
+       "needed": [
+        "ld-linux-x86-64.so.2",
+        "libc.so.6",
+        "libdl.so.2",
+        "libm.so.6",
+        "libpthread.so.0",
+        "librt.so.1"
+       ]
+      }
+     }
+    },
+    "foafnaut-web": {
+     "tag": "build-82b74d3a5f0d-foafnaut-web",
+     "tarball_sha256": "4eef4a8f6474d9f864584c27579d5682883ae749961e2fdd9238160eefb0a696",
+     "files": 21,
+     "build_info": {
+      "built_at": "2026-12-09T01:23:43Z",
+      "hygiene": {
+       "commit": "82b74d3a5f0d60a5a8ddf8e3e79355536dcda4cd",
+       "counts": {
+        "formal": {
+         "extern": 38,
+         "implemented_by": 0,
+         "modules": 646,
+         "opaque": 2,
+         "partial_def": 153,
+         "unsafe": 0
+        },
+        "lab": {
+         "extern": 0,
+         "implemented_by": 2,
+         "modules": 66,
+         "opaque": 1,
+         "partial_def": 1,
+         "unsafe": 2
+        }
+       },
+       "module": "labs/demos/foafnaut/LabHygiene.lean",
+       "theorem": "lab_ratchet"
+      },
+      "run_url": "https://github.com/danbri/factoidal-builds/actions/runs/48174664475",
+      "set": "foafnaut-web",
+      "source_commit": "82b74d3a5f0d60a5a8ddf8e3e79355536dcda4cd",
+      "source_ref": "main",
+      "source_repo": "danbri/factoidal-core",
+      "toolchains": {
+       "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+       "emscripten": "6.0.8",
+       "lean_build": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+      }
+     }
+    }
+   },
+   "engine_sha256": "17bf17c846ee167e4b015dc08064a52f71416bdd53dd54590f16153128b873ea",
+   "tree_seconds": 20,
+   "error": "WPT tree: exit 1: Traceback (most recent call last):",
+   "log_excerpt": "Traceback (most recent call last):\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 815, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 811, in main\n    {\"sample\": cmd_sample, \"sparse\": cmd_sparse, \"tree\": cmd_tree, \"serve\": cmd_serve, \"run\": cmd_run, \"score\": cmd_score}[a.cmd](a)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 682, in cmd_tree\n    stream(lambda path: \"/\" not in path or path in files or path.startswith(tuple(prefixes)) or os.path.dirname(path) in dirs)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 669, in stream\n    with urllib.request.urlopen(url) as r, tarfile.open(fileobj=r, mode=\"r|gz\") as tf:\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 189, in urlopen\n    return opener.open(url, data, timeout)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 495, in open\n    response = meth(req, response)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 604, in http_response\n    response = self.parent.error(\n        'http', request, response, code, msg, hdrs)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 533, in error\n    return self._call_chain(*args)\n           ~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 466, in _call_chain\n    result = func(*args)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 613, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 429: Too Many Requests",
+   "finished_utc": "2026-12-18T23:04:05Z",
+   "wall_seconds": 23,
+   "status": "no-results"
+  },
+  {
+   "index": 3,
+   "shards": 12,
+   "names": 8009,
+   "started_utc": "2026-12-18T23:03:40Z",
+   "runner": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "cpus": 4,
+    "python": "3.13.18",
+    "image_os": "ubuntu26",
+    "image_version": "20261214.36.1",
+    "runner_name": null,
+    "runner_environment": null,
+    "os_version": "7.0.0-1024-azure",
+    "memory_bytes": 16759398400,
+    "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+    "node": "v24.24.0",
+    "git": "git version 2.56.1"
+   },
+   "platform": "linux-x86_64",
+   "script_engine": "bubblepop",
+   "wpt_commit": "e9f50adacfbc3b99dd61ab5dd68a714e529db7ba",
+   "tool_commit": "7e814731cd8b4588322f1d1a0fb59ee5a2d82a11",
+   "tool_sha256": "29ede3cd7488f04a0090f895dd2987095e2ababa36f7a584b21c4c6cd10bdc93",
+   "release_sets": {
+    "foafnaut-linux-x86_64": {
+     "tag": "build-7e814731cd8b-foafnaut-linux-x86_64",
+     "tarball_sha256": "00044b9808e9e4226a317c066c65e9bfa23f31cd8694c9968daa4c9f7a3b2bb4",
+     "files": 6,
+     "build_info": {
+      "built_at": "2026-12-10T00:38:34Z",
+      "run_url": "https://github.com/danbri/factoidal-builds/actions/runs/48432503697",
+      "set": "foafnaut-linux-x86_64",
+      "source_commit": "7e814731cd8b4588322f1d1a0fb59ee5a2d82a11",
+      "source_ref": "main",
+      "source_repo": "danbri/factoidal-core",
+      "toolchains": {
+       "lean": "leanprover/lean4:v4.33.1",
+       "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+       "platform": "linux-x86_64",
+       "note": "built by foafnaut-linux.yml after build.yml; gates: the WPT start check below"
+      },
+      "library": {
+       "self_contained": true,
+       "needed": [
+        "ld-linux-x86-64.so.2",
+        "libc.so.6",
+        "libdl.so.2",
+        "libm.so.6",
+        "libpthread.so.0",
+        "librt.so.1"
+       ]
+      }
+     }
+    },
+    "foafnaut-web": {
+     "tag": "build-82b74d3a5f0d-foafnaut-web",
+     "tarball_sha256": "4eef4a8f6474d9f864584c27579d5682883ae749961e2fdd9238160eefb0a696",
+     "files": 21,
+     "build_info": {
+      "built_at": "2026-12-09T01:23:43Z",
+      "hygiene": {
+       "commit": "82b74d3a5f0d60a5a8ddf8e3e79355536dcda4cd",
+       "counts": {
+        "formal": {
+         "extern": 38,
+         "implemented_by": 0,
+         "modules": 646,
+         "opaque": 2,
+         "partial_def": 153,
+         "unsafe": 0
+        },
+        "lab": {
+         "extern": 0,
+         "implemented_by": 2,
+         "modules": 66,
+         "opaque": 1,
+         "partial_def": 1,
+         "unsafe": 2
+        }
+       },
+       "module": "labs/demos/foafnaut/LabHygiene.lean",
+       "theorem": "lab_ratchet"
+      },
+      "run_url": "https://github.com/danbri/factoidal-builds/actions/runs/48174664475",
+      "set": "foafnaut-web",
+      "source_commit": "82b74d3a5f0d60a5a8ddf8e3e79355536dcda4cd",
+      "source_ref": "main",
+      "source_repo": "danbri/factoidal-core",
+      "toolchains": {
+       "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+       "emscripten": "6.0.8",
+       "lean_build": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+      }
+     }
+    }
+   },
+   "engine_sha256": "17bf17c846ee167e4b015dc08064a52f71416bdd53dd54590f16153128b873ea",
+   "tree_seconds": 20,
+   "error": "WPT tree: exit 1: Traceback (most recent call last):",
+   "log_excerpt": "Traceback (most recent call last):\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 815, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 811, in main\n    {\"sample\": cmd_sample, \"sparse\": cmd_sparse, \"tree\": cmd_tree, \"serve\": cmd_serve, \"run\": cmd_run, \"score\": cmd_score}[a.cmd](a)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 682, in cmd_tree\n    stream(lambda path: \"/\" not in path or path in files or path.startswith(tuple(prefixes)) or os.path.dirname(path) in dirs)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 669, in stream\n    with urllib.request.urlopen(url) as r, tarfile.open(fileobj=r, mode=\"r|gz\") as tf:\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 189, in urlopen\n    return opener.open(url, data, timeout)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 495, in open\n    response = meth(req, response)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 604, in http_response\n    response = self.parent.error(\n        'http', request, response, code, msg, hdrs)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 533, in error\n    return self._call_chain(*args)\n           ~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 466, in _call_chain\n    result = func(*args)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 613, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 429: Too Many Requests",
+   "finished_utc": "2026-12-18T23:04:03Z",
+   "wall_seconds": 23,
+   "status": "no-results"
+  },
+  {
+   "index": 4,
+   "shards": 12,
+   "names": 8009,
+   "started_utc": "2026-12-18T23:03:45Z",
+   "runner": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "cpus": 4,
+    "python": "3.13.18",
+    "image_os": "ubuntu26",
+    "image_version": "20261214.36.1",
+    "runner_name": null,
+    "runner_environment": null,
+    "os_version": "7.0.0-1024-azure",
+    "memory_bytes": 16759398400,
+    "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+    "node": "v24.24.0",
+    "git": "git version 2.56.1"
+   },
+   "platform": "linux-x86_64",
+   "script_engine": "bubblepop",
+   "wpt_commit": "e9f50adacfbc3b99dd61ab5dd68a714e529db7ba",
+   "tool_commit": "7e814731cd8b4588322f1d1a0fb59ee5a2d82a11",
+   "tool_sha256": "29ede3cd7488f04a0090f895dd2987095e2ababa36f7a584b21c4c6cd10bdc93",
+   "release_sets": {
+    "foafnaut-linux-x86_64": {
+     "tag": "build-7e814731cd8b-foafnaut-linux-x86_64",
+     "tarball_sha256": "00044b9808e9e4226a317c066c65e9bfa23f31cd8694c9968daa4c9f7a3b2bb4",
+     "files": 6,
+     "build_info": {
+      "built_at": "2026-12-10T00:38:34Z",
+      "run_url": "https://github.com/danbri/factoidal-builds/actions/runs/48432503697",
+      "set": "foafnaut-linux-x86_64",
+      "source_commit": "7e814731cd8b4588322f1d1a0fb59ee5a2d82a11",
+      "source_ref": "main",
+      "source_repo": "danbri/factoidal-core",
+      "toolchains": {
+       "lean": "leanprover/lean4:v4.33.1",
+       "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+       "platform": "linux-x86_64",
+       "note": "built by foafnaut-linux.yml after build.yml; gates: the WPT start check below"
+      },
+      "library": {
+       "self_contained": true,
+       "needed": [
+        "ld-linux-x86-64.so.2",
+        "libc.so.6",
+        "libdl.so.2",
+        "libm.so.6",
+        "libpthread.so.0",
+        "librt.so.1"
+       ]
+      }
+     }
+    },
+    "foafnaut-web": {
+     "tag": "build-82b74d3a5f0d-foafnaut-web",
+     "tarball_sha256": "4eef4a8f6474d9f864584c27579d5682883ae749961e2fdd9238160eefb0a696",
+     "files": 21,
+     "build_info": {
+      "built_at": "2026-12-09T01:23:43Z",
+      "hygiene": {
+       "commit": "82b74d3a5f0d60a5a8ddf8e3e79355536dcda4cd",
+       "counts": {
+        "formal": {
+         "extern": 38,
+         "implemented_by": 0,
+         "modules": 646,
+         "opaque": 2,
+         "partial_def": 153,
+         "unsafe": 0
+        },
+        "lab": {
+         "extern": 0,
+         "implemented_by": 2,
+         "modules": 66,
+         "opaque": 1,
+         "partial_def": 1,
+         "unsafe": 2
+        }
+       },
+       "module": "labs/demos/foafnaut/LabHygiene.lean",
+       "theorem": "lab_ratchet"
+      },
+      "run_url": "https://github.com/danbri/factoidal-builds/actions/runs/48174664475",
+      "set": "foafnaut-web",
+      "source_commit": "82b74d3a5f0d60a5a8ddf8e3e79355536dcda4cd",
+      "source_ref": "main",
+      "source_repo": "danbri/factoidal-core",
+      "toolchains": {
+       "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+       "emscripten": "6.0.8",
+       "lean_build": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+      }
+     }
+    }
+   },
+   "engine_sha256": "17bf17c846ee167e4b015dc08064a52f71416bdd53dd54590f16153128b873ea",
+   "tree_seconds": 20,
+   "error": "WPT tree: exit 1: Traceback (most recent call last):",
+   "log_excerpt": "Traceback (most recent call last):\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 815, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 811, in main\n    {\"sample\": cmd_sample, \"sparse\": cmd_sparse, \"tree\": cmd_tree, \"serve\": cmd_serve, \"run\": cmd_run, \"score\": cmd_score}[a.cmd](a)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 682, in cmd_tree\n    stream(lambda path: \"/\" not in path or path in files or path.startswith(tuple(prefixes)) or os.path.dirname(path) in dirs)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 669, in stream\n    with urllib.request.urlopen(url) as r, tarfile.open(fileobj=r, mode=\"r|gz\") as tf:\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 189, in urlopen\n    return opener.open(url, data, timeout)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 495, in open\n    response = meth(req, response)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 604, in http_response\n    response = self.parent.error(\n        'http', request, response, code, msg, hdrs)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 533, in error\n    return self._call_chain(*args)\n           ~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 466, in _call_chain\n    result = func(*args)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 613, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 429: Too Many Requests",
+   "finished_utc": "2026-12-18T23:19:10Z",
+   "wall_seconds": 925,
+   "status": "no-results"
+  },
+  {
+   "index": 5,
+   "shards": 12,
+   "names": 8009,
+   "started_utc": "2026-12-18T23:03:48Z",
+   "runner": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "cpus": 4,
+    "python": "3.13.18",
+    "image_os": "ubuntu26",
+    "image_version": "20261214.36.1",
+    "runner_name": null,
+    "runner_environment": null,
+    "os_version": "7.0.0-1024-azure",
+    "memory_bytes": 16759402496,
+    "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+    "node": "v24.24.0",
+    "git": "git version 2.56.1"
+   },
+   "platform": "linux-x86_64",
+   "script_engine": "bubblepop",
+   "wpt_commit": "e9f50adacfbc3b99dd61ab5dd68a714e529db7ba",
+   "tool_commit": "7e814731cd8b4588322f1d1a0fb59ee5a2d82a11",
+   "tool_sha256": "29ede3cd7488f04a0090f895dd2987095e2ababa36f7a584b21c4c6cd10bdc93",
+   "release_sets": {
+    "foafnaut-linux-x86_64": {
+     "tag": "build-7e814731cd8b-foafnaut-linux-x86_64",
+     "tarball_sha256": "00044b9808e9e4226a317c066c65e9bfa23f31cd8694c9968daa4c9f7a3b2bb4",
+     "files": 6,
+     "build_info": {
+      "built_at": "2026-12-10T00:38:34Z",
+      "run_url": "https://github.com/danbri/factoidal-builds/actions/runs/48432503697",
+      "set": "foafnaut-linux-x86_64",
+      "source_commit": "7e814731cd8b4588322f1d1a0fb59ee5a2d82a11",
+      "source_ref": "main",
+      "source_repo": "danbri/factoidal-core",
+      "toolchains": {
+       "lean": "leanprover/lean4:v4.33.1",
+       "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+       "platform": "linux-x86_64",
+       "note": "built by foafnaut-linux.yml after build.yml; gates: the WPT start check below"
+      },
+      "library": {
+       "self_contained": true,
+       "needed": [
+        "ld-linux-x86-64.so.2",
+        "libc.so.6",
+        "libdl.so.2",
+        "libm.so.6",
+        "libpthread.so.0",
+        "librt.so.1"
+       ]
+      }
+     }
+    },
+    "foafnaut-web": {
+     "tag": "build-82b74d3a5f0d-foafnaut-web",
+     "tarball_sha256": "4eef4a8f6474d9f864584c27579d5682883ae749961e2fdd9238160eefb0a696",
+     "files": 21,
+     "build_info": {
+      "built_at": "2026-12-09T01:23:43Z",
+      "hygiene": {
+       "commit": "82b74d3a5f0d60a5a8ddf8e3e79355536dcda4cd",
+       "counts": {
+        "formal": {
+         "extern": 38,
+         "implemented_by": 0,
+         "modules": 646,
+         "opaque": 2,
+         "partial_def": 153,
+         "unsafe": 0
+        },
+        "lab": {
+         "extern": 0,
+         "implemented_by": 2,
+         "modules": 66,
+         "opaque": 1,
+         "partial_def": 1,
+         "unsafe": 2
+        }
+       },
+       "module": "labs/demos/foafnaut/LabHygiene.lean",
+       "theorem": "lab_ratchet"
+      },
+      "run_url": "https://github.com/danbri/factoidal-builds/actions/runs/48174664475",
+      "set": "foafnaut-web",
+      "source_commit": "82b74d3a5f0d60a5a8ddf8e3e79355536dcda4cd",
+      "source_ref": "main",
+      "source_repo": "danbri/factoidal-core",
+      "toolchains": {
+       "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+       "emscripten": "6.0.8",
+       "lean_build": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+      }
+     }
+    }
+   },
+   "engine_sha256": "17bf17c846ee167e4b015dc08064a52f71416bdd53dd54590f16153128b873ea",
+   "tree_seconds": 20,
+   "error": "WPT tree: exit 1: Traceback (most recent call last):",
+   "log_excerpt": "Traceback (most recent call last):\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 815, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 811, in main\n    {\"sample\": cmd_sample, \"sparse\": cmd_sparse, \"tree\": cmd_tree, \"serve\": cmd_serve, \"run\": cmd_run, \"score\": cmd_score}[a.cmd](a)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 682, in cmd_tree\n    stream(lambda path: \"/\" not in path or path in files or path.startswith(tuple(prefixes)) or os.path.dirname(path) in dirs)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 669, in stream\n    with urllib.request.urlopen(url) as r, tarfile.open(fileobj=r, mode=\"r|gz\") as tf:\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 189, in urlopen\n    return opener.open(url, data, timeout)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 495, in open\n    response = meth(req, response)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 604, in http_response\n    response = self.parent.error(\n        'http', request, response, code, msg, hdrs)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 533, in error\n    return self._call_chain(*args)\n           ~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 466, in _call_chain\n    result = func(*args)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 613, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 429: Too Many Requests",
+   "finished_utc": "2026-12-18T23:04:10Z",
+   "wall_seconds": 22,
+   "status": "no-results"
+  },
+  {
+   "index": 6,
+   "shards": 12,
+   "names": 8009,
+   "started_utc": "2026-12-18T23:04:08Z",
+   "runner": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "cpus": 4,
+    "python": "3.13.18",
+    "image_os": "ubuntu26",
+    "image_version": "20261214.36.1",
+    "runner_name": null,
+    "runner_environment": null,
+    "os_version": "7.0.0-1021-aws",
+    "memory_bytes": 16463364096,
+    "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+    "node": "v24.24.0",
+    "git": "git version 2.56.1"
+   },
+   "platform": "linux-x86_64",
+   "script_engine": "bubblepop",
+   "wpt_commit": "e9f50adacfbc3b99dd61ab5dd68a714e529db7ba",
+   "tool_commit": "7e814731cd8b4588322f1d1a0fb59ee5a2d82a11",
+   "tool_sha256": "29ede3cd7488f04a0090f895dd2987095e2ababa36f7a584b21c4c6cd10bdc93",
+   "release_sets": {
+    "foafnaut-linux-x86_64": {
+     "tag": "build-7e814731cd8b-foafnaut-linux-x86_64",
+     "tarball_sha256": "00044b9808e9e4226a317c066c65e9bfa23f31cd8694c9968daa4c9f7a3b2bb4",
+     "files": 6,
+     "build_info": {
+      "built_at": "2026-12-10T00:38:34Z",
+      "run_url": "https://github.com/danbri/factoidal-builds/actions/runs/48432503697",
+      "set": "foafnaut-linux-x86_64",
+      "source_commit": "7e814731cd8b4588322f1d1a0fb59ee5a2d82a11",
+      "source_ref": "main",
+      "source_repo": "danbri/factoidal-core",
+      "toolchains": {
+       "lean": "leanprover/lean4:v4.33.1",
+       "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+       "platform": "linux-x86_64",
+       "note": "built by foafnaut-linux.yml after build.yml; gates: the WPT start check below"
+      },
+      "library": {
+       "self_contained": true,
+       "needed": [
+        "ld-linux-x86-64.so.2",
+        "libc.so.6",
+        "libdl.so.2",
+        "libm.so.6",
+        "libpthread.so.0",
+        "librt.so.1"
+       ]
+      }
+     }
+    },
+    "foafnaut-web": {
+     "tag": "build-82b74d3a5f0d-foafnaut-web",
+     "tarball_sha256": "4eef4a8f6474d9f864584c27579d5682883ae749961e2fdd9238160eefb0a696",
+     "files": 21,
+     "build_info": {
+      "built_at": "2026-12-09T01:23:43Z",
+      "hygiene": {
+       "commit": "82b74d3a5f0d60a5a8ddf8e3e79355536dcda4cd",
+       "counts": {
+        "formal": {
+         "extern": 38,
+         "implemented_by": 0,
+         "modules": 646,
+         "opaque": 2,
+         "partial_def": 153,
+         "unsafe": 0
+        },
+        "lab": {
+         "extern": 0,
+         "implemented_by": 2,
+         "modules": 66,
+         "opaque": 1,
+         "partial_def": 1,
+         "unsafe": 2
+        }
+       },
+       "module": "labs/demos/foafnaut/LabHygiene.lean",
+       "theorem": "lab_ratchet"
+      },
+      "run_url": "https://github.com/danbri/factoidal-builds/actions/runs/48174664475",
+      "set": "foafnaut-web",
+      "source_commit": "82b74d3a5f0d60a5a8ddf8e3e79355536dcda4cd",
+      "source_ref": "main",
+      "source_repo": "danbri/factoidal-core",
+      "toolchains": {
+       "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+       "emscripten": "6.0.8",
+       "lean_build": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+      }
+     }
+    }
+   },
+   "engine_sha256": "17bf17c846ee167e4b015dc08064a52f71416bdd53dd54590f16153128b873ea",
+   "tree_seconds": 22,
+   "error": "WPT tree: exit 1: Traceback (most recent call last):",
+   "log_excerpt": "Traceback (most recent call last):\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 815, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 811, in main\n    {\"sample\": cmd_sample, \"sparse\": cmd_sparse, \"tree\": cmd_tree, \"serve\": cmd_serve, \"run\": cmd_run, \"score\": cmd_score}[a.cmd](a)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 682, in cmd_tree\n    stream(lambda path: \"/\" not in path or path in files or path.startswith(tuple(prefixes)) or os.path.dirname(path) in dirs)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 669, in stream\n    with urllib.request.urlopen(url) as r, tarfile.open(fileobj=r, mode=\"r|gz\") as tf:\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 189, in urlopen\n    return opener.open(url, data, timeout)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 495, in open\n    response = meth(req, response)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 604, in http_response\n    response = self.parent.error(\n        'http', request, response, code, msg, hdrs)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 533, in error\n    return self._call_chain(*args)\n           ~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 466, in _call_chain\n    result = func(*args)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 613, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 429: Too Many Requests",
+   "finished_utc": "2026-12-18T23:04:36Z",
+   "wall_seconds": 28,
+   "status": "no-results"
+  },
+  {
+   "index": 7,
+   "shards": 12,
+   "names": 8009,
+   "started_utc": "2026-12-18T23:03:47Z",
+   "runner": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "cpus": 4,
+    "python": "3.13.18",
+    "image_os": "ubuntu26",
+    "image_version": "20261214.36.1",
+    "runner_name": null,
+    "runner_environment": null,
+    "os_version": "7.0.0-1024-azure",
+    "memory_bytes": 16759398400,
+    "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+    "node": "v24.24.0",
+    "git": "git version 2.56.1"
+   },
+   "platform": "linux-x86_64",
+   "script_engine": "bubblepop",
+   "wpt_commit": "e9f50adacfbc3b99dd61ab5dd68a714e529db7ba",
+   "tool_commit": "7e814731cd8b4588322f1d1a0fb59ee5a2d82a11",
+   "tool_sha256": "29ede3cd7488f04a0090f895dd2987095e2ababa36f7a584b21c4c6cd10bdc93",
+   "release_sets": {
+    "foafnaut-linux-x86_64": {
+     "tag": "build-7e814731cd8b-foafnaut-linux-x86_64",
+     "tarball_sha256": "00044b9808e9e4226a317c066c65e9bfa23f31cd8694c9968daa4c9f7a3b2bb4",
+     "files": 6,
+     "build_info": {
+      "built_at": "2026-12-10T00:38:34Z",
+      "run_url": "https://github.com/danbri/factoidal-builds/actions/runs/48432503697",
+      "set": "foafnaut-linux-x86_64",
+      "source_commit": "7e814731cd8b4588322f1d1a0fb59ee5a2d82a11",
+      "source_ref": "main",
+      "source_repo": "danbri/factoidal-core",
+      "toolchains": {
+       "lean": "leanprover/lean4:v4.33.1",
+       "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+       "platform": "linux-x86_64",
+       "note": "built by foafnaut-linux.yml after build.yml; gates: the WPT start check below"
+      },
+      "library": {
+       "self_contained": true,
+       "needed": [
+        "ld-linux-x86-64.so.2",
+        "libc.so.6",
+        "libdl.so.2",
+        "libm.so.6",
+        "libpthread.so.0",
+        "librt.so.1"
+       ]
+      }
+     }
+    },
+    "foafnaut-web": {
+     "tag": "build-82b74d3a5f0d-foafnaut-web",
+     "tarball_sha256": "4eef4a8f6474d9f864584c27579d5682883ae749961e2fdd9238160eefb0a696",
+     "files": 21,
+     "build_info": {
+      "built_at": "2026-12-09T01:23:43Z",
+      "hygiene": {
+       "commit": "82b74d3a5f0d60a5a8ddf8e3e79355536dcda4cd",
+       "counts": {
+        "formal": {
+         "extern": 38,
+         "implemented_by": 0,
+         "modules": 646,
+         "opaque": 2,
+         "partial_def": 153,
+         "unsafe": 0
+        },
+        "lab": {
+         "extern": 0,
+         "implemented_by": 2,
+         "modules": 66,
+         "opaque": 1,
+         "partial_def": 1,
+         "unsafe": 2
+        }
+       },
+       "module": "labs/demos/foafnaut/LabHygiene.lean",
+       "theorem": "lab_ratchet"
+      },
+      "run_url": "https://github.com/danbri/factoidal-builds/actions/runs/48174664475",
+      "set": "foafnaut-web",
+      "source_commit": "82b74d3a5f0d60a5a8ddf8e3e79355536dcda4cd",
+      "source_ref": "main",
+      "source_repo": "danbri/factoidal-core",
+      "toolchains": {
+       "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+       "emscripten": "6.0.8",
+       "lean_build": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+      }
+     }
+    }
+   },
+   "engine_sha256": "17bf17c846ee167e4b015dc08064a52f71416bdd53dd54590f16153128b873ea",
+   "tree_seconds": 40,
+   "error": "WPT tree: exit 1: Traceback (most recent call last):",
+   "log_excerpt": "Traceback (most recent call last):\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 815, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 811, in main\n    {\"sample\": cmd_sample, \"sparse\": cmd_sparse, \"tree\": cmd_tree, \"serve\": cmd_serve, \"run\": cmd_run, \"score\": cmd_score}[a.cmd](a)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 682, in cmd_tree\n    stream(lambda path: \"/\" not in path or path in files or path.startswith(tuple(prefixes)) or os.path.dirname(path) in dirs)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 669, in stream\n    with urllib.request.urlopen(url) as r, tarfile.open(fileobj=r, mode=\"r|gz\") as tf:\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 189, in urlopen\n    return opener.open(url, data, timeout)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 495, in open\n    response = meth(req, response)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 604, in http_response\n    response = self.parent.error(\n        'http', request, response, code, msg, hdrs)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 533, in error\n    return self._call_chain(*args)\n           ~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 466, in _call_chain\n    result = func(*args)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 613, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 429: Too Many Requests",
+   "finished_utc": "2026-12-18T23:04:30Z",
+   "wall_seconds": 43,
+   "status": "no-results"
+  },
+  {
+   "index": 8,
+   "shards": 12,
+   "names": 8009,
+   "started_utc": "2026-12-18T23:03:55Z",
+   "runner": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "cpus": 4,
+    "python": "3.13.18",
+    "image_os": "ubuntu26",
+    "image_version": "20261214.36.1",
+    "runner_name": null,
+    "runner_environment": null,
+    "os_version": "7.0.0-1024-azure",
+    "memory_bytes": 16759402496,
+    "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+    "node": "v24.24.0",
+    "git": "git version 2.56.1"
+   },
+   "platform": "linux-x86_64",
+   "script_engine": "bubblepop",
+   "wpt_commit": "e9f50adacfbc3b99dd61ab5dd68a714e529db7ba",
+   "tool_commit": "7e814731cd8b4588322f1d1a0fb59ee5a2d82a11",
+   "tool_sha256": "29ede3cd7488f04a0090f895dd2987095e2ababa36f7a584b21c4c6cd10bdc93",
+   "release_sets": {
+    "foafnaut-linux-x86_64": {
+     "tag": "build-7e814731cd8b-foafnaut-linux-x86_64",
+     "tarball_sha256": "00044b9808e9e4226a317c066c65e9bfa23f31cd8694c9968daa4c9f7a3b2bb4",
+     "files": 6,
+     "build_info": {
+      "built_at": "2026-12-10T00:38:34Z",
+      "run_url": "https://github.com/danbri/factoidal-builds/actions/runs/48432503697",
+      "set": "foafnaut-linux-x86_64",
+      "source_commit": "7e814731cd8b4588322f1d1a0fb59ee5a2d82a11",
+      "source_ref": "main",
+      "source_repo": "danbri/factoidal-core",
+      "toolchains": {
+       "lean": "leanprover/lean4:v4.33.1",
+       "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+       "platform": "linux-x86_64",
+       "note": "built by foafnaut-linux.yml after build.yml; gates: the WPT start check below"
+      },
+      "library": {
+       "self_contained": true,
+       "needed": [
+        "ld-linux-x86-64.so.2",
+        "libc.so.6",
+        "libdl.so.2",
+        "libm.so.6",
+        "libpthread.so.0",
+        "librt.so.1"
+       ]
+      }
+     }
+    },
+    "foafnaut-web": {
+     "tag": "build-82b74d3a5f0d-foafnaut-web",
+     "tarball_sha256": "4eef4a8f6474d9f864584c27579d5682883ae749961e2fdd9238160eefb0a696",
+     "files": 21,
+     "build_info": {
+      "built_at": "2026-12-09T01:23:43Z",
+      "hygiene": {
+       "commit": "82b74d3a5f0d60a5a8ddf8e3e79355536dcda4cd",
+       "counts": {
+        "formal": {
+         "extern": 38,
+         "implemented_by": 0,
+         "modules": 646,
+         "opaque": 2,
+         "partial_def": 153,
+         "unsafe": 0
+        },
+        "lab": {
+         "extern": 0,
+         "implemented_by": 2,
+         "modules": 66,
+         "opaque": 1,
+         "partial_def": 1,
+         "unsafe": 2
+        }
+       },
+       "module": "labs/demos/foafnaut/LabHygiene.lean",
+       "theorem": "lab_ratchet"
+      },
+      "run_url": "https://github.com/danbri/factoidal-builds/actions/runs/48174664475",
+      "set": "foafnaut-web",
+      "source_commit": "82b74d3a5f0d60a5a8ddf8e3e79355536dcda4cd",
+      "source_ref": "main",
+      "source_repo": "danbri/factoidal-core",
+      "toolchains": {
+       "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+       "emscripten": "6.0.8",
+       "lean_build": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+      }
+     }
+    }
+   },
+   "engine_sha256": "17bf17c846ee167e4b015dc08064a52f71416bdd53dd54590f16153128b873ea",
+   "tree_seconds": 68,
+   "webdriver_endpoint": true,
+   "start_check": [
+    {
+     "try": 1,
+     "exit": 0,
+     "seconds": 6,
+     "result": true
+    }
+   ],
+   "tool_exit": 0,
+   "run_seconds": 2513,
+   "retry": {
+    "names": 0,
+    "seconds": 0
+   },
+   "completion": [],
+   "memory": {
+    "min_available_mb": 11015,
+    "kills": [],
+    "last_log": 1797637582.4808674,
+    "min_disk_free_mb": 83824
+   },
+   "names_run": 8009,
+   "outcomes": {
+    "ERROR": 177,
+    "OK": 7356,
+    "TIMEOUT": 325,
+    "NO_RESULT": 4,
+    "SKIP": 142,
+    "CRASH": 3,
+    "undefined": 1,
+    "STALL": 1
+   },
+   "server_failures": 0,
+   "wptserve": {
+    "probes_ok": 251,
+    "probes_failed": 0,
+    "failed_streak_max": 0,
+    "exited_during_run": false,
+    "stopped_at_limit": false
+   },
+   "jobs": 3,
+   "max_minutes": 170,
+   "log_excerpt": "",
+   "finished_utc": "2026-12-18T23:47:05Z",
+   "wall_seconds": 2590,
+   "status": "complete"
+  },
+  {
+   "index": 9,
+   "shards": 12,
+   "names": 8009,
+   "started_utc": "2026-12-18T23:03:48Z",
+   "runner": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "cpus": 4,
+    "python": "3.13.18",
+    "image_os": "ubuntu26",
+    "image_version": "20261214.36.1",
+    "runner_name": null,
+    "runner_environment": null,
+    "os_version": "7.0.0-1024-azure",
+    "memory_bytes": 16759394304,
+    "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+    "node": "v24.24.0",
+    "git": "git version 2.56.1"
+   },
+   "platform": "linux-x86_64",
+   "script_engine": "bubblepop",
+   "wpt_commit": "e9f50adacfbc3b99dd61ab5dd68a714e529db7ba",
+   "tool_commit": "7e814731cd8b4588322f1d1a0fb59ee5a2d82a11",
+   "tool_sha256": "29ede3cd7488f04a0090f895dd2987095e2ababa36f7a584b21c4c6cd10bdc93",
+   "release_sets": {
+    "foafnaut-linux-x86_64": {
+     "tag": "build-7e814731cd8b-foafnaut-linux-x86_64",
+     "tarball_sha256": "00044b9808e9e4226a317c066c65e9bfa23f31cd8694c9968daa4c9f7a3b2bb4",
+     "files": 6,
+     "build_info": {
+      "built_at": "2026-12-10T00:38:34Z",
+      "run_url": "https://github.com/danbri/factoidal-builds/actions/runs/48432503697",
+      "set": "foafnaut-linux-x86_64",
+      "source_commit": "7e814731cd8b4588322f1d1a0fb59ee5a2d82a11",
+      "source_ref": "main",
+      "source_repo": "danbri/factoidal-core",
+      "toolchains": {
+       "lean": "leanprover/lean4:v4.33.1",
+       "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+       "platform": "linux-x86_64",
+       "note": "built by foafnaut-linux.yml after build.yml; gates: the WPT start check below"
+      },
+      "library": {
+       "self_contained": true,
+       "needed": [
+        "ld-linux-x86-64.so.2",
+        "libc.so.6",
+        "libdl.so.2",
+        "libm.so.6",
+        "libpthread.so.0",
+        "librt.so.1"
+       ]
+      }
+     }
+    },
+    "foafnaut-web": {
+     "tag": "build-82b74d3a5f0d-foafnaut-web",
+     "tarball_sha256": "4eef4a8f6474d9f864584c27579d5682883ae749961e2fdd9238160eefb0a696",
+     "files": 21,
+     "build_info": {
+      "built_at": "2026-12-09T01:23:43Z",
+      "hygiene": {
+       "commit": "82b74d3a5f0d60a5a8ddf8e3e79355536dcda4cd",
+       "counts": {
+        "formal": {
+         "extern": 38,
+         "implemented_by": 0,
+         "modules": 646,
+         "opaque": 2,
+         "partial_def": 153,
+         "unsafe": 0
+        },
+        "lab": {
+         "extern": 0,
+         "implemented_by": 2,
+         "modules": 66,
+         "opaque": 1,
+         "partial_def": 1,
+         "unsafe": 2
+        }
+       },
+       "module": "labs/demos/foafnaut/LabHygiene.lean",
+       "theorem": "lab_ratchet"
+      },
+      "run_url": "https://github.com/danbri/factoidal-builds/actions/runs/48174664475",
+      "set": "foafnaut-web",
+      "source_commit": "82b74d3a5f0d60a5a8ddf8e3e79355536dcda4cd",
+      "source_ref": "main",
+      "source_repo": "danbri/factoidal-core",
+      "toolchains": {
+       "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+       "emscripten": "6.0.8",
+       "lean_build": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+      }
+     }
+    }
+   },
+   "engine_sha256": "17bf17c846ee167e4b015dc08064a52f71416bdd53dd54590f16153128b873ea",
+   "tree_seconds": 54,
+   "error": "WPT tree: exit 1: Traceback (most recent call last):",
+   "log_excerpt": "634 more files the pages load\nTraceback (most recent call last):\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 815, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 811, in main\n    {\"sample\": cmd_sample, \"sparse\": cmd_sparse, \"tree\": cmd_tree, \"serve\": cmd_serve, \"run\": cmd_run, \"score\": cmd_score}[a.cmd](a)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 694, in cmd_tree\n    stream(lambda path: path in missing)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 669, in stream\n    with urllib.request.urlopen(url) as r, tarfile.open(fileobj=r, mode=\"r|gz\") as tf:\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 189, in urlopen\n    return opener.open(url, data, timeout)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 495, in open\n    response = meth(req, response)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 604, in http_response\n    response = self.parent.error(\n        'http', request, response, code, msg, hdrs)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 533, in error\n    return self._call_chain(*args)\n           ~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 466, in _call_chain\n    result = func(*args)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 613, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 429: Too Many Requests",
+   "finished_utc": "2026-12-18T23:04:45Z",
+   "wall_seconds": 57,
+   "status": "no-results"
+  },
+  {
+   "index": 10,
+   "shards": 12,
+   "names": 8009,
+   "started_utc": "2026-12-18T23:03:46Z",
+   "runner": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "cpus": 4,
+    "python": "3.13.18",
+    "image_os": "ubuntu26",
+    "image_version": "20261214.36.1",
+    "runner_name": null,
+    "runner_environment": null,
+    "os_version": "7.0.0-1024-azure",
+    "memory_bytes": 16758353920,
+    "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+    "node": "v24.24.0",
+    "git": "git version 2.56.1"
+   },
+   "platform": "linux-x86_64",
+   "script_engine": "bubblepop",
+   "wpt_commit": "e9f50adacfbc3b99dd61ab5dd68a714e529db7ba",
+   "tool_commit": "7e814731cd8b4588322f1d1a0fb59ee5a2d82a11",
+   "tool_sha256": "29ede3cd7488f04a0090f895dd2987095e2ababa36f7a584b21c4c6cd10bdc93",
+   "release_sets": {
+    "foafnaut-linux-x86_64": {
+     "tag": "build-7e814731cd8b-foafnaut-linux-x86_64",
+     "tarball_sha256": "00044b9808e9e4226a317c066c65e9bfa23f31cd8694c9968daa4c9f7a3b2bb4",
+     "files": 6,
+     "build_info": {
+      "built_at": "2026-12-10T00:38:34Z",
+      "run_url": "https://github.com/danbri/factoidal-builds/actions/runs/48432503697",
+      "set": "foafnaut-linux-x86_64",
+      "source_commit": "7e814731cd8b4588322f1d1a0fb59ee5a2d82a11",
+      "source_ref": "main",
+      "source_repo": "danbri/factoidal-core",
+      "toolchains": {
+       "lean": "leanprover/lean4:v4.33.1",
+       "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+       "platform": "linux-x86_64",
+       "note": "built by foafnaut-linux.yml after build.yml; gates: the WPT start check below"
+      },
+      "library": {
+       "self_contained": true,
+       "needed": [
+        "ld-linux-x86-64.so.2",
+        "libc.so.6",
+        "libdl.so.2",
+        "libm.so.6",
+        "libpthread.so.0",
+        "librt.so.1"
+       ]
+      }
+     }
+    },
+    "foafnaut-web": {
+     "tag": "build-82b74d3a5f0d-foafnaut-web",
+     "tarball_sha256": "4eef4a8f6474d9f864584c27579d5682883ae749961e2fdd9238160eefb0a696",
+     "files": 21,
+     "build_info": {
+      "built_at": "2026-12-09T01:23:43Z",
+      "hygiene": {
+       "commit": "82b74d3a5f0d60a5a8ddf8e3e79355536dcda4cd",
+       "counts": {
+        "formal": {
+         "extern": 38,
+         "implemented_by": 0,
+         "modules": 646,
+         "opaque": 2,
+         "partial_def": 153,
+         "unsafe": 0
+        },
+        "lab": {
+         "extern": 0,
+         "implemented_by": 2,
+         "modules": 66,
+         "opaque": 1,
+         "partial_def": 1,
+         "unsafe": 2
+        }
+       },
+       "module": "labs/demos/foafnaut/LabHygiene.lean",
+       "theorem": "lab_ratchet"
+      },
+      "run_url": "https://github.com/danbri/factoidal-builds/actions/runs/48174664475",
+      "set": "foafnaut-web",
+      "source_commit": "82b74d3a5f0d60a5a8ddf8e3e79355536dcda4cd",
+      "source_ref": "main",
+      "source_repo": "danbri/factoidal-core",
+      "toolchains": {
+       "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+       "emscripten": "6.0.8",
+       "lean_build": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+      }
+     }
+    }
+   },
+   "engine_sha256": "17bf17c846ee167e4b015dc08064a52f71416bdd53dd54590f16153128b873ea",
+   "tree_seconds": 20,
+   "error": "WPT tree: exit 1: Traceback (most recent call last):",
+   "log_excerpt": "Traceback (most recent call last):\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 815, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 811, in main\n    {\"sample\": cmd_sample, \"sparse\": cmd_sparse, \"tree\": cmd_tree, \"serve\": cmd_serve, \"run\": cmd_run, \"score\": cmd_score}[a.cmd](a)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 682, in cmd_tree\n    stream(lambda path: \"/\" not in path or path in files or path.startswith(tuple(prefixes)) or os.path.dirname(path) in dirs)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 669, in stream\n    with urllib.request.urlopen(url) as r, tarfile.open(fileobj=r, mode=\"r|gz\") as tf:\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 189, in urlopen\n    return opener.open(url, data, timeout)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 495, in open\n    response = meth(req, response)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 604, in http_response\n    response = self.parent.error(\n        'http', request, response, code, msg, hdrs)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 533, in error\n    return self._call_chain(*args)\n           ~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 466, in _call_chain\n    result = func(*args)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 613, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 429: Too Many Requests",
+   "finished_utc": "2026-12-18T23:04:09Z",
+   "wall_seconds": 23,
+   "status": "no-results"
+  },
+  {
+   "index": 11,
+   "shards": 12,
+   "names": 8009,
+   "started_utc": "2026-12-18T23:09:04Z",
+   "runner": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "cpus": 4,
+    "python": "3.13.18",
+    "image_os": "ubuntu26",
+    "image_version": "20261214.36.1",
+    "runner_name": null,
+    "runner_environment": null,
+    "os_version": "7.0.0-1024-azure",
+    "memory_bytes": 16759394304,
+    "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+    "node": "v24.24.0",
+    "git": "git version 2.56.1"
+   },
+   "platform": "linux-x86_64",
+   "script_engine": "bubblepop",
+   "wpt_commit": "e9f50adacfbc3b99dd61ab5dd68a714e529db7ba",
+   "tool_commit": "7e814731cd8b4588322f1d1a0fb59ee5a2d82a11",
+   "tool_sha256": "29ede3cd7488f04a0090f895dd2987095e2ababa36f7a584b21c4c6cd10bdc93",
+   "release_sets": {
+    "foafnaut-linux-x86_64": {
+     "tag": "build-7e814731cd8b-foafnaut-linux-x86_64",
+     "tarball_sha256": "00044b9808e9e4226a317c066c65e9bfa23f31cd8694c9968daa4c9f7a3b2bb4",
+     "files": 6,
+     "build_info": {
+      "built_at": "2026-12-10T00:38:34Z",
+      "run_url": "https://github.com/danbri/factoidal-builds/actions/runs/48432503697",
+      "set": "foafnaut-linux-x86_64",
+      "source_commit": "7e814731cd8b4588322f1d1a0fb59ee5a2d82a11",
+      "source_ref": "main",
+      "source_repo": "danbri/factoidal-core",
+      "toolchains": {
+       "lean": "leanprover/lean4:v4.33.1",
+       "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+       "platform": "linux-x86_64",
+       "note": "built by foafnaut-linux.yml after build.yml; gates: the WPT start check below"
+      },
+      "library": {
+       "self_contained": true,
+       "needed": [
+        "ld-linux-x86-64.so.2",
+        "libc.so.6",
+        "libdl.so.2",
+        "libm.so.6",
+        "libpthread.so.0",
+        "librt.so.1"
+       ]
+      }
+     }
+    },
+    "foafnaut-web": {
+     "tag": "build-82b74d3a5f0d-foafnaut-web",
+     "tarball_sha256": "4eef4a8f6474d9f864584c27579d5682883ae749961e2fdd9238160eefb0a696",
+     "files": 21,
+     "build_info": {
+      "built_at": "2026-12-09T01:23:43Z",
+      "hygiene": {
+       "commit": "82b74d3a5f0d60a5a8ddf8e3e79355536dcda4cd",
+       "counts": {
+        "formal": {
+         "extern": 38,
+         "implemented_by": 0,
+         "modules": 646,
+         "opaque": 2,
+         "partial_def": 153,
+         "unsafe": 0
+        },
+        "lab": {
+         "extern": 0,
+         "implemented_by": 2,
+         "modules": 66,
+         "opaque": 1,
+         "partial_def": 1,
+         "unsafe": 2
+        }
+       },
+       "module": "labs/demos/foafnaut/LabHygiene.lean",
+       "theorem": "lab_ratchet"
+      },
+      "run_url": "https://github.com/danbri/factoidal-builds/actions/runs/48174664475",
+      "set": "foafnaut-web",
+      "source_commit": "82b74d3a5f0d60a5a8ddf8e3e79355536dcda4cd",
+      "source_ref": "main",
+      "source_repo": "danbri/factoidal-core",
+      "toolchains": {
+       "deno": "deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)",
+       "emscripten": "6.0.8",
+       "lean_build": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+      }
+     }
+    }
+   },
+   "engine_sha256": "17bf17c846ee167e4b015dc08064a52f71416bdd53dd54590f16153128b873ea",
+   "tree_seconds": 36,
+   "error": "WPT tree: exit 1: Traceback (most recent call last):",
+   "log_excerpt": "Traceback (most recent call last):\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 815, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 811, in main\n    {\"sample\": cmd_sample, \"sparse\": cmd_sparse, \"tree\": cmd_tree, \"serve\": cmd_serve, \"run\": cmd_run, \"score\": cmd_score}[a.cmd](a)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 682, in cmd_tree\n    stream(lambda path: \"/\" not in path or path in files or path.startswith(tuple(prefixes)) or os.path.dirname(path) in dirs)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/factoidal-builds/factoidal-builds/core/tests/browser-wpt/wpt-score.py\", line 669, in stream\n    with urllib.request.urlopen(url) as r, tarfile.open(fileobj=r, mode=\"r|gz\") as tf:\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 189, in urlopen\n    return opener.open(url, data, timeout)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 495, in open\n    response = meth(req, response)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 604, in http_response\n    response = self.parent.error(\n        'http', request, response, code, msg, hdrs)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 533, in error\n    return self._call_chain(*args)\n           ~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 466, in _call_chain\n    result = func(*args)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py\", line 613, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 429: Too Many Requests",
+   "finished_utc": "2026-12-18T23:09:42Z",
+   "wall_seconds": 39,
+   "status": "no-results"
+  }
+ ],
+ "directories": {
+  "FileAPI": {
+   "names": 114,
+   "run": 9,
+   "chrome": 1650,
+   "passed": 121,
+   "reported": 167,
+   "share": 0.073333,
+   "outcomes": {
+    "ERROR": 1,
+    "OK": 8
+   }
+  },
+  "IndexedDB": {
+   "names": 827,
+   "run": 69,
+   "chrome": 5922,
+   "passed": 441,
+   "reported": 453,
+   "share": 0.074468,
+   "outcomes": {
+    "ERROR": 1,
+    "OK": 66,
+    "STALL": 1,
+    "TIMEOUT": 1
+   }
+  },
+  "WebCryptoAPI": {
+   "names": 340,
+   "run": 29,
+   "chrome": 70802,
+   "passed": 4475,
+   "reported": 6272,
+   "share": 0.063204,
+   "outcomes": {
+    "OK": 29
+   }
+  },
+  "accelerometer": {
+   "names": 12,
+   "run": 1,
+   "chrome": 153,
+   "passed": 2,
+   "reported": 38,
+   "share": 0.013072,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "accessibility": {
+   "names": 1,
+   "run": 0,
+   "chrome": 1,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "accname": {
+   "names": 22,
+   "run": 1,
+   "chrome": 515,
+   "passed": 27,
+   "reported": 27,
+   "share": 0.052427,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "acid": {
+   "names": 1,
+   "run": 1,
+   "chrome": 100,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {
+    "TIMEOUT": 1
+   }
+  },
+  "ai": {
+   "names": 199,
+   "run": 16,
+   "chrome": 560,
+   "passed": 0,
+   "reported": 27,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 15,
+    "TIMEOUT": 1
+   }
+  },
+  "ambient-light": {
+   "names": 10,
+   "run": 1,
+   "chrome": 50,
+   "passed": 0,
+   "reported": 3,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "animation-worklet": {
+   "names": 17,
+   "run": 1,
+   "chrome": 66,
+   "passed": 9,
+   "reported": 15,
+   "share": 0.136364,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "apng": {
+   "names": 1,
+   "run": 0,
+   "chrome": 1,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "aria": {
+   "names": 2,
+   "run": 1,
+   "chrome": 4,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {
+    "SKIP other": 1
+   }
+  },
+  "audio-output": {
+   "names": 10,
+   "run": 0,
+   "chrome": 45,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "audio-session": {
+   "names": 3,
+   "run": 1,
+   "chrome": 40,
+   "passed": 0,
+   "reported": 4,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "autoplay-policy-detection": {
+   "names": 3,
+   "run": 0,
+   "chrome": 22,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "background-fetch": {
+   "names": 16,
+   "run": 1,
+   "chrome": 258,
+   "passed": 0,
+   "reported": 3,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "background-sync": {
+   "names": 2,
+   "run": 0,
+   "chrome": 34,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "badging": {
+   "names": 8,
+   "run": 1,
+   "chrome": 67,
+   "passed": 0,
+   "reported": 2,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "battery-status": {
+   "names": 17,
+   "run": 2,
+   "chrome": 65,
+   "passed": 0,
+   "reported": 2,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 2
+   }
+  },
+  "beacon": {
+   "names": 17,
+   "run": 1,
+   "chrome": 102,
+   "passed": 2,
+   "reported": 2,
+   "share": 0.019608,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "bluetooth": {
+   "names": 7,
+   "run": 1,
+   "chrome": 229,
+   "passed": 0,
+   "reported": 1,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "captured-mouse-events": {
+   "names": 4,
+   "run": 0,
+   "chrome": 26,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "clear-site-data": {
+   "names": 15,
+   "run": 1,
+   "chrome": 59,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {
+    "TIMEOUT": 1
+   }
+  },
+  "client-hints": {
+   "names": 128,
+   "run": 11,
+   "chrome": 205,
+   "passed": 8,
+   "reported": 20,
+   "share": 0.039024,
+   "outcomes": {
+    "ERROR": 3,
+    "OK": 8
+   }
+  },
+  "clipboard-apis": {
+   "names": 62,
+   "run": 5,
+   "chrome": 257,
+   "passed": 2,
+   "reported": 6,
+   "share": 0.007782,
+   "outcomes": {
+    "OK": 5
+   }
+  },
+  "close-watcher": {
+   "names": 70,
+   "run": 6,
+   "chrome": 100,
+   "passed": 6,
+   "reported": 6,
+   "share": 0.06,
+   "outcomes": {
+    "OK": 6
+   }
+  },
+  "compat": {
+   "names": 14,
+   "run": 1,
+   "chrome": 143,
+   "passed": 1,
+   "reported": 2,
+   "share": 0.006993,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "compression": {
+   "names": 78,
+   "run": 6,
+   "chrome": 1316,
+   "passed": 156,
+   "reported": 201,
+   "share": 0.118541,
+   "outcomes": {
+    "OK": 6
+   }
+  },
+  "compute-pressure": {
+   "names": 45,
+   "run": 4,
+   "chrome": 187,
+   "passed": 0,
+   "reported": 7,
+   "share": 0.0,
+   "outcomes": {
+    "ERROR": 1,
+    "OK": 3
+   }
+  },
+  "connection-allowlist": {
+   "names": 97,
+   "run": 8,
+   "chrome": 398,
+   "passed": 5,
+   "reported": 15,
+   "share": 0.012563,
+   "outcomes": {
+    "ERROR": 1,
+    "OK": 6,
+    "TIMEOUT": 1
+   }
+  },
+  "console": {
+   "names": 19,
+   "run": 2,
+   "chrome": 107,
+   "passed": 6,
+   "reported": 7,
+   "share": 0.056075,
+   "outcomes": {
+    "OK": 2
+   }
+  },
+  "contacts": {
+   "names": 1,
+   "run": 0,
+   "chrome": 9,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "container-timing": {
+   "names": 55,
+   "run": 5,
+   "chrome": 58,
+   "passed": 0,
+   "reported": 5,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 5
+   }
+  },
+  "content-dpr": {
+   "names": 1,
+   "run": 0,
+   "chrome": 1,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "content-index": {
+   "names": 5,
+   "run": 0,
+   "chrome": 105,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "content-security-policy": {
+   "names": 981,
+   "run": 82,
+   "chrome": 4880,
+   "passed": 297,
+   "reported": 361,
+   "share": 0.060861,
+   "outcomes": {
+    "ERROR": 8,
+    "NO_RESULT": 2,
+    "OK": 61,
+    "TIMEOUT": 11
+   }
+  },
+  "contenteditable": {
+   "names": 4,
+   "run": 0,
+   "chrome": 8,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "cookies": {
+   "names": 88,
+   "run": 7,
+   "chrome": 1298,
+   "passed": 8,
+   "reported": 10,
+   "share": 0.006163,
+   "outcomes": {
+    "OK": 3,
+    "TIMEOUT": 4
+   }
+  },
+  "cookiestore": {
+   "names": 76,
+   "run": 7,
+   "chrome": 637,
+   "passed": 58,
+   "reported": 64,
+   "share": 0.091052,
+   "outcomes": {
+    "OK": 7
+   }
+  },
+  "core-aam": {
+   "names": 183,
+   "run": 15,
+   "chrome": 205,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {
+    "SKIP other": 15
+   }
+  },
+  "cors": {
+   "names": 27,
+   "run": 2,
+   "chrome": 463,
+   "passed": 52,
+   "reported": 55,
+   "share": 0.112311,
+   "outcomes": {
+    "OK": 2
+   }
+  },
+  "cpu-performance": {
+   "names": 1,
+   "run": 0,
+   "chrome": 1,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "credential-management": {
+   "names": 16,
+   "run": 2,
+   "chrome": 161,
+   "passed": 0,
+   "reported": 1,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 1,
+    "TIMEOUT": 1
+   }
+  },
+  "css": {
+   "names": 8468,
+   "run": 705,
+   "chrome": 200201,
+   "passed": 13646,
+   "reported": 16504,
+   "share": 0.068161,
+   "outcomes": {
+    "ERROR": 7,
+    "OK": 674,
+    "SKIP other": 1,
+    "TIMEOUT": 23
+   }
+  },
+  "custom-elements": {
+   "names": 224,
+   "run": 19,
+   "chrome": 5015,
+   "passed": 45,
+   "reported": 95,
+   "share": 0.008973,
+   "outcomes": {
+    "OK": 18,
+    "TIMEOUT": 1
+   }
+  },
+  "delegated-ink": {
+   "names": 5,
+   "run": 0,
+   "chrome": 14,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "density-size-correction": {
+   "names": 2,
+   "run": 1,
+   "chrome": 6,
+   "passed": 0,
+   "reported": 5,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "deprecation-reporting": {
+   "names": 2,
+   "run": 0,
+   "chrome": 4,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "device-bound-session-credentials": {
+   "names": 34,
+   "run": 3,
+   "chrome": 74,
+   "passed": 0,
+   "reported": 1,
+   "share": 0.0,
+   "outcomes": {
+    "TIMEOUT": 3
+   }
+  },
+  "device-memory": {
+   "names": 4,
+   "run": 0,
+   "chrome": 40,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "device-posture": {
+   "names": 5,
+   "run": 0,
+   "chrome": 31,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "digital-credentials": {
+   "names": 35,
+   "run": 3,
+   "chrome": 203,
+   "passed": 1,
+   "reported": 2,
+   "share": 0.004926,
+   "outcomes": {
+    "OK": 1,
+    "TIMEOUT": 2
+   }
+  },
+  "direct-sockets": {
+   "names": 5,
+   "run": 1,
+   "chrome": 9,
+   "passed": 0,
+   "reported": 1,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "document-picture-in-picture": {
+   "names": 22,
+   "run": 2,
+   "chrome": 40,
+   "passed": 0,
+   "reported": 5,
+   "share": 0.0,
+   "outcomes": {
+    "ERROR": 1,
+    "OK": 1
+   }
+  },
+  "document-policy": {
+   "names": 10,
+   "run": 0,
+   "chrome": 19,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "dom": {
+   "names": 840,
+   "run": 70,
+   "chrome": 67274,
+   "passed": 3173,
+   "reported": 3249,
+   "share": 0.047165,
+   "outcomes": {
+    "ERROR": 1,
+    "OK": 67,
+    "TIMEOUT": 2
+   }
+  },
+  "domparsing": {
+   "names": 99,
+   "run": 9,
+   "chrome": 3793,
+   "passed": 494,
+   "reported": 651,
+   "share": 0.13024,
+   "outcomes": {
+    "ERROR": 1,
+    "OK": 8
+   }
+  },
+  "domxpath": {
+   "names": 35,
+   "run": 3,
+   "chrome": 1171,
+   "passed": 6,
+   "reported": 6,
+   "share": 0.005124,
+   "outcomes": {
+    "OK": 3
+   }
+  },
+  "dpub-aam": {
+   "names": 1,
+   "run": 0,
+   "chrome": 39,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "ecmascript": {
+   "names": 2,
+   "run": 0,
+   "chrome": 21,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "editing": {
+   "names": 737,
+   "run": 61,
+   "chrome": 117187,
+   "passed": 11614,
+   "reported": 11907,
+   "share": 0.099107,
+   "outcomes": {
+    "OK": 59,
+    "TIMEOUT": 2
+   }
+  },
+  "element-timing": {
+   "names": 53,
+   "run": 5,
+   "chrome": 56,
+   "passed": 0,
+   "reported": 5,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 5
+   }
+  },
+  "encoding": {
+   "names": 1344,
+   "run": 112,
+   "chrome": 1152466,
+   "passed": 97330,
+   "reported": 97335,
+   "share": 0.084454,
+   "outcomes": {
+    "OK": 111,
+    "TIMEOUT": 1
+   }
+  },
+  "encoding-detection": {
+   "names": 75,
+   "run": 6,
+   "chrome": 75,
+   "passed": 2,
+   "reported": 4,
+   "share": 0.026667,
+   "outcomes": {
+    "ERROR": 2,
+    "OK": 4
+   }
+  },
+  "encrypted-media": {
+   "names": 100,
+   "run": 8,
+   "chrome": 363,
+   "passed": 0,
+   "reported": 4,
+   "share": 0.0,
+   "outcomes": {
+    "ERROR": 5,
+    "OK": 3
+   }
+  },
+  "entries-api": {
+   "names": 6,
+   "run": 1,
+   "chrome": 100,
+   "passed": 0,
+   "reported": 2,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "event-timing": {
+   "names": 76,
+   "run": 6,
+   "chrome": 183,
+   "passed": 0,
+   "reported": 6,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 6
+   }
+  },
+  "eventsource": {
+   "names": 111,
+   "run": 9,
+   "chrome": 159,
+   "passed": 7,
+   "reported": 7,
+   "share": 0.044025,
+   "outcomes": {
+    "OK": 7,
+    "TIMEOUT": 2
+   }
+  },
+  "eyedropper": {
+   "names": 2,
+   "run": 0,
+   "chrome": 11,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "fedcm": {
+   "names": 81,
+   "run": 7,
+   "chrome": 179,
+   "passed": 0,
+   "reported": 21,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 7
+   }
+  },
+  "fenced-frame": {
+   "names": 9,
+   "run": 1,
+   "chrome": 19,
+   "passed": 1,
+   "reported": 1,
+   "share": 0.052632,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "fetch": {
+   "names": 955,
+   "run": 80,
+   "chrome": 13334,
+   "passed": 1111,
+   "reported": 1390,
+   "share": 0.083321,
+   "outcomes": {
+    "ERROR": 1,
+    "OK": 75,
+    "SKIP other": 1,
+    "TIMEOUT": 3
+   }
+  },
+  "file-system-access": {
+   "names": 10,
+   "run": 0,
+   "chrome": 177,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "focus": {
+   "names": 39,
+   "run": 4,
+   "chrome": 55,
+   "passed": 2,
+   "reported": 2,
+   "share": 0.036364,
+   "outcomes": {
+    "ERROR": 2,
+    "OK": 1,
+    "TIMEOUT": 1
+   }
+  },
+  "font-access": {
+   "names": 12,
+   "run": 1,
+   "chrome": 38,
+   "passed": 1,
+   "reported": 2,
+   "share": 0.026316,
+   "outcomes": {
+    "TIMEOUT": 1
+   }
+  },
+  "forced-colors-mode": {
+   "names": 18,
+   "run": 1,
+   "chrome": 47,
+   "passed": 0,
+   "reported": 1,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "fs": {
+   "names": 103,
+   "run": 9,
+   "chrome": 1123,
+   "passed": 107,
+   "reported": 112,
+   "share": 0.09528,
+   "outcomes": {
+    "OK": 9
+   }
+  },
+  "fullscreen": {
+   "names": 91,
+   "run": 7,
+   "chrome": 249,
+   "passed": 0,
+   "reported": 7,
+   "share": 0.0,
+   "outcomes": {
+    "ERROR": 1,
+    "OK": 6
+   }
+  },
+  "gamepad": {
+   "names": 5,
+   "run": 1,
+   "chrome": 91,
+   "passed": 0,
+   "reported": 1,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "generic-sensor": {
+   "names": 3,
+   "run": 0,
+   "chrome": 46,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "geolocation": {
+   "names": 24,
+   "run": 2,
+   "chrome": 134,
+   "passed": 0,
+   "reported": 7,
+   "share": 0.0,
+   "outcomes": {
+    "ERROR": 1,
+    "OK": 1
+   }
+  },
+  "geolocation-sensor": {
+   "names": 1,
+   "run": 0,
+   "chrome": 1,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "gpc": {
+   "names": 7,
+   "run": 1,
+   "chrome": 101,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {
+    "ERROR": 1
+   }
+  },
+  "graphics-aria": {
+   "names": 1,
+   "run": 0,
+   "chrome": 3,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "gyroscope": {
+   "names": 10,
+   "run": 1,
+   "chrome": 55,
+   "passed": 2,
+   "reported": 16,
+   "share": 0.036364,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "hr-time": {
+   "names": 23,
+   "run": 1,
+   "chrome": 167,
+   "passed": 28,
+   "reported": 31,
+   "share": 0.167665,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "hsts": {
+   "names": 1,
+   "run": 1,
+   "chrome": 1,
+   "passed": 1,
+   "reported": 1,
+   "share": 1.0,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "html": {
+   "names": 9438,
+   "run": 787,
+   "chrome": 161379,
+   "passed": 16814,
+   "reported": 18145,
+   "share": 0.10419,
+   "outcomes": {
+    "CRASH": 1,
+    "ERROR": 25,
+    "OK": 663,
+    "TIMEOUT": 98
+   }
+  },
+  "html-aam": {
+   "names": 150,
+   "run": 12,
+   "chrome": 1016,
+   "passed": 19,
+   "reported": 21,
+   "share": 0.018701,
+   "outcomes": {
+    "OK": 3,
+    "SKIP other": 9
+   }
+  },
+  "html-media-capture": {
+   "names": 2,
+   "run": 0,
+   "chrome": 22,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "https-upgrades": {
+   "names": 6,
+   "run": 0,
+   "chrome": 6,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "idle-detection": {
+   "names": 12,
+   "run": 1,
+   "chrome": 93,
+   "passed": 0,
+   "reported": 5,
+   "share": 0.0,
+   "outcomes": {
+    "ERROR": 1
+   }
+  },
+  "imagebitmap-renderingcontext": {
+   "names": 15,
+   "run": 1,
+   "chrome": 52,
+   "passed": 3,
+   "reported": 3,
+   "share": 0.057692,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "import-maps": {
+   "names": 59,
+   "run": 5,
+   "chrome": 396,
+   "passed": 3,
+   "reported": 5,
+   "share": 0.007576,
+   "outcomes": {
+    "ERROR": 1,
+    "OK": 3,
+    "TIMEOUT": 1
+   }
+  },
+  "inert": {
+   "names": 29,
+   "run": 3,
+   "chrome": 113,
+   "passed": 3,
+   "reported": 7,
+   "share": 0.026549,
+   "outcomes": {
+    "OK": 3
+   }
+  },
+  "infrastructure": {
+   "names": 147,
+   "run": 12,
+   "chrome": 290,
+   "passed": 6,
+   "reported": 21,
+   "share": 0.02069,
+   "outcomes": {
+    "ERROR": 2,
+    "OK": 9,
+    "TIMEOUT": 1
+   }
+  },
+  "input-device-capabilities": {
+   "names": 3,
+   "run": 0,
+   "chrome": 28,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "input-events": {
+   "names": 34,
+   "run": 3,
+   "chrome": 3366,
+   "passed": 3,
+   "reported": 3,
+   "share": 0.000891,
+   "outcomes": {
+    "OK": 1,
+    "TIMEOUT": 2
+   }
+  },
+  "installedapp": {
+   "names": 2,
+   "run": 0,
+   "chrome": 18,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "intersection-observer": {
+   "names": 165,
+   "run": 14,
+   "chrome": 458,
+   "passed": 19,
+   "reported": 49,
+   "share": 0.041485,
+   "outcomes": {
+    "OK": 13,
+    "TIMEOUT": 1
+   }
+  },
+  "intervention-reporting": {
+   "names": 2,
+   "run": 0,
+   "chrome": 4,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "is-input-pending": {
+   "names": 12,
+   "run": 1,
+   "chrome": 41,
+   "passed": 0,
+   "reported": 2,
+   "share": 0.0,
+   "outcomes": {
+    "ERROR": 1
+   }
+  },
+  "jpegxl": {
+   "names": 12,
+   "run": 1,
+   "chrome": 17,
+   "passed": 0,
+   "reported": 2,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "js": {
+   "names": 35,
+   "run": 2,
+   "chrome": 160,
+   "passed": 1,
+   "reported": 2,
+   "share": 0.00625,
+   "outcomes": {
+    "OK": 2
+   }
+  },
+  "js-self-profiling": {
+   "names": 28,
+   "run": 3,
+   "chrome": 64,
+   "passed": 0,
+   "reported": 4,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 3
+   }
+  },
+  "keyboard-lock": {
+   "names": 7,
+   "run": 1,
+   "chrome": 38,
+   "passed": 13,
+   "reported": 28,
+   "share": 0.342105,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "keyboard-map": {
+   "names": 8,
+   "run": 1,
+   "chrome": 27,
+   "passed": 0,
+   "reported": 1,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "largest-contentful-paint": {
+   "names": 75,
+   "run": 6,
+   "chrome": 124,
+   "passed": 0,
+   "reported": 6,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 6
+   }
+  },
+  "layout-instability": {
+   "names": 83,
+   "run": 7,
+   "chrome": 118,
+   "passed": 0,
+   "reported": 8,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 7
+   }
+  },
+  "loading": {
+   "names": 53,
+   "run": 4,
+   "chrome": 57,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {
+    "SKIP other": 4
+   }
+  },
+  "long-animation-frame": {
+   "names": 50,
+   "run": 4,
+   "chrome": 172,
+   "passed": 0,
+   "reported": 1,
+   "share": 0.0,
+   "outcomes": {
+    "ERROR": 3,
+    "OK": 1
+   }
+  },
+  "longtask-timing": {
+   "names": 22,
+   "run": 2,
+   "chrome": 80,
+   "passed": 0,
+   "reported": 2,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 2
+   }
+  },
+  "magnetometer": {
+   "names": 10,
+   "run": 1,
+   "chrome": 113,
+   "passed": 0,
+   "reported": 4,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "managed": {
+   "names": 2,
+   "run": 0,
+   "chrome": 9,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "mathml": {
+   "names": 224,
+   "run": 19,
+   "chrome": 4678,
+   "passed": 608,
+   "reported": 678,
+   "share": 0.12997,
+   "outcomes": {
+    "OK": 18,
+    "TIMEOUT": 1
+   }
+  },
+  "mathml-aam": {
+   "names": 2,
+   "run": 0,
+   "chrome": 64,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "measure-memory": {
+   "names": 16,
+   "run": 1,
+   "chrome": 20,
+   "passed": 0,
+   "reported": 1,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "media-capabilities": {
+   "names": 12,
+   "run": 1,
+   "chrome": 351,
+   "passed": 0,
+   "reported": 16,
+   "share": 0.0,
+   "outcomes": {
+    "ERROR": 1
+   }
+  },
+  "media-playback-quality": {
+   "names": 1,
+   "run": 1,
+   "chrome": 30,
+   "passed": 11,
+   "reported": 30,
+   "share": 0.366667,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "media-source": {
+   "names": 95,
+   "run": 7,
+   "chrome": 772,
+   "passed": 0,
+   "reported": 29,
+   "share": 0.0,
+   "outcomes": {
+    "ERROR": 1,
+    "OK": 6
+   }
+  },
+  "mediacapture-extensions": {
+   "names": 13,
+   "run": 2,
+   "chrome": 118,
+   "passed": 0,
+   "reported": 23,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 2
+   }
+  },
+  "mediacapture-fromelement": {
+   "names": 12,
+   "run": 1,
+   "chrome": 69,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {
+    "ERROR": 1
+   }
+  },
+  "mediacapture-handle": {
+   "names": 1,
+   "run": 0,
+   "chrome": 5,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "mediacapture-image": {
+   "names": 23,
+   "run": 2,
+   "chrome": 164,
+   "passed": 2,
+   "reported": 7,
+   "share": 0.012195,
+   "outcomes": {
+    "ERROR": 2
+   }
+  },
+  "mediacapture-insertable-streams": {
+   "names": 20,
+   "run": 1,
+   "chrome": 94,
+   "passed": 0,
+   "reported": 1,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "mediacapture-record": {
+   "names": 120,
+   "run": 10,
+   "chrome": 732,
+   "passed": 0,
+   "reported": 33,
+   "share": 0.0,
+   "outcomes": {
+    "ERROR": 2,
+    "OK": 8
+   }
+  },
+  "mediacapture-region": {
+   "names": 1,
+   "run": 0,
+   "chrome": 6,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "mediacapture-streams": {
+   "names": 60,
+   "run": 5,
+   "chrome": 501,
+   "passed": 1,
+   "reported": 9,
+   "share": 0.001996,
+   "outcomes": {
+    "OK": 5
+   }
+  },
+  "mediasession": {
+   "names": 9,
+   "run": 1,
+   "chrome": 130,
+   "passed": 0,
+   "reported": 4,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "merchant-validation": {
+   "names": 4,
+   "run": 0,
+   "chrome": 17,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "mimesniff": {
+   "names": 7,
+   "run": 1,
+   "chrome": 3899,
+   "passed": 34,
+   "reported": 42,
+   "share": 0.00872,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "mixed-content": {
+   "names": 389,
+   "run": 32,
+   "chrome": 2284,
+   "passed": 93,
+   "reported": 100,
+   "share": 0.040718,
+   "outcomes": {
+    "OK": 13,
+    "TIMEOUT": 19
+   }
+  },
+  "mst-content-hint": {
+   "names": 4,
+   "run": 1,
+   "chrome": 23,
+   "passed": 0,
+   "reported": 1,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "nav-tracking-mitigations": {
+   "names": 2,
+   "run": 0,
+   "chrome": 2,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "navigation-api": {
+   "names": 534,
+   "run": 44,
+   "chrome": 629,
+   "passed": 0,
+   "reported": 47,
+   "share": 0.0,
+   "outcomes": {
+    "ERROR": 2,
+    "OK": 37,
+    "TIMEOUT": 5
+   }
+  },
+  "navigation-timing": {
+   "names": 62,
+   "run": 6,
+   "chrome": 468,
+   "passed": 2,
+   "reported": 3,
+   "share": 0.004274,
+   "outcomes": {
+    "NO_RESULT": 1,
+    "OK": 3,
+    "TIMEOUT": 2
+   }
+  },
+  "netinfo": {
+   "names": 3,
+   "run": 0,
+   "chrome": 84,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "network-error-logging": {
+   "names": 12,
+   "run": 1,
+   "chrome": 12,
+   "passed": 0,
+   "reported": 1,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "notifications": {
+   "names": 29,
+   "run": 2,
+   "chrome": 370,
+   "passed": 0,
+   "reported": 39,
+   "share": 0.0,
+   "outcomes": {
+    "ERROR": 2
+   }
+  },
+  "old-tests": {
+   "names": 15,
+   "run": 1,
+   "chrome": 39,
+   "passed": 1,
+   "reported": 1,
+   "share": 0.025641,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "orientation-event": {
+   "names": 29,
+   "run": 3,
+   "chrome": 143,
+   "passed": 0,
+   "reported": 6,
+   "share": 0.0,
+   "outcomes": {
+    "ERROR": 1,
+    "OK": 2
+   }
+  },
+  "orientation-sensor": {
+   "names": 16,
+   "run": 1,
+   "chrome": 109,
+   "passed": 2,
+   "reported": 2,
+   "share": 0.018349,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "page-lifecycle": {
+   "names": 5,
+   "run": 1,
+   "chrome": 23,
+   "passed": 13,
+   "reported": 19,
+   "share": 0.565217,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "page-visibility": {
+   "names": 11,
+   "run": 1,
+   "chrome": 41,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {
+    "ERROR": 1
+   }
+  },
+  "paint-timing": {
+   "names": 61,
+   "run": 5,
+   "chrome": 79,
+   "passed": 0,
+   "reported": 5,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 5
+   }
+  },
+  "payment-method-basic-card": {
+   "names": 2,
+   "run": 0,
+   "chrome": 4,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "payment-method-manifest": {
+   "names": 11,
+   "run": 1,
+   "chrome": 50,
+   "passed": 0,
+   "reported": 1,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "payment-request": {
+   "names": 32,
+   "run": 2,
+   "chrome": 217,
+   "passed": 1,
+   "reported": 5,
+   "share": 0.004608,
+   "outcomes": {
+    "OK": 2
+   }
+  },
+  "performance-timeline": {
+   "names": 76,
+   "run": 7,
+   "chrome": 348,
+   "passed": 8,
+   "reported": 9,
+   "share": 0.022989,
+   "outcomes": {
+    "OK": 4,
+    "TIMEOUT": 3
+   }
+  },
+  "periodic-background-sync": {
+   "names": 3,
+   "run": 0,
+   "chrome": 68,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "permissions": {
+   "names": 19,
+   "run": 1,
+   "chrome": 212,
+   "passed": 21,
+   "reported": 48,
+   "share": 0.099057,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "permissions-policy": {
+   "names": 125,
+   "run": 10,
+   "chrome": 646,
+   "passed": 1,
+   "reported": 94,
+   "share": 0.001548,
+   "outcomes": {
+    "ERROR": 4,
+    "OK": 4,
+    "TIMEOUT": 2
+   }
+  },
+  "permissions-request": {
+   "names": 2,
+   "run": 1,
+   "chrome": 14,
+   "passed": 4,
+   "reported": 7,
+   "share": 0.285714,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "permissions-revoke": {
+   "names": 2,
+   "run": 0,
+   "chrome": 14,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "picture-in-picture": {
+   "names": 18,
+   "run": 2,
+   "chrome": 109,
+   "passed": 0,
+   "reported": 3,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 2
+   }
+  },
+  "png": {
+   "names": 4,
+   "run": 0,
+   "chrome": 4,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "pointerevents": {
+   "names": 262,
+   "run": 22,
+   "chrome": 2779,
+   "passed": 1047,
+   "reported": 1083,
+   "share": 0.376754,
+   "outcomes": {
+    "ERROR": 7,
+    "OK": 10,
+    "TIMEOUT": 5
+   }
+  },
+  "pointerlock": {
+   "names": 20,
+   "run": 2,
+   "chrome": 72,
+   "passed": 0,
+   "reported": 2,
+   "share": 0.0,
+   "outcomes": {
+    "ERROR": 1,
+    "OK": 1
+   }
+  },
+  "preload": {
+   "names": 88,
+   "run": 7,
+   "chrome": 960,
+   "passed": 50,
+   "reported": 53,
+   "share": 0.052083,
+   "outcomes": {
+    "OK": 5,
+    "TIMEOUT": 2
+   }
+  },
+  "presentation-api": {
+   "names": 13,
+   "run": 1,
+   "chrome": 115,
+   "passed": 0,
+   "reported": 1,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "private-click-measurement": {
+   "names": 1,
+   "run": 0,
+   "chrome": 17,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "proximity": {
+   "names": 2,
+   "run": 0,
+   "chrome": 17,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "push-api": {
+   "names": 18,
+   "run": 2,
+   "chrome": 290,
+   "passed": 0,
+   "reported": 3,
+   "share": 0.0,
+   "outcomes": {
+    "ERROR": 1,
+    "OK": 1
+   }
+  },
+  "quirks": {
+   "names": 19,
+   "run": 1,
+   "chrome": 6997,
+   "passed": 4,
+   "reported": 6,
+   "share": 0.000572,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "referrer-policy": {
+   "names": 1482,
+   "run": 124,
+   "chrome": 8815,
+   "passed": 481,
+   "reported": 505,
+   "share": 0.054566,
+   "outcomes": {
+    "OK": 99,
+    "TIMEOUT": 25
+   }
+  },
+  "remote-playback": {
+   "names": 9,
+   "run": 1,
+   "chrome": 47,
+   "passed": 0,
+   "reported": 1,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "reporting": {
+   "names": 34,
+   "run": 2,
+   "chrome": 112,
+   "passed": 2,
+   "reported": 12,
+   "share": 0.017857,
+   "outcomes": {
+    "OK": 2
+   }
+  },
+  "requestidlecallback": {
+   "names": 21,
+   "run": 2,
+   "chrome": 59,
+   "passed": 0,
+   "reported": 8,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 2
+   }
+  },
+  "resize-observer": {
+   "names": 37,
+   "run": 3,
+   "chrome": 135,
+   "passed": 2,
+   "reported": 3,
+   "share": 0.014815,
+   "outcomes": {
+    "OK": 3
+   }
+  },
+  "resource-timing": {
+   "names": 177,
+   "run": 15,
+   "chrome": 1232,
+   "passed": 0,
+   "reported": 36,
+   "share": 0.0,
+   "outcomes": {
+    "ERROR": 2,
+    "OK": 7,
+    "TIMEOUT": 6
+   }
+  },
+  "sanitizer-api": {
+   "names": 51,
+   "run": 4,
+   "chrome": 3845,
+   "passed": 1362,
+   "reported": 1620,
+   "share": 0.354226,
+   "outcomes": {
+    "OK": 4
+   }
+  },
+  "savedata": {
+   "names": 2,
+   "run": 0,
+   "chrome": 10,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "scheduler": {
+   "names": 118,
+   "run": 10,
+   "chrome": 343,
+   "passed": 0,
+   "reported": 14,
+   "share": 0.0,
+   "outcomes": {
+    "ERROR": 1,
+    "OK": 9
+   }
+  },
+  "screen-capture": {
+   "names": 15,
+   "run": 2,
+   "chrome": 191,
+   "passed": 0,
+   "reported": 8,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 2
+   }
+  },
+  "screen-details": {
+   "names": 3,
+   "run": 0,
+   "chrome": 9,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "screen-orientation": {
+   "names": 15,
+   "run": 1,
+   "chrome": 64,
+   "passed": 0,
+   "reported": 1,
+   "share": 0.0,
+   "outcomes": {
+    "ERROR": 1
+   }
+  },
+  "screen-wake-lock": {
+   "names": 19,
+   "run": 2,
+   "chrome": 74,
+   "passed": 0,
+   "reported": 4,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 2
+   }
+  },
+  "scroll-animations": {
+   "names": 235,
+   "run": 19,
+   "chrome": 2198,
+   "passed": 88,
+   "reported": 129,
+   "share": 0.040036,
+   "outcomes": {
+    "OK": 18,
+    "TIMEOUT": 1
+   }
+  },
+  "scroll-performance-timing": {
+   "names": 1,
+   "run": 0,
+   "chrome": 2,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "scroll-to-text-fragment": {
+   "names": 38,
+   "run": 3,
+   "chrome": 206,
+   "passed": 0,
+   "reported": 4,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 1,
+    "TIMEOUT": 2
+   }
+  },
+  "secure-contexts": {
+   "names": 13,
+   "run": 2,
+   "chrome": 86,
+   "passed": 4,
+   "reported": 6,
+   "share": 0.046512,
+   "outcomes": {
+    "TIMEOUT": 2
+   }
+  },
+  "secure-payment-confirmation": {
+   "names": 20,
+   "run": 1,
+   "chrome": 71,
+   "passed": 0,
+   "reported": 1,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "selection": {
+   "names": 178,
+   "run": 15,
+   "chrome": 34579,
+   "passed": 7922,
+   "reported": 7952,
+   "share": 0.229099,
+   "outcomes": {
+    "OK": 15
+   }
+  },
+  "serial": {
+   "names": 9,
+   "run": 1,
+   "chrome": 139,
+   "passed": 0,
+   "reported": 5,
+   "share": 0.0,
+   "outcomes": {
+    "ERROR": 1
+   }
+  },
+  "server-timing": {
+   "names": 10,
+   "run": 1,
+   "chrome": 540,
+   "passed": 0,
+   "reported": 1,
+   "share": 0.0,
+   "outcomes": {
+    "ERROR": 1
+   }
+  },
+  "service-workers": {
+   "names": 336,
+   "run": 28,
+   "chrome": 3282,
+   "passed": 41,
+   "reported": 95,
+   "share": 0.012492,
+   "outcomes": {
+    "ERROR": 1,
+    "OK": 20,
+    "TIMEOUT": 7
+   }
+  },
+  "shadow-dom": {
+   "names": 369,
+   "run": 30,
+   "chrome": 14798,
+   "passed": 158,
+   "reported": 203,
+   "share": 0.010677,
+   "outcomes": {
+    "OK": 28,
+    "TIMEOUT": 2
+   }
+  },
+  "shape-detection": {
+   "names": 25,
+   "run": 2,
+   "chrome": 247,
+   "passed": 0,
+   "reported": 6,
+   "share": 0.0,
+   "outcomes": {
+    "ERROR": 1,
+    "OK": 1
+   }
+  },
+  "signed-exchange": {
+   "names": 60,
+   "run": 5,
+   "chrome": 94,
+   "passed": 0,
+   "reported": 3,
+   "share": 0.0,
+   "outcomes": {
+    "ERROR": 1,
+    "OK": 2,
+    "TIMEOUT": 2
+   }
+  },
+  "soft-navigation-heuristics": {
+   "names": 96,
+   "run": 8,
+   "chrome": 127,
+   "passed": 0,
+   "reported": 5,
+   "share": 0.0,
+   "outcomes": {
+    "ERROR": 1,
+    "OK": 5,
+    "TIMEOUT": 2
+   }
+  },
+  "speculation-rules": {
+   "names": 478,
+   "run": 40,
+   "chrome": 669,
+   "passed": 3,
+   "reported": 34,
+   "share": 0.004484,
+   "outcomes": {
+    "ERROR": 20,
+    "OK": 13,
+    "SKIP other": 1,
+    "TIMEOUT": 6
+   }
+  },
+  "speech-api": {
+   "names": 18,
+   "run": 2,
+   "chrome": 319,
+   "passed": 0,
+   "reported": 2,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 2
+   }
+  },
+  "storage": {
+   "names": 59,
+   "run": 5,
+   "chrome": 488,
+   "passed": 14,
+   "reported": 14,
+   "share": 0.028689,
+   "outcomes": {
+    "OK": 5
+   }
+  },
+  "storage-access-api": {
+   "names": 42,
+   "run": 3,
+   "chrome": 140,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {
+    "TIMEOUT": 3
+   }
+  },
+  "streams": {
+   "names": 308,
+   "run": 26,
+   "chrome": 5805,
+   "passed": 585,
+   "reported": 599,
+   "share": 0.100775,
+   "outcomes": {
+    "OK": 26
+   }
+  },
+  "subapps": {
+   "names": 8,
+   "run": 1,
+   "chrome": 51,
+   "passed": 0,
+   "reported": 1,
+   "share": 0.0,
+   "outcomes": {
+    "ERROR": 1
+   }
+  },
+  "subresource-integrity": {
+   "names": 39,
+   "run": 3,
+   "chrome": 495,
+   "passed": 16,
+   "reported": 39,
+   "share": 0.032323,
+   "outcomes": {
+    "OK": 3
+   }
+  },
+  "svg": {
+   "names": 841,
+   "run": 70,
+   "chrome": 16051,
+   "passed": 206,
+   "reported": 419,
+   "share": 0.012834,
+   "outcomes": {
+    "ERROR": 3,
+    "OK": 61,
+    "TIMEOUT": 6
+   }
+  },
+  "svg-aam": {
+   "names": 7,
+   "run": 0,
+   "chrome": 54,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "third_party": {
+   "names": 54042,
+   "run": 4504,
+   "chrome": 54042,
+   "passed": 4084,
+   "reported": 4426,
+   "share": 0.075571,
+   "outcomes": {
+    "CRASH": 1,
+    "ERROR": 9,
+    "NO_RESULT": 1,
+    "OK": 4414,
+    "SKIP other": 71,
+    "TIMEOUT": 7,
+    "undefined": 1
+   }
+  },
+  "timing-entrytypes-registry": {
+   "names": 3,
+   "run": 0,
+   "chrome": 12,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "touch-events": {
+   "names": 17,
+   "run": 2,
+   "chrome": 1010,
+   "passed": 5,
+   "reported": 11,
+   "share": 0.00495,
+   "outcomes": {
+    "OK": 2
+   }
+  },
+  "trust-tokens": {
+   "names": 3,
+   "run": 0,
+   "chrome": 15,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "trusted-types": {
+   "names": 251,
+   "run": 21,
+   "chrome": 3812,
+   "passed": 677,
+   "reported": 710,
+   "share": 0.177597,
+   "outcomes": {
+    "ERROR": 9,
+    "OK": 6,
+    "TIMEOUT": 6
+   }
+  },
+  "ua-client-hints": {
+   "names": 4,
+   "run": 0,
+   "chrome": 94,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "uievents": {
+   "names": 75,
+   "run": 6,
+   "chrome": 501,
+   "passed": 63,
+   "reported": 63,
+   "share": 0.125749,
+   "outcomes": {
+    "ERROR": 2,
+    "OK": 3,
+    "TIMEOUT": 1
+   }
+  },
+  "upgrade-insecure-requests": {
+   "names": 196,
+   "run": 17,
+   "chrome": 992,
+   "passed": 16,
+   "reported": 51,
+   "share": 0.016129,
+   "outcomes": {
+    "OK": 10,
+    "TIMEOUT": 7
+   }
+  },
+  "url": {
+   "names": 79,
+   "run": 6,
+   "chrome": 13183,
+   "passed": 1715,
+   "reported": 1715,
+   "share": 0.130092,
+   "outcomes": {
+    "OK": 6
+   }
+  },
+  "urlpattern": {
+   "names": 30,
+   "run": 3,
+   "chrome": 3266,
+   "passed": 382,
+   "reported": 416,
+   "share": 0.116963,
+   "outcomes": {
+    "OK": 3
+   }
+  },
+  "user-timing": {
+   "names": 61,
+   "run": 5,
+   "chrome": 862,
+   "passed": 43,
+   "reported": 43,
+   "share": 0.049884,
+   "outcomes": {
+    "OK": 5
+   }
+  },
+  "vibration": {
+   "names": 4,
+   "run": 0,
+   "chrome": 26,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "video-rvfc": {
+   "names": 8,
+   "run": 1,
+   "chrome": 37,
+   "passed": 0,
+   "reported": 2,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "viewport": {
+   "names": 1,
+   "run": 0,
+   "chrome": 1,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "viewport-segments": {
+   "names": 3,
+   "run": 0,
+   "chrome": 3,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "virtual-keyboard": {
+   "names": 3,
+   "run": 0,
+   "chrome": 43,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "visual-viewport": {
+   "names": 21,
+   "run": 2,
+   "chrome": 37,
+   "passed": 0,
+   "reported": 1,
+   "share": 0.0,
+   "outcomes": {
+    "ERROR": 2
+   }
+  },
+  "wai-aria": {
+   "names": 38,
+   "run": 3,
+   "chrome": 633,
+   "passed": 15,
+   "reported": 17,
+   "share": 0.023697,
+   "outcomes": {
+    "OK": 3
+   }
+  },
+  "wasm": {
+   "names": 549,
+   "run": 46,
+   "chrome": 193956,
+   "passed": 15766,
+   "reported": 15902,
+   "share": 0.081286,
+   "outcomes": {
+    "CRASH": 1,
+    "ERROR": 1,
+    "OK": 44
+   }
+  },
+  "web-animations": {
+   "names": 145,
+   "run": 12,
+   "chrome": 4265,
+   "passed": 46,
+   "reported": 81,
+   "share": 0.010785,
+   "outcomes": {
+    "ERROR": 1,
+    "OK": 11
+   }
+  },
+  "web-based-payment-handler": {
+   "names": 13,
+   "run": 1,
+   "chrome": 145,
+   "passed": 0,
+   "reported": 7,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "web-bundle": {
+   "names": 26,
+   "run": 2,
+   "chrome": 83,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {
+    "ERROR": 2
+   }
+  },
+  "web-extensions": {
+   "names": 7,
+   "run": 1,
+   "chrome": 53,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {
+    "SKIP engine": 1
+   }
+  },
+  "web-install": {
+   "names": 5,
+   "run": 0,
+   "chrome": 19,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "web-locks": {
+   "names": 86,
+   "run": 8,
+   "chrome": 517,
+   "passed": 33,
+   "reported": 35,
+   "share": 0.06383,
+   "outcomes": {
+    "OK": 7,
+    "TIMEOUT": 1
+   }
+  },
+  "web-monetization": {
+   "names": 1,
+   "run": 0,
+   "chrome": 5,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "web-nfc": {
+   "names": 11,
+   "run": 1,
+   "chrome": 174,
+   "passed": 1,
+   "reported": 1,
+   "share": 0.005747,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "web-otp": {
+   "names": 1,
+   "run": 0,
+   "chrome": 13,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "web-share": {
+   "names": 15,
+   "run": 1,
+   "chrome": 68,
+   "passed": 0,
+   "reported": 3,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "webaudio": {
+   "names": 354,
+   "run": 29,
+   "chrome": 5884,
+   "passed": 142,
+   "reported": 163,
+   "share": 0.024133,
+   "outcomes": {
+    "OK": 27,
+    "TIMEOUT": 2
+   }
+  },
+  "webauthn": {
+   "names": 56,
+   "run": 5,
+   "chrome": 438,
+   "passed": 0,
+   "reported": 6,
+   "share": 0.0,
+   "outcomes": {
+    "ERROR": 2,
+    "OK": 3
+   }
+  },
+  "webcodecs": {
+   "names": 369,
+   "run": 31,
+   "chrome": 4772,
+   "passed": 471,
+   "reported": 564,
+   "share": 0.098701,
+   "outcomes": {
+    "ERROR": 3,
+    "OK": 27,
+    "TIMEOUT": 1
+   }
+  },
+  "webdriver": {
+   "names": 710,
+   "run": 59,
+   "chrome": 10668,
+   "passed": 290,
+   "reported": 375,
+   "share": 0.027184,
+   "outcomes": {
+    "OK": 21,
+    "SKIP other": 38
+   }
+  },
+  "webgl": {
+   "names": 27,
+   "run": 2,
+   "chrome": 4296,
+   "passed": 1,
+   "reported": 7,
+   "share": 0.000233,
+   "outcomes": {
+    "OK": 2
+   }
+  },
+  "webhid": {
+   "names": 6,
+   "run": 1,
+   "chrome": 162,
+   "passed": 0,
+   "reported": 6,
+   "share": 0.0,
+   "outcomes": {
+    "ERROR": 1
+   }
+  },
+  "webidl": {
+   "names": 63,
+   "run": 5,
+   "chrome": 838,
+   "passed": 60,
+   "reported": 72,
+   "share": 0.071599,
+   "outcomes": {
+    "OK": 5
+   }
+  },
+  "webmcp": {
+   "names": 88,
+   "run": 7,
+   "chrome": 310,
+   "passed": 0,
+   "reported": 16,
+   "share": 0.0,
+   "outcomes": {
+    "ERROR": 2,
+    "OK": 4,
+    "TIMEOUT": 1
+   }
+  },
+  "webmessaging": {
+   "names": 171,
+   "run": 15,
+   "chrome": 326,
+   "passed": 12,
+   "reported": 15,
+   "share": 0.03681,
+   "outcomes": {
+    "OK": 11,
+    "TIMEOUT": 4
+   }
+  },
+  "webmidi": {
+   "names": 1,
+   "run": 0,
+   "chrome": 89,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "webnn": {
+   "names": 623,
+   "run": 52,
+   "chrome": 14539,
+   "passed": 1138,
+   "reported": 1154,
+   "share": 0.078272,
+   "outcomes": {
+    "OK": 52
+   }
+  },
+  "webrtc": {
+   "names": 271,
+   "run": 23,
+   "chrome": 2429,
+   "passed": 0,
+   "reported": 198,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 22,
+    "TIMEOUT": 1
+   }
+  },
+  "webrtc-encoded-transform": {
+   "names": 43,
+   "run": 3,
+   "chrome": 304,
+   "passed": 7,
+   "reported": 54,
+   "share": 0.023026,
+   "outcomes": {
+    "OK": 3
+   }
+  },
+  "webrtc-extensions": {
+   "names": 14,
+   "run": 1,
+   "chrome": 113,
+   "passed": 0,
+   "reported": 4,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "webrtc-ice": {
+   "names": 1,
+   "run": 0,
+   "chrome": 31,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "webrtc-identity": {
+   "names": 4,
+   "run": 1,
+   "chrome": 68,
+   "passed": 0,
+   "reported": 1,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "webrtc-priority": {
+   "names": 2,
+   "run": 0,
+   "chrome": 9,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "webrtc-stats": {
+   "names": 11,
+   "run": 1,
+   "chrome": 338,
+   "passed": 0,
+   "reported": 1,
+   "share": 0.0,
+   "outcomes": {
+    "OK": 1
+   }
+  },
+  "webrtc-svc": {
+   "names": 5,
+   "run": 0,
+   "chrome": 67,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "websockets": {
+   "names": 799,
+   "run": 66,
+   "chrome": 2389,
+   "passed": 205,
+   "reported": 293,
+   "share": 0.08581,
+   "outcomes": {
+    "OK": 54,
+    "TIMEOUT": 12
+   }
+  },
+  "webstorage": {
+   "names": 57,
+   "run": 5,
+   "chrome": 1311,
+   "passed": 19,
+   "reported": 19,
+   "share": 0.014493,
+   "outcomes": {
+    "OK": 3,
+    "TIMEOUT": 2
+   }
+  },
+  "webtransport": {
+   "names": 154,
+   "run": 13,
+   "chrome": 1470,
+   "passed": 0,
+   "reported": 14,
+   "share": 0.0,
+   "outcomes": {
+    "ERROR": 11,
+    "OK": 2
+   }
+  },
+  "webusb": {
+   "names": 49,
+   "run": 4,
+   "chrome": 865,
+   "passed": 14,
+   "reported": 22,
+   "share": 0.016185,
+   "outcomes": {
+    "OK": 4
+   }
+  },
+  "webvtt": {
+   "names": 75,
+   "run": 6,
+   "chrome": 251,
+   "passed": 1,
+   "reported": 2,
+   "share": 0.003984,
+   "outcomes": {
+    "OK": 1,
+    "TIMEOUT": 5
+   }
+  },
+  "webxr": {
+   "names": 184,
+   "run": 16,
+   "chrome": 1371,
+   "passed": 5,
+   "reported": 91,
+   "share": 0.003647,
+   "outcomes": {
+    "OK": 16
+   }
+  },
+  "window-management": {
+   "names": 7,
+   "run": 0,
+   "chrome": 26,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {}
+  },
+  "workers": {
+   "names": 346,
+   "run": 29,
+   "chrome": 1627,
+   "passed": 44,
+   "reported": 81,
+   "share": 0.027044,
+   "outcomes": {
+    "OK": 27,
+    "TIMEOUT": 2
+   }
+  },
+  "worklets": {
+   "names": 22,
+   "run": 2,
+   "chrome": 286,
+   "passed": 0,
+   "reported": 6,
+   "share": 0.0,
+   "outcomes": {
+    "TIMEOUT": 2
+   }
+  },
+  "x-frame-options": {
+   "names": 7,
+   "run": 1,
+   "chrome": 164,
+   "passed": 7,
+   "reported": 8,
+   "share": 0.042683,
+   "outcomes": {
+    "TIMEOUT": 1
+   }
+  },
+  "xhr": {
+   "names": 447,
+   "run": 37,
+   "chrome": 2388,
+   "passed": 78,
+   "reported": 80,
+   "share": 0.032663,
+   "outcomes": {
+    "ERROR": 1,
+    "OK": 35,
+    "TIMEOUT": 1
+   }
+  },
+  "xml": {
+   "names": 14,
+   "run": 1,
+   "chrome": 259,
+   "passed": 0,
+   "reported": 0,
+   "share": 0.0,
+   "outcomes": {
+    "TIMEOUT": 1
+   }
+  }
+ }
+}
