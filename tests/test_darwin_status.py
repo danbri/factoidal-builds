@@ -26,11 +26,13 @@ def state(behind=True, lane=(), lag=10, since="2026-11-16T21:50:00Z", failure=No
 class Releases(unittest.TestCase):
     def test_newest_by_commit_not_by_publication(self):
         rels = [
-            {"tag_name": "build-aaaaaaaaaaaa-foafnaut-darwin-arm64", "published_at": "2026-11-16T17:00:00Z",
+            {"tag_name": "build-aaaaaaaaaaaa-foafnaut-native-darwin-arm64", "published_at": "2026-11-16T17:00:00Z",
              "body": "Built from https://github.com/x/y/commit/" + "a" * 40},
-            {"tag_name": "build-bbbbbbbbbbbb-foafnaut-darwin-arm64", "published_at": "2026-11-16T16:00:00Z",
+            {"tag_name": "build-bbbbbbbbbbbb-foafnaut-native-darwin-arm64", "published_at": "2026-11-16T16:00:00Z",
              "body": "Built from https://github.com/x/y/commit/" + "b" * 40},
             {"tag_name": "build-cccccccccccc-darwin-arm64", "published_at": "2026-11-16T18:00:00Z", "body": ""},
+            {"tag_name": "build-dddddddddddd-foafnaut-darwin-arm64", "published_at": "2026-11-16T19:00:00Z",
+             "body": "Built from https://github.com/x/y/commit/" + "d" * 40},
         ]
         cands = m.mac_releases(rels)
         self.assertEqual([c["sha"][0] for c in cands], ["a", "b"])

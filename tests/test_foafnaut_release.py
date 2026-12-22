@@ -537,7 +537,7 @@ class WorkflowSplitTests(unittest.TestCase):
         self.assertFalse(linux & mac)
         self.assertFalse((linux | mac) & browser)
         self.assertEqual(linux | mac | browser, {'linux-x86_64', 'web', 'foafnaut-web',
-                                                 'darwin-arm64', 'foafnaut-darwin-arm64',
+                                                 'darwin-arm64', 'foafnaut-native-darwin-arm64',
                                                  ReleaseTests.BROWSER_SET})
         self.assertFalse([s for s in linux if 'darwin' in s])
 

@@ -7,6 +7,7 @@
 # Default ref: `main` if core has it, else `claude/core-split` (the branch
 # the 2026-10-09 split was pushed to; the owner renames it to main).
 # Outputs: ref, sha, short (12 hex), proceed, foafnaut (true|false),
+#   foafnaut_native_macos (true|false; requires the BubbleWrap package script),
 #   foafnaut_web (true|false; requires the page and Lean engine source),
 #   foafnaut_linux_browser (true|false; requires the bundle builder and window check),
 #   macos (true|false: run the macOS jobs; scripts/resolve-macos.sh), nightly (true|false).
@@ -45,8 +46,16 @@ fi
 if [[ "$REF" =~ ^[0-9a-f]{40}$ ]]; then
   SHA="$REF"
 else
-  SHA="$(git ls-remote "$CORE_URL" "refs/heads/$REF" "refs/tags/$REF" \
-         | awk -v h="refs/heads/$REF" -v t="refs/tags/$REF" '$2==h||$2==t{print $1; exit}')"
+  SHA="$(git ls-remote "$CORE_URL" "refs/heads/$REF" "refs/tags/$REF" "refs/tags/$REF^{}" \
+         | awk -v h="refs/heads/$REF" -v t="refs/tags/$REF" '
+           $2 == h { branch = $1 }
+           $2 == t { tag = $1 }
+           $2 == t "^{}" { peeled = $1 }
+           END {
+             if (branch) print branch
+             else if (peeled) print peeled
+             else if (tag) print tag
+           }')"
 fi
 [ -n "$SHA" ] || { echo "::error::cannot resolve $REF in $CORE_URL"; exit 1; }
 SHORT="${SHA:0:12}"
@@ -58,7 +67,9 @@ SHORT="${SHA:0:12}"
 SETS="linux-x86_64 darwin-arm64 web"
 FOAFNAUT=$(python3 "$(dirname "$0")/core-has-path.py" "${CORE_REPO:-danbri/factoidal-core}" \
   "$SHA" labs/demos/foafnaut/build-engines.sh)
-if [ "$FOAFNAUT" = true ]; then SETS="$SETS foafnaut-darwin-arm64"; fi
+FOAFNAUT_NATIVE_MACOS=$(python3 "$(dirname "$0")/core-has-path.py" "${CORE_REPO:-danbri/factoidal-core}" \
+  "$SHA" labs/demos/foafnaut/native-desktop/package.sh)
+if [ "$FOAFNAUT_NATIVE_MACOS" = true ]; then SETS="$SETS foafnaut-native-darwin-arm64"; fi
 FOAFNAUT_LINUX_BROWSER=$(python3 "$(dirname "$0")/core-has-path.py" "${CORE_REPO:-danbri/factoidal-core}" \
   "$SHA" labs/demos/foafnaut/build-linux-browser.sh)
 if [ "$FOAFNAUT_LINUX_BROWSER" = true ]; then
@@ -130,6 +141,7 @@ echo "macOS jobs: $macos (core main compare: $on_main; nightly: $nightly)"
 echo "core $REF = $SHA (requested by requests/build.txt: $REQUESTED; all sets released: $EXISTS; missing:${MISSING:- none}) -> proceed=$PROCEED"
 {
   echo "ref=$REF"; echo "sha=$SHA"; echo "short=$SHORT"; echo "proceed=$PROCEED"; echo "foafnaut=$FOAFNAUT"; echo "foafnaut_web=$FOAFNAUT_WEB"
+  echo "foafnaut_native_macos=$FOAFNAUT_NATIVE_MACOS"
   echo "foafnaut_linux_browser=$FOAFNAUT_LINUX_BROWSER"
   echo "macos=$macos"; echo "nightly=$nightly"
 } >> "$GITHUB_OUTPUT"
