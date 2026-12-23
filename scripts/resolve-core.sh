@@ -19,20 +19,9 @@ REF="${INPUT_REF:-}"
 # workflow without a cross-repository token, so this file is how a core
 # commit reaches a build.
 REQUESTED=false
-if [ -z "$REF" ] && [ "${EVENT:-}" = push ] && [ -f requests/build.txt ]; then
-  CHANGED=""
-  if [ -n "${PUSH_BEFORE:-}" ] && [ "${PUSH_BEFORE}" != 0000000000000000000000000000000000000000 ]; then
-    CHANGED="$(gh api "repos/$GITHUB_REPOSITORY/compare/${PUSH_BEFORE}...${PUSH_AFTER}" \
-               --jq '.files[].filename' 2>/dev/null || true)"
-  fi
-  if printf '%s\n' "$CHANGED" | grep -qx 'requests/build.txt'; then
-    REQ="$(grep -vE '^[[:space:]]*(#|$)' requests/build.txt | head -n 1 | awk '{print $1}')"
-    if [[ "$REQ" =~ ^[0-9a-f]{40}$ ]]; then
-      REF="$REQ"; REQUESTED=true
-    else
-      echo "::error::requests/build.txt: first line is not a 40-hex core commit: '$REQ'"; exit 1
-    fi
-  fi
+if [ -z "$REF" ] && [ "${EVENT:-}" = push ]; then
+  REQ="$(bash "$(dirname "$0")/resolve-push-request.sh")"
+  if [ -n "$REQ" ]; then REF="$REQ"; REQUESTED=true; fi
 fi
 if [ -z "$REF" ]; then
   # Exact match: `git ls-remote URL main` also matches refs/heads/claude/main.
