@@ -16,6 +16,8 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y ccache
       - name: Release selection, publication refusal and archive provenance
         run: python3 -m unittest discover -s tests -v
+      - name: Exact push endpoint request routing
+        run: python3 scripts/test-resolve-push-request.py
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -23,7 +25,7 @@ jobs:
         run: node --test tests/test_svg_runtime_packaging.mjs tests/test_finalize_svg_runtime.mjs tests/test_html_runtime_packaging.mjs
       - name: Shell syntax
         run: |
-          for script in scripts/resolve-core.sh scripts/publish.sh scripts/build-foafnaut.sh scripts/wpt-score-history.sh scripts/cache-audit.sh scripts/record-ci-metrics.sh release-tests/leanc-cache.sh; do
+          for script in scripts/resolve-core.sh scripts/resolve-push-request.sh scripts/publish.sh scripts/build-foafnaut.sh scripts/wpt-score-history.sh scripts/cache-audit.sh scripts/record-ci-metrics.sh release-tests/leanc-cache.sh; do
             bash -n "$script"
           done
           python3 -m py_compile scripts/wpt-score-job.py scripts/ci-metrics.py scripts/darwin-status.py
