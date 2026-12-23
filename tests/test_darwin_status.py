@@ -66,6 +66,16 @@ class Decide(unittest.TestCase):
         self.assertEqual(m.decide(state(lane=[{"id": 1, "status": "in_progress", "sha": "o" * 40}]), {}, NOW)[0],
                          "dispatch")
 
+    def test_unresolved_running_lane_is_not_known_older(self):
+        for r in ({"id": 1, "status": "in_progress"},
+                  {"id": 1, "status": "in_progress", "sha": ""}):
+            with self.subTest(run=r):
+                self.assertEqual(m.decide(state(lane=[r], lag=95), {}, NOW)[0], "none")
+                self.assertEqual(m.decide(state(lane=[dict(r, sha=H)], lag=95), {}, NOW)[0], "none")
+                self.assertEqual(m.decide(state(lane=[dict(r, sha="a" * 40)], lag=95), {}, NOW)[0],
+                                 "dispatch")
+        self.assertEqual(m.decide(state(lag=95), {}, NOW)[0], "dispatch")
+
     def test_idle_lane_looks_ahead(self):
         self.assertEqual(m.decide(state(), {}, NOW)[0], "wait-then-dispatch")
 
