@@ -125,6 +125,9 @@ def decide(st, prev, now, retry_h=6, no_wait_lag_min=90):
     if lf and lf.get("sha") == st["main"]["sha"] and now - ts(lf["at"]) < retry_h * 3600:
         return "none", (f"the Mac build of main's head failed in run {lf['id']} at {lf['at']}; "
                         f"next try with a newer main, the nightly run, or after {retry_h:g} h")
+    # An absent resolver log is not evidence that the running build targets older main.
+    if any(r["status"] == "in_progress" and not r.get("sha") for r in lane):
+        return "none", "a main-lane run has not exposed its resolved SHA; check at the next poll"
     if any(r["status"] == "in_progress" for r in lane):
         return "dispatch", "a main-lane run builds an older main; queue the newest behind it"
     pw = (prev or {}).get("last_decision") or {}
